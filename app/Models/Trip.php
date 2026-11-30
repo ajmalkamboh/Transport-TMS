@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Trip extends Model
@@ -169,9 +170,9 @@ class Trip extends Model
         return $this->hasMany(OwnerSettlement::class);
     }
 
-    public function latestOwnerSettlement(): ?OwnerSettlement
+    public function latestOwnerSettlement(): HasOne
     {
-        return $this->ownerSettlements()->latest('id')->first();
+        return $this->hasOne(OwnerSettlement::class)->latestOfMany();
     }
 
     public function primaryVehicle(): ?Vehicle

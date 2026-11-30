@@ -3,16 +3,16 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-md-6">
             <h3 class="mb-0 text-primary fw-bold"><i class="fas fa-tools me-2"></i>Workshop & Vehicle Maintenance</h3>
-            <p class="text-muted fs--1 mb-0">Job Cards, Preventive Schedules, Spare Parts Billing, Vehicle Downtime & Component Life Tracking</p>
+            <p class="text-muted fs-10 mb-0">Job Cards, Preventive Schedules, Spare Parts Billing, Vehicle Downtime & Component Life Tracking</p>
         </div>
         <div class="col-12 col-md-6 text-md-end d-flex gap-2 justify-content-md-end">
             <button wire:click="openCreateModal" class="btn btn-primary">
                 <i class="fas fa-plus-circle me-1"></i> New Job Card
             </button>
-            <button wire:click="$set('showScheduleModal', true)" class="btn btn-outline-secondary">
+            <button wire:click="$set('showScheduleModal', true)" class="btn btn-falcon-default">
                 <i class="fas fa-calendar-alt me-1"></i> New Schedule
             </button>
-            <button wire:click="$set('showComponentModal', true)" class="btn btn-outline-secondary">
+            <button wire:click="$set('showComponentModal', true)" class="btn btn-falcon-default">
                 <i class="fas fa-car-battery me-1"></i> Track Component
             </button>
         </div>
@@ -57,7 +57,7 @@
                 <div class="row g-2 align-items-center">
                     <div class="col-md-7">
                         <div class="input-group">
-                            <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                            <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                             <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by Job Card #, Vehicle Reg, Technician...">
                         </div>
                     </div>
@@ -77,7 +77,7 @@
         <div class="card shadow-sm">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Job Card # & Date</th>
                             <th>Vehicle & Odometer</th>
@@ -93,15 +93,15 @@
                             <tr>
                                 <td>
                                     <span class="fw-bold text-primary">{{ $jc->job_card_number }}</span>
-                                    <div class="fs--2 text-muted">{{ $jc->scheduled_date->format('d M Y') }}</div>
+                                    <div class="fs-11 text-muted">{{ $jc->scheduled_date->format('d M Y') }}</div>
                                 </td>
                                 <td>
                                     <div><i class="fas fa-truck text-muted me-1"></i><strong>{{ $jc->vehicle?->registration_number }}</strong></div>
-                                    <div class="fs--2 text-muted">{{ number_format($jc->odometer_km) }} KM</div>
+                                    <div class="fs-11 text-muted">{{ number_format($jc->odometer_km) }} KM</div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-secondary fs--2">{{ strtoupper(str_replace('_', ' ', $jc->service_type)) }}</span>
-                                    <div class="fs--2 text-muted mt-1">{{ $jc->workshop_name ?: 'In-house' }}</div>
+                                    <span class="badge bg-secondary fs-11">{{ strtoupper(str_replace('_', ' ', $jc->service_type)) }}</span>
+                                    <div class="fs-11 text-muted mt-1">{{ $jc->workshop_name ?: 'In-house' }}</div>
                                 </td>
                                 <td>
                                     @if($jc->status === 'completed')
@@ -109,12 +109,12 @@
                                     @elseif($jc->status === 'in_progress')
                                         <span class="badge bg-warning text-dark"><i class="fas fa-spinner fa-spin me-1"></i>Active</span>
                                     @else
-                                        <span class="text-muted fs--2">-</span>
+                                        <span class="text-muted fs-11">-</span>
                                     @endif
                                 </td>
-                                <td class="text-end fw-bold fs-0 text-success">
+                                <td class="text-end fw-bold fs-9 text-success">
                                     PKR {{ number_format($jc->total_cost, 2) }}
-                                    <div class="fs--2 text-muted">Parts: PKR {{ number_format($jc->parts_total_cost, 2) }}</div>
+                                    <div class="fs-11 text-muted">Parts: PKR {{ number_format($jc->parts_total_cost, 2) }}</div>
                                 </td>
                                 <td>
                                     @if($jc->status === 'in_progress')
@@ -130,10 +130,10 @@
                                 <td class="text-end pe-3">
                                     <div class="d-flex justify-content-end gap-1">
                                         @if($jc->status === 'in_progress')
-                                            <button wire:click="openPartModal({{ $jc->id }})" class="btn btn-sm btn-outline-warning py-0 fs--2" title="Add Spare Part">
+                                            <button wire:click="openPartModal({{ $jc->id }})" class="btn btn-sm btn-outline-warning py-0 fs-11" title="Add Spare Part">
                                                 <i class="fas fa-plus me-1"></i> Part
                                             </button>
-                                            <button wire:click="openCompleteModal({{ $jc->id }})" class="btn btn-sm btn-outline-success py-0 fs--2" title="Complete Job Card">
+                                            <button wire:click="openCompleteModal({{ $jc->id }})" class="btn btn-sm btn-outline-success py-0 fs-11" title="Complete Job Card">
                                                 <i class="fas fa-check-double me-1"></i> Complete
                                             </button>
                                         @endif
@@ -154,7 +154,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="card-footer bg-light p-2">
+            <div class="card-footer bg-body-tertiary p-2">
                 {{ $jobCards->links() }}
             </div>
         </div>
@@ -165,7 +165,7 @@
         <div class="card shadow-sm">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Schedule Title</th>
                             <th>Vehicle</th>
@@ -184,24 +184,24 @@
                                     @if($sched->vehicle)
                                         <strong>{{ $sched->vehicle->registration_number }}</strong>
                                     @else
-                                        <span class="badge bg-secondary fs--2">Generic Fleet Rule</span>
+                                        <span class="badge bg-secondary fs-11">Generic Fleet Rule</span>
                                     @endif
                                 </td>
-                                <td><span class="badge bg-info text-dark fs--2">{{ strtoupper(str_replace('_', ' ', $sched->maintenance_category)) }}</span></td>
+                                <td><span class="badge bg-info text-dark fs-11">{{ strtoupper(str_replace('_', ' ', $sched->maintenance_category)) }}</span></td>
                                 <td>
                                     @if($sched->interval_km) <div>{{ number_format($sched->interval_km) }} KM</div> @endif
-                                    @if($sched->interval_days) <div class="fs--2 text-muted">{{ $sched->interval_days }} Days</div> @endif
+                                    @if($sched->interval_days) <div class="fs-11 text-muted">{{ $sched->interval_days }} Days</div> @endif
                                 </td>
                                 <td>
                                     <div>{{ $sched->last_performed_at ? $sched->last_performed_at->format('d M Y') : '-' }}</div>
-                                    <div class="fs--2 text-muted">{{ $sched->last_performed_odometer_km ? number_format($sched->last_performed_odometer_km) . ' KM' : '' }}</div>
+                                    <div class="fs-11 text-muted">{{ $sched->last_performed_odometer_km ? number_format($sched->last_performed_odometer_km) . ' KM' : '' }}</div>
                                 </td>
                                 <td>
                                     @if($sched->next_due_odometer_km)
                                         <div class="fw-bold">{{ number_format($sched->next_due_odometer_km) }} KM</div>
                                     @endif
                                     @if($sched->next_due_date)
-                                        <div class="fs--2 text-muted">{{ $sched->next_due_date->format('d M Y') }}</div>
+                                        <div class="fs-11 text-muted">{{ $sched->next_due_date->format('d M Y') }}</div>
                                     @endif
                                 </td>
                                 <td>
@@ -228,7 +228,7 @@
         <div class="card shadow-sm">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Vehicle</th>
                             <th>Component Type</th>
@@ -243,23 +243,23 @@
                         @forelse($components as $comp)
                             <tr>
                                 <td><strong>{{ $comp->vehicle?->registration_number }}</strong></td>
-                                <td><span class="badge bg-secondary fs--2">{{ strtoupper($comp->component_type) }}</span></td>
+                                <td><span class="badge bg-secondary fs-11">{{ strtoupper($comp->component_type) }}</span></td>
                                 <td>
                                     <div class="fw-semi-bold">{{ $comp->brand_name }}</div>
-                                    <div class="fs--2 text-muted">{{ $comp->model_or_size }}</div>
+                                    <div class="fs-11 text-muted">{{ $comp->model_or_size }}</div>
                                 </td>
                                 <td>
                                     <div>{{ $comp->position ? strtoupper(str_replace('_', ' ', $comp->position)) : 'N/A' }}</div>
-                                    <div class="fs--2 text-muted font-monospace">{{ $comp->serial_number ?: '-' }}</div>
+                                    <div class="fs-11 text-muted font-monospace">{{ $comp->serial_number ?: '-' }}</div>
                                 </td>
                                 <td>
                                     <div>{{ number_format($comp->installed_odometer_km) }} KM</div>
-                                    <div class="fs--2 text-muted">{{ $comp->installed_date->format('d M Y') }}</div>
+                                    <div class="fs-11 text-muted">{{ $comp->installed_date->format('d M Y') }}</div>
                                 </td>
                                 <td>
                                     <div class="fw-bold">{{ number_format($comp->getUsageKm($comp->vehicle?->current_odometer ?? 0)) }} KM</div>
                                     @if($comp->expected_life_km)
-                                        <div class="fs--2 text-muted">Limit: {{ number_format($comp->expected_life_km) }} KM</div>
+                                        <div class="fs-11 text-muted">Limit: {{ number_format($comp->expected_life_km) }} KM</div>
                                     @endif
                                 </td>
                                 <td>
@@ -284,7 +284,7 @@
         <div class="card shadow-sm">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Severity</th>
                             <th>Vehicle</th>
@@ -308,17 +308,17 @@
                                 <td><strong>{{ $alert->vehicle?->registration_number }}</strong></td>
                                 <td>
                                     <div class="fw-bold">{{ $alert->title }}</div>
-                                    <div class="fs--2 text-muted">{{ $alert->description }}</div>
+                                    <div class="fs-11 text-muted">{{ $alert->description }}</div>
                                 </td>
                                 <td>
                                     @if($alert->due_odometer_km)
                                         <div>{{ number_format($alert->due_odometer_km) }} KM</div>
                                     @endif
                                     @if($alert->due_date)
-                                        <div class="fs--2 text-muted">{{ $alert->due_date->format('d M Y') }}</div>
+                                        <div class="fs-11 text-muted">{{ $alert->due_date->format('d M Y') }}</div>
                                     @endif
                                 </td>
-                                <td class="fs--2 text-muted">{{ $alert->created_at->format('d M Y H:i') }}</td>
+                                <td class="fs-11 text-muted">{{ $alert->created_at->format('d M Y H:i') }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -462,7 +462,7 @@
                     </div>
                     <form wire:submit.prevent="completeJobCard">
                         <div class="modal-body">
-                            <div class="alert alert-info fs--1">
+                            <div class="alert alert-info fs-10">
                                 <strong>Vehicle Handover:</strong> Completing this job card closes workshop downtime, calculates total maintenance charges, and automatically restores vehicle status back to "Available".
                             </div>
                             <div class="mb-3">

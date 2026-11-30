@@ -12,7 +12,7 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-md-4">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-400"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-400"></i></span>
                         <input type="text" class="form-control" placeholder="Search driver name, CNIC, license, phone..." wire:model.live.debounce.300ms="search">
                     </div>
                 </div>
@@ -46,7 +46,7 @@
     <div class="card shadow-sm mb-3">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-sm table-striped fs--1 mb-0 align-middle">
+                <table class="table table-sm table-striped fs-10 mb-0 align-middle">
                     <thead class="bg-200 text-900">
                         <tr>
                             <th>Driver Profile</th>
@@ -66,34 +66,34 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="avatar avatar-m me-2">
-                                            <div class="avatar-name rounded-circle bg-soft-primary text-primary fw-bold">
+                                            <div class="avatar-name rounded-circle bg-primary-subtle text-primary fw-bold">
                                                 {{ strtoupper(substr($driver->name, 0, 2)) }}
                                             </div>
                                         </div>
                                         <div>
                                             <div class="fw-bold text-primary">{{ $driver->name }}</div>
                                             @if($driver->father_name)
-                                                <div class="fs--2 text-muted">S/O {{ $driver->father_name }}</div>
+                                                <div class="fs-11 text-muted">S/O {{ $driver->father_name }}</div>
                                             @endif
                                             @if($driver->blood_group)
-                                                <span class="badge badge-subtle-danger fs--2">Blood: {{ $driver->blood_group }}</span>
+                                                <span class="badge badge-subtle-danger fs-11">Blood: {{ $driver->blood_group }}</span>
                                             @endif
                                         </div>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="fw-semi-bold">{{ $driver->cnic_number }}</div>
-                                    <div class="text-muted"><i class="fas fa-phone-alt fs--2 me-1"></i> {{ $driver->phone }}</div>
+                                    <div class="text-muted"><i class="fas fa-phone-alt fs-11 me-1"></i> {{ $driver->phone }}</div>
                                     @if($driver->emergency_contact_phone)
-                                        <div class="fs--2 text-muted" title="Emergency Contact: {{ $driver->emergency_contact_name }} ({{ $driver->emergency_contact_relation }})">
-                                            <i class="fas fa-exclamation-circle text-warning fs--2 me-1"></i> {{ $driver->emergency_contact_phone }}
+                                        <div class="fs-11 text-muted" title="Emergency Contact: {{ $driver->emergency_contact_name }} ({{ $driver->emergency_contact_relation }})">
+                                            <i class="fas fa-exclamation-circle text-warning fs-11 me-1"></i> {{ $driver->emergency_contact_phone }}
                                         </div>
                                     @endif
                                 </td>
                                 <td>
-                                    <span class="badge bg-soft-info text-info fw-bold">{{ $driver->license_category }}</span>
+                                    <span class="badge badge-subtle-info fw-bold">{{ $driver->license_category }}</span>
                                     <span class="fw-semi-bold ms-1">{{ $driver->license_number }}</span>
-                                    <div class="fs--2 mt-1">
+                                    <div class="fs-11 mt-1">
                                         @php
                                             $exp = \Carbon\Carbon::parse($driver->license_expiry_date);
                                             $isPast = $exp->isPast();
@@ -110,53 +110,53 @@
                                 </td>
                                 <td>
                                     @if($driver->currentVehicle)
-                                        <span class="badge bg-soft-primary text-primary fw-bold">
+                                        <span class="badge badge-subtle-primary fw-bold">
                                             <i class="fas fa-truck me-1"></i> {{ $driver->currentVehicle->registration_number }}
                                         </span>
                                         @if($driver->currentVehicle->fleet_number)
-                                            <div class="fs--2 text-muted">Fleet # {{ $driver->currentVehicle->fleet_number }}</div>
+                                            <div class="fs-11 text-muted">Fleet # {{ $driver->currentVehicle->fleet_number }}</div>
                                         @endif
                                     @else
-                                        <span class="badge bg-soft-secondary text-secondary">Unassigned</span>
+                                        <span class="badge badge-subtle-secondary">Unassigned</span>
                                     @endif
                                 </td>
                                 <td>
                                     {{ $driver->branch?->name ?? 'Headquarters' }}
-                                    <div class="fs--2 text-capitalize text-muted">{{ str_replace('_', ' ', $driver->employment_type) }}</div>
+                                    <div class="fs-11 text-capitalize text-muted">{{ str_replace('_', ' ', $driver->employment_type) }}</div>
                                 </td>
                                 <td>
-                                    <div class="fw-semi-bold">PKR {{ number_format($driver->basic_salary, 2) }} <span class="fs--2 text-muted">/mo</span></div>
-                                    <div class="fs--2 text-muted">Trip: PKR {{ number_format($driver->per_trip_allowance, 2) }} | Batta: PKR {{ number_format($driver->daily_batta, 2) }}</div>
+                                    <div class="fw-semi-bold">PKR {{ number_format($driver->basic_salary, 2) }} <span class="fs-11 text-muted">/mo</span></div>
+                                    <div class="fs-11 text-muted">Trip: PKR {{ number_format($driver->per_trip_allowance, 2) }} | Batta: PKR {{ number_format($driver->daily_batta, 2) }}</div>
                                 </td>
                                 <td>
                                     @php
                                         $advanceBal = (float) $driver->total_advances_balance;
                                     @endphp
                                     @if($advanceBal > 0)
-                                        <span class="badge bg-soft-warning text-dark fw-bold">PKR {{ number_format($advanceBal, 2) }}</span>
+                                        <span class="badge badge-subtle-warning text-dark fw-bold">PKR {{ number_format($advanceBal, 2) }}</span>
                                     @else
-                                        <span class="badge bg-soft-success text-success">PKR 0.00</span>
+                                        <span class="badge badge-subtle-success">PKR 0.00</span>
                                     @endif
                                 </td>
                                 <td>
                                     @switch($driver->status)
                                         @case('available')
-                                            <span class="badge bg-soft-success text-success"><i class="fas fa-check-circle me-1"></i> Available</span>
+                                            <span class="badge badge-subtle-success"><i class="fas fa-check-circle me-1"></i> Available</span>
                                             @break
                                         @case('on_trip')
-                                            <span class="badge bg-soft-primary text-primary"><i class="fas fa-route me-1"></i> On Trip</span>
+                                            <span class="badge badge-subtle-primary"><i class="fas fa-route me-1"></i> On Trip</span>
                                             @break
                                         @case('on_leave')
-                                            <span class="badge bg-soft-warning text-warning"><i class="fas fa-umbrella-beach me-1"></i> On Leave</span>
+                                            <span class="badge badge-subtle-warning"><i class="fas fa-umbrella-beach me-1"></i> On Leave</span>
                                             @break
                                         @case('suspended')
-                                            <span class="badge bg-soft-danger text-danger"><i class="fas fa-ban me-1"></i> Suspended</span>
+                                            <span class="badge badge-subtle-danger"><i class="fas fa-ban me-1"></i> Suspended</span>
                                             @break
                                         @case('terminated')
-                                            <span class="badge bg-soft-dark text-dark"><i class="fas fa-times-circle me-1"></i> Terminated</span>
+                                            <span class="badge badge-subtle-dark"><i class="fas fa-times-circle me-1"></i> Terminated</span>
                                             @break
                                         @default
-                                            <span class="badge bg-soft-secondary text-secondary">{{ ucfirst($driver->status) }}</span>
+                                            <span class="badge badge-subtle-secondary">{{ ucfirst($driver->status) }}</span>
                                     @endswitch
                                 </td>
                                 <td class="text-end">
@@ -197,7 +197,7 @@
         <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" aria-modal="true" role="dialog">
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header bg-light py-2">
+                    <div class="modal-header bg-body-tertiary py-2">
                         <h6 class="modal-title text-primary fw-bold">
                             <i class="fas fa-user-plus me-1"></i> {{ $isEditingDriver ? 'Edit Commercial Driver Profile' : 'Register New Commercial Driver' }}
                         </h6>
@@ -205,40 +205,40 @@
                     </div>
                     <form wire:submit.prevent="saveDriver">
                         <div class="modal-body p-3">
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">1. Personal & Contact Identity</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">1. Personal & Contact Identity</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Driver Full Name <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Driver Full Name <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('name') is-invalid @enderror" wire:model="name" placeholder="e.g. Muhammad Aslam Khan">
                                     @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Father's Name</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Father's Name</label>
                                     <input type="text" class="form-control form-control-sm @error('father_name') is-invalid @enderror" wire:model="father_name" placeholder="e.g. Haji Ghulam Rasool">
                                     @error('father_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">CNIC Number <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">CNIC Number <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('cnic_number') is-invalid @enderror" wire:model="cnic_number" placeholder="37405-1234567-1">
                                     @error('cnic_number') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Mobile Phone <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Mobile Phone <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('phone') is-invalid @enderror" wire:model="phone" placeholder="0300-1234567">
                                     @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Secondary Phone</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Secondary Phone</label>
                                     <input type="text" class="form-control form-control-sm @error('secondary_phone') is-invalid @enderror" wire:model="secondary_phone" placeholder="0345-7654321">
                                     @error('secondary_phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Date of Birth</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Date of Birth</label>
                                     <input type="date" class="form-control form-control-sm @error('date_of_birth') is-invalid @enderror" wire:model="date_of_birth">
                                     @error('date_of_birth') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Blood Group</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Blood Group</label>
                                     <select class="form-select form-select-sm @error('blood_group') is-invalid @enderror" wire:model="blood_group">
                                         <option value="A+">A+</option>
                                         <option value="A-">A-</option>
@@ -252,7 +252,7 @@
                                     @error('blood_group') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Branch / Terminal Base</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Branch / Terminal Base</label>
                                     <select class="form-select form-select-sm @error('branch_id') is-invalid @enderror" wire:model="branch_id">
                                         <option value="">Headquarters / All Branches</option>
                                         @foreach($branches as $branch)
@@ -262,21 +262,21 @@
                                     @error('branch_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fs--1 fw-semi-bold">Residential Address</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Residential Address</label>
                                     <input type="text" class="form-control form-control-sm @error('address') is-invalid @enderror" wire:model="address" placeholder="e.g. House # 12, Mohallah Transport, Rawalpindi">
                                     @error('address') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">2. Commercial Driving License Compliance</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">2. Commercial Driving License Compliance</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">License Number <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">License Number <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('license_number') is-invalid @enderror" wire:model="license_number" placeholder="DL-12345678">
                                     @error('license_number') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">License Category <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">License Category <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm @error('license_category') is-invalid @enderror" wire:model="license_category">
                                         <option value="HTV">HTV (Heavy Transport Vehicle)</option>
                                         <option value="LTV">LTV (Light Transport Vehicle)</option>
@@ -287,40 +287,40 @@
                                     @error('license_category') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">License Expiry Date <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">License Expiry Date <span class="text-danger">*</span></label>
                                     <input type="date" class="form-control form-control-sm @error('license_expiry_date') is-invalid @enderror" wire:model="license_expiry_date">
                                     @error('license_expiry_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="form-label fs--1 fw-semi-bold">Issuing Authority</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Issuing Authority</label>
                                     <input type="text" class="form-control form-control-sm @error('license_issuing_authority') is-invalid @enderror" wire:model="license_issuing_authority" placeholder="e.g. National Highways & Motorway Police / Islamabad Traffic Police">
                                     @error('license_issuing_authority') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">3. Emergency Contact Details</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">3. Emergency Contact Details</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Emergency Contact Name</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Emergency Contact Name</label>
                                     <input type="text" class="form-control form-control-sm @error('emergency_contact_name') is-invalid @enderror" wire:model="emergency_contact_name" placeholder="e.g. Tariq Khan">
                                     @error('emergency_contact_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Relationship</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Relationship</label>
                                     <input type="text" class="form-control form-control-sm @error('emergency_contact_relation') is-invalid @enderror" wire:model="emergency_contact_relation" placeholder="e.g. Brother, Uncle, Wife">
                                     @error('emergency_contact_relation') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Emergency Phone</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Emergency Phone</label>
                                     <input type="text" class="form-control form-control-sm @error('emergency_contact_phone') is-invalid @enderror" wire:model="emergency_contact_phone" placeholder="0301-9876543">
                                     @error('emergency_contact_phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">4. Employment Terms & Compensation Structure</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">4. Employment Terms & Compensation Structure</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Employment Type <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Employment Type <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm @error('employment_type') is-invalid @enderror" wire:model="employment_type">
                                         <option value="permanent">Permanent Staff</option>
                                         <option value="contractual">Contractual</option>
@@ -330,17 +330,17 @@
                                     @error('employment_type') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Basic Monthly Salary (PKR)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Basic Monthly Salary (PKR)</label>
                                     <input type="number" step="0.01" class="form-control form-control-sm @error('basic_salary') is-invalid @enderror" wire:model="basic_salary">
                                     @error('basic_salary') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Per-Trip Allowance (PKR)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Per-Trip Allowance (PKR)</label>
                                     <input type="number" step="0.01" class="form-control form-control-sm @error('per_trip_allowance') is-invalid @enderror" wire:model="per_trip_allowance">
                                     @error('per_trip_allowance') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Daily Batta / Food (PKR)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Daily Batta / Food (PKR)</label>
                                     <input type="number" step="0.01" class="form-control form-control-sm @error('daily_batta') is-invalid @enderror" wire:model="daily_batta">
                                     @error('daily_batta') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
@@ -348,7 +348,7 @@
 
                             <div class="row g-2">
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Duty Status <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Duty Status <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm @error('status') is-invalid @enderror" wire:model="status">
                                         <option value="available">Available for Dispatch</option>
                                         <option value="on_trip">On Active Trip</option>
@@ -359,13 +359,13 @@
                                     @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-8">
-                                    <label class="form-label fs--1 fw-semi-bold">Operational Notes</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Operational Notes</label>
                                     <input type="text" class="form-control form-control-sm @error('notes') is-invalid @enderror" wire:model="notes" placeholder="e.g. Experienced in Karachi-Lahore N-5 / M-5 long-haul freight corridors">
                                     @error('notes') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer bg-light py-2">
+                        <div class="modal-footer bg-body-tertiary py-2">
                             <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showDriverModal', false)">Cancel</button>
                             <button type="submit" class="btn btn-primary btn-sm">
                                 <i class="fas fa-save me-1"></i> {{ $isEditingDriver ? 'Save Changes' : 'Register Driver' }}
@@ -394,23 +394,23 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <strong>Driver:</strong> {{ $advancingDriver->name }} ({{ $advancingDriver->cnic_number }})
-                                        <div class="fs--2 text-muted">Phone: {{ $advancingDriver->phone }}</div>
+                                        <div class="fs-11 text-muted">Phone: {{ $advancingDriver->phone }}</div>
                                     </div>
                                     <div class="text-end">
-                                        <div class="fs--2 text-muted">Current Balance</div>
-                                        <div class="fw-bold text-dark fs-0">PKR {{ number_format($advancingDriver->total_advances_balance, 2) }}</div>
+                                        <div class="fs-11 text-muted">Current Balance</div>
+                                        <div class="fw-bold text-dark fs-9">PKR {{ number_format($advancingDriver->total_advances_balance, 2) }}</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fs--1 fw-semi-bold">Advance Amount (PKR) <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10 fw-semi-bold">Advance Amount (PKR) <span class="text-danger">*</span></label>
                                 <input type="number" step="0.01" class="form-control form-control-sm @error('advance_amount') is-invalid @enderror" wire:model="advance_amount">
                                 @error('advance_amount') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fs--1 fw-semi-bold">Purpose / Advance Heading <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10 fw-semi-bold">Purpose / Advance Heading <span class="text-danger">*</span></label>
                                 <select class="form-select form-select-sm @error('advance_purpose') is-invalid @enderror" wire:model="advance_purpose">
                                     <option value="Trip Diesel & Highway Allowance">Trip Diesel & Highway Allowance</option>
                                     <option value="Toll Taxes & Weighbridge Cash">Toll Taxes & Weighbridge Cash</option>
@@ -423,7 +423,7 @@
 
                             <div class="row g-2 mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Payment Method <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Payment Method <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm @error('payment_method') is-invalid @enderror" wire:model="payment_method">
                                         <option value="cash">Petty Cash</option>
                                         <option value="bank_transfer">Bank Transfer</option>
@@ -434,19 +434,19 @@
                                     @error('payment_method') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Payment / Cheque / Txn Ref</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Payment / Cheque / Txn Ref</label>
                                     <input type="text" class="form-control form-control-sm @error('advance_reference') is-invalid @enderror" wire:model="advance_reference" placeholder="e.g. TXN-839210">
                                     @error('advance_reference') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
                             <div class="mb-2">
-                                <label class="form-label fs--1 fw-semi-bold">Remarks / Instructions</label>
+                                <label class="form-label fs-10 fw-semi-bold">Remarks / Instructions</label>
                                 <textarea class="form-control form-control-sm @error('advance_notes') is-invalid @enderror" rows="2" wire:model="advance_notes" placeholder="Any specific adjustment instructions or trip voucher notes..."></textarea>
                                 @error('advance_notes') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
-                        <div class="modal-footer bg-light py-2">
+                        <div class="modal-footer bg-body-tertiary py-2">
                             <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showAdvanceModal', false)">Cancel</button>
                             <button type="submit" class="btn btn-warning btn-sm fw-bold">
                                 <i class="fas fa-check-circle me-1"></i> Disburse Advance & Issue Voucher
@@ -463,7 +463,7 @@
         <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" aria-modal="true" role="dialog">
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header bg-light py-2">
+                    <div class="modal-header bg-body-tertiary py-2">
                         <h6 class="modal-title text-primary fw-bold">
                             <i class="fas fa-id-card me-1"></i> Driver Dossier: {{ $viewingDriver->name }}
                         </h6>
@@ -474,61 +474,61 @@
                             <div class="col-md-6">
                                 <div class="card h-100 bg-light border-0">
                                     <div class="card-body p-3">
-                                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Personal Information</h6>
-                                        <div class="fs--1 mb-1"><strong>CNIC:</strong> {{ $viewingDriver->cnic_number }}</div>
-                                        <div class="fs--1 mb-1"><strong>Father's Name:</strong> {{ $viewingDriver->father_name ?? 'N/A' }}</div>
-                                        <div class="fs--1 mb-1"><strong>Phone:</strong> {{ $viewingDriver->phone }}</div>
-                                        <div class="fs--1 mb-1"><strong>Secondary Phone:</strong> {{ $viewingDriver->secondary_phone ?? 'N/A' }}</div>
-                                        <div class="fs--1 mb-1"><strong>Blood Group:</strong> <span class="badge bg-soft-danger text-danger">{{ $viewingDriver->blood_group ?? 'N/A' }}</span></div>
-                                        <div class="fs--1 mb-1"><strong>Address:</strong> {{ $viewingDriver->address ?? 'N/A' }}</div>
-                                        <div class="fs--1"><strong>Emergency:</strong> {{ $viewingDriver->emergency_contact_name }} ({{ $viewingDriver->emergency_contact_relation }}) - {{ $viewingDriver->emergency_contact_phone }}</div>
+                                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Personal Information</h6>
+                                        <div class="fs-10 mb-1"><strong>CNIC:</strong> {{ $viewingDriver->cnic_number }}</div>
+                                        <div class="fs-10 mb-1"><strong>Father's Name:</strong> {{ $viewingDriver->father_name ?? 'N/A' }}</div>
+                                        <div class="fs-10 mb-1"><strong>Phone:</strong> {{ $viewingDriver->phone }}</div>
+                                        <div class="fs-10 mb-1"><strong>Secondary Phone:</strong> {{ $viewingDriver->secondary_phone ?? 'N/A' }}</div>
+                                        <div class="fs-10 mb-1"><strong>Blood Group:</strong> <span class="badge badge-subtle-danger">{{ $viewingDriver->blood_group ?? 'N/A' }}</span></div>
+                                        <div class="fs-10 mb-1"><strong>Address:</strong> {{ $viewingDriver->address ?? 'N/A' }}</div>
+                                        <div class="fs-10"><strong>Emergency:</strong> {{ $viewingDriver->emergency_contact_name }} ({{ $viewingDriver->emergency_contact_relation }}) - {{ $viewingDriver->emergency_contact_phone }}</div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="card h-100 bg-light border-0">
                                     <div class="card-body p-3">
-                                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Professional & Duty Status</h6>
-                                        <div class="fs--1 mb-1"><strong>License Number:</strong> {{ $viewingDriver->license_number }}</div>
-                                        <div class="fs--1 mb-1"><strong>Category:</strong> <span class="badge bg-soft-info text-info">{{ $viewingDriver->license_category }}</span></div>
-                                        <div class="fs--1 mb-1"><strong>Issuing Authority:</strong> {{ $viewingDriver->license_issuing_authority ?? 'N/A' }}</div>
-                                        <div class="fs--1 mb-1"><strong>License Expiry:</strong> {{ $viewingDriver->license_expiry_date?->format('d M Y') }}</div>
-                                        <div class="fs--1 mb-1"><strong>Current Vehicle:</strong> {{ $viewingDriver->currentVehicle?->registration_number ?? 'None (Unassigned)' }}</div>
-                                        <div class="fs--1 mb-1"><strong>Branch:</strong> {{ $viewingDriver->branch?->name ?? 'Headquarters' }}</div>
-                                        <div class="fs--1"><strong>Status:</strong> <span class="badge bg-soft-primary text-primary">{{ ucfirst($viewingDriver->status) }}</span></div>
+                                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Professional & Duty Status</h6>
+                                        <div class="fs-10 mb-1"><strong>License Number:</strong> {{ $viewingDriver->license_number }}</div>
+                                        <div class="fs-10 mb-1"><strong>Category:</strong> <span class="badge badge-subtle-info">{{ $viewingDriver->license_category }}</span></div>
+                                        <div class="fs-10 mb-1"><strong>Issuing Authority:</strong> {{ $viewingDriver->license_issuing_authority ?? 'N/A' }}</div>
+                                        <div class="fs-10 mb-1"><strong>License Expiry:</strong> {{ $viewingDriver->license_expiry_date?->format('d M Y') }}</div>
+                                        <div class="fs-10 mb-1"><strong>Current Vehicle:</strong> {{ $viewingDriver->currentVehicle?->registration_number ?? 'None (Unassigned)' }}</div>
+                                        <div class="fs-10 mb-1"><strong>Branch:</strong> {{ $viewingDriver->branch?->name ?? 'Headquarters' }}</div>
+                                        <div class="fs-10"><strong>Status:</strong> <span class="badge badge-subtle-primary">{{ ucfirst($viewingDriver->status) }}</span></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Compensation & Advance Summary -->
-                        <div class="card bg-soft-primary border-0 mb-3">
+                        <div class="card bg-primary-subtle border-0 mb-3">
                             <div class="card-body p-3">
                                 <div class="row g-2 text-center">
                                     <div class="col-md-3">
-                                        <div class="fs--2 text-muted">Basic Salary</div>
-                                        <div class="fw-bold fs-0 text-primary">PKR {{ number_format($viewingDriver->basic_salary, 2) }}</div>
+                                        <div class="fs-11 text-muted">Basic Salary</div>
+                                        <div class="fw-bold fs-9 text-primary">PKR {{ number_format($viewingDriver->basic_salary, 2) }}</div>
                                     </div>
                                     <div class="col-md-3">
-                                        <div class="fs--2 text-muted">Per Trip Allowance</div>
-                                        <div class="fw-bold fs-0 text-info">PKR {{ number_format($viewingDriver->per_trip_allowance, 2) }}</div>
+                                        <div class="fs-11 text-muted">Per Trip Allowance</div>
+                                        <div class="fw-bold fs-9 text-info">PKR {{ number_format($viewingDriver->per_trip_allowance, 2) }}</div>
                                     </div>
                                     <div class="col-md-3">
-                                        <div class="fs--2 text-muted">Daily Batta</div>
-                                        <div class="fw-bold fs-0 text-success">PKR {{ number_format($viewingDriver->daily_batta, 2) }}</div>
+                                        <div class="fs-11 text-muted">Daily Batta</div>
+                                        <div class="fw-bold fs-9 text-success">PKR {{ number_format($viewingDriver->daily_batta, 2) }}</div>
                                     </div>
                                     <div class="col-md-3">
-                                        <div class="fs--2 text-muted">Total Outstanding Advances</div>
-                                        <div class="fw-bold fs-0 text-warning">PKR {{ number_format($viewingDriver->total_advances_balance, 2) }}</div>
+                                        <div class="fs-11 text-muted">Total Outstanding Advances</div>
+                                        <div class="fw-bold fs-9 text-warning">PKR {{ number_format($viewingDriver->total_advances_balance, 2) }}</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Recent Advances Table -->
-                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Recent Cash Advances & Vouchers</h6>
+                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Recent Cash Advances & Vouchers</h6>
                         <div class="table-responsive">
-                            <table class="table table-sm table-bordered fs--2 mb-0">
+                            <table class="table table-sm table-bordered fs-11 mb-0">
                                 <thead class="bg-200">
                                     <tr>
                                         <th>Voucher #</th>
@@ -564,7 +564,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="modal-footer bg-light py-2">
+                    <div class="modal-footer bg-body-tertiary py-2">
                         <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showDetailModal', false)">Close</button>
                     </div>
                 </div>

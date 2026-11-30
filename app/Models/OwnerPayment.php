@@ -50,6 +50,11 @@ class OwnerPayment extends Model
         'amount' => 'decimal:2',
     ];
 
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
+
     public function owner(): BelongsTo
     {
         return $this->belongsTo(VehicleOwner::class, 'vehicle_owner_id');
@@ -58,11 +63,6 @@ class OwnerPayment extends Model
     public function settlement(): BelongsTo
     {
         return $this->belongsTo(OwnerSettlement::class, 'owner_settlement_id');
-    }
-
-    public function branch(): BelongsTo
-    {
-        return $this->belongsTo(Branch::class, 'branch_id');
     }
 
     public function createdByUser(): BelongsTo

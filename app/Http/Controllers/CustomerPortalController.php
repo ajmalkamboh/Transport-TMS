@@ -25,22 +25,27 @@ class CustomerPortalController extends Controller
      */
     public function dashboard(Request $request): View
     {
-        $user = auth()->user();
         $customer = $this->resolveCustomer();
 
-        $companyId = $user->company_id;
+        $companyId = $customer->company_id;
         $customerId = $customer->id;
 
         $activeConsignmentsCount = Consignment::withoutGlobalScopes()
             ->where('company_id', $companyId)
             ->where('customer_id', $customerId)
-            ->whereIn('delivery_status', [Consignment::STATUS_BOOKED, Consignment::STATUS_DISPATCHED, Consignment::STATUS_IN_TRANSIT])
+            ->whereIn('status', [
+                Consignment::STATUS_BOOKED,
+                Consignment::STATUS_AT_ORIGIN_HUB,
+                Consignment::STATUS_DISPATCHED_IN_TRANSIT,
+                Consignment::STATUS_AT_DESTINATION_HUB,
+                Consignment::STATUS_OUT_FOR_DELIVERY,
+            ])
             ->count();
 
         $deliveredCount = Consignment::withoutGlobalScopes()
             ->where('company_id', $companyId)
             ->where('customer_id', $customerId)
-            ->whereIn('delivery_status', [Consignment::STATUS_DELIVERED, 'delivered_full'])
+            ->where('status', Consignment::STATUS_DELIVERED)
             ->count();
 
         $unpaidInvoicesCount = CustomerInvoice::withoutGlobalScopes()
@@ -87,7 +92,7 @@ class CustomerPortalController extends Controller
     {
         $customer = $this->resolveCustomer();
         $query = Consignment::withoutGlobalScopes()
-            ->where('company_id', auth()->user()->company_id)
+            ->where('company_id', $customer->company_id)
             ->where('customer_id', $customer->id)
             ->with(['branch', 'trips.resources.vehicle']);
 
@@ -95,13 +100,13 @@ class CustomerPortalController extends Controller
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('consignment_number', 'like', "%{$search}%")
-                  ->orWhere('origin_city', 'like', "%{$search}%")
-                  ->orWhere('destination_city', 'like', "%{$search}%");
+                  ->orWhere('pickup_point', 'like', "%{$search}%")
+                  ->orWhere('consignee_city', 'like', "%{$search}%");
             });
         }
 
         if ($request->filled('status')) {
-            $query->where('delivery_status', $request->input('status'));
+            $query->where('status', $request->input('status'));
         }
 
         $consignments = $query->latest('id')->paginate(15);
@@ -148,7 +153,7 @@ class CustomerPortalController extends Controller
     {
         $customer = $this->resolveCustomer();
         $query = CustomerInvoice::withoutGlobalScopes()
-            ->where('company_id', auth()->user()->company_id)
+            ->where('company_id', $customer->company_id)
             ->where('customer_id', $customer->id);
 
         if ($request->filled('status')) {
@@ -198,24 +203,40 @@ class CustomerPortalController extends Controller
     protected function resolveCustomer(): Customer
     {
         $user = auth()->user();
-        if (!$user->customer_id) {
-            abort(403, 'Access restricted to customer portal accounts.');
+        $companyId = $this->tenantContext->getCompanyId() ?? $user->company_id;
+
+        if ($user->customer_id) {
+            $customer = Customer::withoutGlobalScopes()
+                ->where('company_id', $companyId)
+                ->find($user->customer_id);
+
+            if (!$customer) {
+                abort(404, 'Associated customer account not found.');
+            }
+
+            return $customer;
         }
 
-        $customer = Customer::withoutGlobalScopes()
-            ->where('company_id', $user->company_id)
-            ->find($user->customer_id);
+        if ($user->isSuperAdmin() || $user->isTenantAdmin()) {
+            $customer = Customer::withoutGlobalScopes()
+                ->where('company_id', $companyId)
+                ->orderBy('id')
+                ->first();
 
-        if (!$customer) {
-            abort(404, 'Associated customer account not found.');
+            if ($customer) {
+                return $customer;
+            }
         }
 
-        return $customer;
+        abort(403, 'Access restricted to customer portal accounts.');
     }
 
     protected function authorizeCustomerAccess(Consignment $consignment): void
     {
         $user = auth()->user();
+        if ($user->isSuperAdmin() || ($user->isTenantAdmin() && $consignment->company_id === $user->company_id)) {
+            return;
+        }
         if ($consignment->company_id !== $user->company_id || $consignment->customer_id !== $user->customer_id) {
             abort(403, 'Unauthorized access to consignment.');
         }

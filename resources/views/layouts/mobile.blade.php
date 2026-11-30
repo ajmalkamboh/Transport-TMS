@@ -1,76 +1,116 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-gray-900 text-gray-100">
+<html data-bs-theme="dark" lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <meta name="theme-color" content="#4f46e5">
+    <meta name="theme-color" content="#2c7be5">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/favicons/favicon.ico') }}">
     <title>{{ $title ?? 'TMS Driver Portal' }}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="{{ asset('assets/js/config.js') }}"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,600,700%7cPoppins:300,400,500,600,700,800,900&amp;display=swap" rel="stylesheet">
+    <link href="{{ asset('assets/css/theme.min.css') }}" rel="stylesheet" id="style-default">
+    <link href="{{ asset('assets/css/user.min.css') }}" rel="stylesheet" id="user-style-default">
     <style>
-        body { -webkit-tap-highlight-color: transparent; }
+        body { -webkit-tap-highlight-color: transparent; padding-bottom: 4.5rem; }
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            backdrop-filter: blur(10px);
+        }
     </style>
 </head>
-<body class="h-full flex flex-col font-sans antialiased selection:bg-indigo-500 selection:text-white">
-    <!-- Top Mobile App Bar -->
-    <header class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-        <div class="flex items-center space-x-2">
-            <span class="p-1.5 bg-indigo-600 rounded-lg text-white font-black text-sm">TMS</span>
-            <span class="font-bold text-sm tracking-wide">Driver Portal</span>
-        </div>
-        <div class="flex items-center space-x-3 text-xs">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
-            <span class="text-gray-300">{{ auth()->user()?->name ?? 'Driver' }}</span>
-            <form method="POST" action="{{ route('logout') }}" class="inline">
-                @csrf
-                <button type="submit" class="text-red-400 hover:text-red-300 font-semibold ml-2">Exit</button>
-            </form>
-        </div>
-    </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 overflow-y-auto p-4 pb-20">
-        @if(session('success'))
-            <div class="mb-4 bg-green-900 border border-green-700 text-green-200 px-3 py-2 rounded text-xs flex items-center justify-between">
-                <span>{{ session('success') }}</span>
+<body>
+    <main class="main" id="top">
+        <!-- Falcon Mobile Sticky Glass Top Bar -->
+        <nav class="navbar navbar-glass sticky-top border-bottom px-3 py-2">
+            <div class="d-flex align-items-center justify-content-between w-100">
+                <a class="navbar-brand d-flex align-items-center py-0 me-0" href="{{ route('mobile.driver.dashboard') }}">
+                    <img class="me-2" src="{{ asset('assets/img/icons/spot-illustrations/falcon.png') }}" alt="TMS" width="28" />
+                    <span class="font-sans-serif fw-bolder text-primary fs-8">TMS</span>
+                    <span class="badge badge-subtle-primary ms-2 fs-11">Driver App</span>
+                </a>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge badge-subtle-success fs-11">
+                        <span class="fas fa-circle me-1" style="font-size: 7px;"></span>{{ auth()->user()?->name ?? 'Driver' }}
+                    </span>
+                    <button class="btn btn-falcon-default btn-sm px-2 py-1" type="button" value="light" data-theme-control="theme" title="Toggle Light/Dark" onclick="document.documentElement.setAttribute('data-bs-theme', document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark')">
+                        <span class="fas fa-adjust fs-10"></span>
+                    </button>
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-falcon-danger btn-sm px-2 py-1 fs-11">
+                            <span class="fas fa-sign-out-alt"></span>
+                        </button>
+                    </form>
+                </div>
             </div>
-        @endif
-        @if(session('error'))
-            <div class="mb-4 bg-red-900 border border-red-700 text-red-200 px-3 py-2 rounded text-xs flex items-center justify-between">
-                <span>{{ session('error') }}</span>
-            </div>
-        @endif
+        </nav>
 
-        {{ $slot ?? '' }}
-        @yield('content')
+        <!-- Main Mobile Container -->
+        <div class="container-fluid py-3 px-3" style="max-width: 640px;">
+            @if(session('success'))
+                <div class="alert alert-success border-0 d-flex align-items-center py-2 px-3 fs-10 mb-3" role="alert">
+                    <span class="fas fa-check-circle me-2"></span>
+                    <div class="flex-1">{{ session('success') }}</div>
+                    <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            @if(session('error'))
+                <div class="alert alert-danger border-0 d-flex align-items-center py-2 px-3 fs-10 mb-3" role="alert">
+                    <span class="fas fa-exclamation-circle me-2"></span>
+                    <div class="flex-1">{{ session('error') }}</div>
+                    <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            {{ $slot ?? '' }}
+            @yield('content')
+        </div>
+
+        <!-- Falcon Mobile Bottom Bar -->
+        <nav class="mobile-bottom-nav bg-body-emphasis border-top py-2 px-4 shadow-lg">
+            <div class="d-flex justify-content-around align-items-center" style="max-width: 640px; margin: 0 auto;">
+                <a href="{{ route('mobile.driver.dashboard') }}" class="text-decoration-none d-flex flex-column align-items-center fs-11 fw-semi-bold {{ request()->routeIs('mobile.driver.dashboard') ? 'text-primary' : 'text-600' }}">
+                    <span class="fas fa-route fs-8 mb-1"></span>
+                    <span>My Trips</span>
+                </a>
+                <button type="button" onclick="captureCurrentLocation()" class="btn btn-link text-decoration-none p-0 d-flex flex-column align-items-center fs-11 fw-semi-bold text-info">
+                    <span class="fas fa-satellite-dish fs-8 mb-1"></span>
+                    <span>Send GPS</span>
+                </button>
+                @if(!auth()->user()?->driver_id)
+                <a href="{{ route('dashboard') }}" class="text-decoration-none d-flex flex-column align-items-center fs-11 fw-semi-bold text-600">
+                    <span class="fas fa-desktop fs-8 mb-1"></span>
+                    <span>ERP Desk</span>
+                </a>
+                @endif
+            </div>
+        </nav>
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 inset-x-0 bg-gray-800 border-t border-gray-700 py-2 px-6 flex justify-around items-center z-30">
-        <a href="{{ route('mobile.driver.dashboard') }}" class="flex flex-col items-center text-xs font-medium {{ request()->routeIs('mobile.driver.dashboard') ? 'text-indigo-400' : 'text-gray-400 hover:text-gray-200' }}">
-            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
-            Dashboard
-        </a>
-        <button onclick="captureCurrentLocation()" class="flex flex-col items-center text-xs font-medium text-gray-400 hover:text-indigo-400">
-            <svg class="w-5 h-5 mb-0.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            Send GPS
-        </button>
-    </nav>
-
+    <script src="{{ asset('vendors/popper/popper.min.js') }}"></script>
+    <script src="{{ asset('vendors/bootstrap/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('vendors/is/is.min.js') }}"></script>
+    <script src="{{ asset('vendors/fontawesome/all.min.js') }}"></script>
+    <script src="{{ asset('vendors/lodash/lodash.min.js') }}"></script>
+    <script src="{{ asset('assets/js/theme.min.js') }}"></script>
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed', err));
+            navigator.serviceWorker.register('/sw.js').catch(function(err) { console.log('SW registration failed', err); });
         }
 
         function captureCurrentLocation() {
             if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(position => {
+                navigator.geolocation.getCurrentPosition(function(position) {
                     fetch('{{ route("mobile.driver.location") }}', {
                         method: 'POST',
                         headers: {
@@ -83,10 +123,10 @@
                             speed_kmh: position.coords.speed ? (position.coords.speed * 3.6) : 0,
                             heading: position.coords.heading || 0
                         })
-                    }).then(r => r.json()).then(data => {
+                    }).then(function(r) { return r.json(); }).then(function() {
                         alert('Location captured and uploaded successfully!');
-                    }).catch(e => alert('Failed to sync location.'));
-                }, error => {
+                    }).catch(function() { alert('Failed to sync location.'); });
+                }, function(error) {
                     alert('Geolocation access denied or unavailable: ' + error.message);
                 });
             } else {
@@ -96,4 +136,3 @@
     </script>
 </body>
 </html>
-

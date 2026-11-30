@@ -6,32 +6,32 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $settlement->company->name }}</h4>
-        <div class="text-muted fs--1">DRIVER VOYAGE SETTLEMENT SHEET</div>
-        <div class="text-muted fs--2">{{ $settlement->branch?->name ?: 'Central Operations' }} | Date: {{ $settlement->settlement_date->format('d M Y') }}</div>
+        <div class="text-muted fs-10">DRIVER VOYAGE SETTLEMENT SHEET</div>
+        <div class="text-muted fs-11">{{ $settlement->branch?->name ?: 'Central Operations' }} | Date: {{ $settlement->settlement_date->format('d M Y') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-{{ $settlement->status === 'posted' ? 'success' : 'secondary' }} fs--2 mb-1">
+        <div class="badge bg-{{ $settlement->status === 'posted' ? 'success' : 'secondary' }} fs-11 mb-1">
             {{ strtoupper($settlement->status) }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">{{ $settlement->settlement_number }}</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $settlement->settlement_number }}</div>
     </div>
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">DRIVER PARTICULARS:</h6>
-            <div class="fs--1"><strong>{{ $settlement->driver?->name }}</strong></div>
-            <div class="fs--2 text-muted">CNIC: {{ $settlement->driver?->cnic_number ?: 'N/A' }} | License: {{ $settlement->driver?->license_number }}</div>
-            <div class="fs--2 text-muted">Phone: {{ $settlement->driver?->phone }}</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">DRIVER PARTICULARS:</h6>
+            <div class="fs-10"><strong>{{ $settlement->driver?->name }}</strong></div>
+            <div class="fs-11 text-muted">CNIC: {{ $settlement->driver?->cnic_number ?: 'N/A' }} | License: {{ $settlement->driver?->license_number }}</div>
+            <div class="fs-11 text-muted">Phone: {{ $settlement->driver?->phone }}</div>
         </div>
     </div>
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">VOYAGE DETAILS:</h6>
-            <div class="fs--1"><strong>Trip Reference:</strong> {{ $settlement->trip?->trip_number ?: 'General Voyage Duty' }}</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">VOYAGE DETAILS:</h6>
+            <div class="fs-10"><strong>Trip Reference:</strong> {{ $settlement->trip?->trip_number ?: 'General Voyage Duty' }}</div>
             @if($settlement->voucher)
-                <div class="fs--2 text-muted">GL Voucher Ref: {{ $settlement->voucher->voucher_number }}</div>
+                <div class="fs-11 text-muted">GL Voucher Ref: {{ $settlement->voucher->voucher_number }}</div>
             @endif
         </div>
     </div>
@@ -88,10 +88,10 @@
 
 <div class="row text-center mt-5">
     <div class="col-6">
-        <div class="border-top pt-1 fs--2">Driver Signature / Acknowledgment</div>
+        <div class="border-top pt-1 fs-11">Driver Signature / Acknowledgment</div>
     </div>
     <div class="col-6">
-        <div class="border-top pt-1 fs--2">Terminal Manager / Dispatcher Signature</div>
+        <div class="border-top pt-1 fs-11">Terminal Manager / Dispatcher Signature</div>
     </div>
 </div>
 @endsection

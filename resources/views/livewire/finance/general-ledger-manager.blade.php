@@ -24,7 +24,7 @@
             <div class="row g-2 mb-3">
                 <div class="col-md-5">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by voucher #, reference, narration...">
                     </div>
                 </div>
@@ -52,7 +52,7 @@
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light text-uppercase fs--1">
+                    <thead class="bg-200 text-900 text-uppercase fs-10">
                         <tr>
                             <th>Voucher #</th>
                             <th>Date</th>
@@ -70,18 +70,18 @@
                                 <td>
                                     <span class="badge bg-light text-dark font-monospace fw-bold">{{ $v->voucher_number }}</span>
                                     @if($v->reference_number)
-                                        <div class="text-muted fs--2">Ref: {{ $v->reference_number }}</div>
+                                        <div class="text-muted fs-11">Ref: {{ $v->reference_number }}</div>
                                     @endif
                                 </td>
-                                <td class="text-nowrap fs--1">
+                                <td class="text-nowrap fs-10">
                                     {{ $v->voucher_date->format('d M Y') }}
                                 </td>
                                 <td>
-                                    <span class="badge bg-secondary-subtle text-secondary text-uppercase">{{ str_replace('_', ' ', $v->voucher_type) }}</span>
+                                    <span class="badge badge-subtle-secondary text-uppercase">{{ str_replace('_', ' ', $v->voucher_type) }}</span>
                                 </td>
                                 <td style="max-width: 320px;">
-                                    <div class="text-truncate fw-semibold text-dark fs--1">{{ $v->narration }}</div>
-                                    <div class="fs--2 text-muted mt-1">
+                                    <div class="text-truncate fw-semibold text-dark fs-10">{{ $v->narration }}</div>
+                                    <div class="fs-11 text-muted mt-1">
                                         @foreach($v->items->take(2) as $it)
                                             <span class="badge bg-light text-dark">{{ $it->account?->account_code }} {{ $it->entry_type == 'debit' ? 'Dr' : 'Cr' }} {{ number_format($it->debit > 0 ? $it->debit : $it->credit, 2) }}</span>
                                         @endforeach
@@ -98,16 +98,16 @@
                                 </td>
                                 <td class="text-center">
                                     @if($v->isPosted())
-                                        <span class="badge bg-success-subtle text-success">Posted</span>
+                                        <span class="badge badge-subtle-success">Posted</span>
                                     @elseif($v->isReversed())
-                                        <span class="badge bg-danger-subtle text-danger" title="Reversed: {{ $v->reversal_reason }}">Reversed</span>
+                                        <span class="badge badge-subtle-danger" title="Reversed: {{ $v->reversal_reason }}">Reversed</span>
                                     @else
-                                        <span class="badge bg-warning-subtle text-warning">{{ ucfirst($v->status) }}</span>
+                                        <span class="badge badge-subtle-warning">{{ ucfirst($v->status) }}</span>
                                     @endif
                                 </td>
                                 <td class="text-end">
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('print.journal-voucher', $v->id) }}" target="_blank" class="btn btn-outline-secondary" title="Print Voucher">
+                                        <a href="{{ route('print.journal-voucher', $v->id) }}" target="_blank" class="btn btn-falcon-default" title="Print Voucher">
                                             <i class="fas fa-print"></i>
                                         </a>
                                         @if($v->isPosted())
@@ -185,7 +185,7 @@
 
                             <!-- Line Entries -->
                             <div class="card border border-light-subtle mb-3">
-                                <div class="card-header bg-light py-2 d-flex justify-content-between align-items-center">
+                                <div class="card-header bg-body-tertiary py-2 d-flex justify-content-between align-items-center">
                                     <span class="small fw-bold text-uppercase">Double-Entry Lines</span>
                                     <button type="button" wire:click="addLine" class="btn btn-xs btn-outline-primary">
                                         <i class="fas fa-plus me-1"></i> Add Line
@@ -196,7 +196,7 @@
                                     <div class="table-responsive">
                                         <table class="table table-sm align-middle mb-0">
                                             <thead>
-                                                <tr class="fs--2 text-muted text-uppercase">
+                                                <tr class="fs-11 text-muted text-uppercase">
                                                     <th style="width: 35%;">Ledger Account</th>
                                                     <th style="width: 25%;">Line Memo</th>
                                                     <th style="width: 18%;" class="text-end">Debit</th>
@@ -213,7 +213,7 @@
                                                     @endphp
                                                     <tr>
                                                         <td>
-                                                            <select wire:model="lines.{{ $idx }}.chart_of_account_id" class="form-select form-select-sm fs--1">
+                                                            <select wire:model="lines.{{ $idx }}.chart_of_account_id" class="form-select form-select-sm fs-10">
                                                                 <option value="">Select Account...</option>
                                                                 @foreach($accounts as $acc)
                                                                     <option value="{{ $acc->id }}">[{{ $acc->account_code }}] {{ $acc->account_name }}</option>
@@ -221,7 +221,7 @@
                                                             </select>
                                                         </td>
                                                         <td>
-                                                            <input type="text" wire:model="lines.{{ $idx }}.description" class="form-control form-control-sm fs--1" placeholder="Memo">
+                                                            <input type="text" wire:model="lines.{{ $idx }}.description" class="form-control form-control-sm fs-10" placeholder="Memo">
                                                         </td>
                                                         <td>
                                                             <input type="number" step="0.01" wire:model.live="lines.{{ $idx }}.debit" class="form-control form-control-sm font-monospace text-end" placeholder="0.00">
@@ -231,7 +231,7 @@
                                                         </td>
                                                         <td class="text-center">
                                                             @if(count($lines) > 2)
-                                                                <button type="button" wire:click="removeLine({{ $idx }})" class="btn btn-link text-danger p-0 fs--1">
+                                                                <button type="button" wire:click="removeLine({{ $idx }})" class="btn btn-link text-danger p-0 fs-10">
                                                                     <i class="fas fa-times"></i>
                                                                 </button>
                                                             @endif
@@ -239,7 +239,7 @@
                                                     </tr>
                                                 @endforeach
                                             </tbody>
-                                            <tfoot class="border-top fw-bold fs--1">
+                                            <tfoot class="border-top fw-bold fs-10">
                                                 <tr>
                                                     <td colspan="2" class="text-end">Totals:</td>
                                                     <td class="text-end font-monospace text-primary">{{ number_format($sumDebit, 2) }}</td>
@@ -292,7 +292,7 @@
                             <div class="mb-3">
                                 <label class="form-label small fw-bold">Mandatory Reversal Reason <span class="text-danger">*</span></label>
                                 <textarea wire:model="reversalReason" class="form-control form-control-sm" rows="3" placeholder="Provide audit reason for reversal..."></textarea>
-                                @error('reversalReason') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                @error('reversalReason') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="modal-footer">

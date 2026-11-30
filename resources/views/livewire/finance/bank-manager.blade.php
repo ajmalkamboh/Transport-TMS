@@ -29,11 +29,7 @@
                     <div class="card-body p-3">
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div>
-                                <span class="badge {{ match($acc->account_type) {
-                                    'bank' => 'bg-primary-subtle text-primary',
-                                    'cash_in_hand' => 'bg-success-subtle text-success',
-                                    default => 'bg-info-subtle text-info'
-                                } }} text-uppercase">
+                                <span class="badge {{ match($acc->account_type) { 'bank' => 'badge-subtle-primary ', 'cash_in_hand' => 'badge-subtle-success ', default => 'badge-subtle-info ' } }} text-uppercase">
                                     {{ str_replace('_', ' ', $acc->account_type) }}
                                 </span>
                                 <h6 class="fw-bold mt-1 mb-0">{{ $acc->account_name }}</h6>
@@ -45,21 +41,21 @@
                                 <button class="btn btn-link text-secondary p-0" data-bs-toggle="dropdown">
                                     <i class="fas fa-ellipsis-v"></i>
                                 </button>
-                                <ul class="dropdown-menu dropdown-menu-end fs--1">
+                                <ul class="dropdown-menu dropdown-menu-end fs-10">
                                     <li><a class="dropdown-item" href="#" wire:click.prevent="openReconcileModal({{ $acc->id }})"><i class="fas fa-check-circle me-1 text-success"></i> Reconcile</a></li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="mt-3">
-                            <span class="text-muted fs--2 text-uppercase fw-semibold">Current Book Balance</span>
+                            <span class="text-muted fs-11 text-uppercase fw-semibold">Current Book Balance</span>
                             <h4 class="fw-bold mb-0 font-monospace {{ (float)$acc->current_balance < 0 ? 'text-danger' : 'text-dark' }}">
                                 PKR {{ number_format($acc->current_balance, 2) }}
                             </h4>
                         </div>
 
                         @if($acc->account_number)
-                            <div class="mt-2 text-muted fs--2 font-monospace">
+                            <div class="mt-2 text-muted fs-11 font-monospace">
                                 A/C: {{ $acc->account_number }}
                             </div>
                         @endif
@@ -69,7 +65,7 @@
         @empty
             <div class="col-12">
                 <div class="card border-0 shadow-sm text-center py-4 text-muted">
-                    <i class="fas fa-university fs-3 mb-2"></i>
+                    <i class="fas fa-university fs-6 mb-2"></i>
                     <p class="mb-0">No bank or cash accounts configured. Click "Add Bank / Cash Account" to set up your treasury accounts.</p>
                 </div>
             </div>
@@ -78,13 +74,13 @@
 
     <!-- Reconciliations History Table -->
     <div class="card border-0 shadow-sm">
-        <div class="card-header bg-light py-2">
+        <div class="card-header bg-body-tertiary py-2">
             <h6 class="mb-0 fw-bold"><i class="fas fa-history me-1"></i> Bank Reconciliation History</h6>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light text-uppercase fs--1">
+                    <thead class="bg-200 text-900 text-uppercase fs-10">
                         <tr>
                             <th>Account</th>
                             <th>Statement Date</th>
@@ -109,9 +105,9 @@
                                 </td>
                                 <td class="text-center">
                                     @if($rec->status === 'reconciled')
-                                        <span class="badge bg-success-subtle text-success">Reconciled</span>
+                                        <span class="badge badge-subtle-success">Reconciled</span>
                                     @else
-                                        <span class="badge bg-warning-subtle text-warning">Draft</span>
+                                        <span class="badge badge-subtle-warning">Draft</span>
                                     @endif
                                 </td>
                                 <td class="small text-muted">{{ $rec->reconciledByUser?->name ?? 'System' }}</td>
@@ -145,7 +141,7 @@
                                 <div class="col-md-7">
                                     <label class="form-label small fw-bold">Account Name <span class="text-danger">*</span></label>
                                     <input type="text" wire:model="account_name" class="form-control form-control-sm" placeholder="e.g. HBL Central Corporate">
-                                    @error('account_name') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('account_name') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-5">
                                     <label class="form-label small fw-bold">Account Type <span class="text-danger">*</span></label>
@@ -225,7 +221,7 @@
                                             <option value="{{ $acc->id }}">{{ $acc->account_name }} ({{ number_format($acc->current_balance, 2) }})</option>
                                         @endforeach
                                     </select>
-                                    @error('fromAccountId') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('fromAccountId') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">To Destination Account <span class="text-danger">*</span></label>
@@ -235,7 +231,7 @@
                                             <option value="{{ $acc->id }}">{{ $acc->account_name }} ({{ number_format($acc->current_balance, 2) }})</option>
                                         @endforeach
                                     </select>
-                                    @error('toAccountId') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('toAccountId') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 
@@ -243,7 +239,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Transfer Amount (PKR) <span class="text-danger">*</span></label>
                                     <input type="number" step="0.01" wire:model="transferAmount" class="form-control form-control-sm font-monospace" placeholder="0.00">
-                                    @error('transferAmount') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('transferAmount') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Transfer Date <span class="text-danger">*</span></label>
@@ -294,8 +290,8 @@
 
                             <h6 class="small fw-bold text-uppercase mb-2">Unreconciled Voucher Entries</h6>
                             <div class="table-responsive border rounded mb-3" style="max-height: 220px;">
-                                <table class="table table-sm table-hover align-middle mb-0 fs--1">
-                                    <thead class="table-light">
+                                <table class="table table-sm table-hover align-middle mb-0 fs-10">
+                                    <thead class="bg-200 text-900">
                                         <tr>
                                             <th style="width: 5%;">Clear</th>
                                             <th>Date</th>

@@ -18,7 +18,7 @@
             <div class="row g-2 align-items-center justify-content-between">
                 <div class="col-md-4">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-400"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-400"></i></span>
                         <input type="text" class="form-control" placeholder="Search booking #, route, destination..." wire:model.live.debounce.300ms="search">
                     </div>
                 </div>
@@ -43,7 +43,7 @@
     <div class="card shadow-sm mb-3">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-sm table-striped fs--1 mb-0 align-middle">
+                <table class="table table-sm table-striped fs-10 mb-0 align-middle">
                     <thead class="bg-200 text-900">
                         <tr>
                             <th>Booking # & Date</th>
@@ -63,14 +63,14 @@
                             <tr>
                                 <td>
                                     <div class="fw-bold text-primary">{{ $bk->booking_number }}</div>
-                                    <div class="fs--2 text-muted">{{ $bk->booking_date->format('d M Y') }}</div>
+                                    <div class="fs-11 text-muted">{{ $bk->booking_date->format('d M Y') }}</div>
                                     @if($bk->quotation)
-                                        <div class="fs--2 text-info"><i class="fas fa-quote-left me-1"></i> {{ $bk->quotation->quotation_number }}</div>
+                                        <div class="fs-11 text-info"><i class="fas fa-quote-left me-1"></i> {{ $bk->quotation->quotation_number }}</div>
                                     @endif
                                 </td>
                                 <td>
                                     <div class="fw-semi-bold">{{ $bk->customer->name }}</div>
-                                    <span class="badge bg-soft-{{ $bk->payment_terms === 'paid' ? 'success' : 'warning text-dark' }} fs--2">
+                                    <span class="badge bg-soft-{{ $bk->payment_terms === 'paid' ? 'success' : 'warning text-dark' }} fs-11">
                                         {{ str_replace('_', ' ', strtoupper($bk->payment_terms)) }}
                                     </span>
                                 </td>
@@ -83,47 +83,47 @@
                                 </td>
                                 <td>
                                     <div class="fw-semi-bold">{{ $bk->total_packages_count }} Packages</div>
-                                    <div class="fs--2 text-muted">{{ $bk->total_weight_tons }} Tons</div>
+                                    <div class="fs-11 text-muted">{{ $bk->total_weight_tons }} Tons</div>
                                 </td>
                                 <td>
                                     <div class="fw-bold text-dark">PKR {{ number_format($bk->net_amount, 2) }}</div>
                                 </td>
                                 <td>
                                     @if($bk->advance_received > 0)
-                                        <span class="badge bg-soft-success text-success fw-bold">
+                                        <span class="badge badge-subtle-success fw-bold">
                                             PKR {{ number_format($bk->advance_received, 2) }}
                                         </span>
                                     @else
-                                        <span class="text-muted fs--2">No Advance</span>
+                                        <span class="text-muted fs-11">No Advance</span>
                                     @endif
                                 </td>
                                 <td>
                                     @if($bk->balance_amount > 0)
-                                        <span class="badge bg-soft-danger text-danger fw-bold">
+                                        <span class="badge badge-subtle-danger fw-bold">
                                             PKR {{ number_format($bk->balance_amount, 2) }}
                                         </span>
                                     @else
-                                        <span class="badge bg-soft-success text-success">Settled</span>
+                                        <span class="badge badge-subtle-success">Settled</span>
                                     @endif
                                 </td>
                                 <td>
-                                    <span class="badge bg-soft-primary text-primary fw-bold">
+                                    <span class="badge badge-subtle-primary fw-bold">
                                         {{ $bk->consignments->count() }} {{ $bk->consignments->count() === 1 ? 'Bilty' : 'Bilties' }}
                                     </span>
                                 </td>
                                 <td>
                                     @switch($bk->status)
                                         @case('confirmed')
-                                            <span class="badge bg-soft-primary text-primary"><i class="fas fa-check-circle me-1"></i> Confirmed</span>
+                                            <span class="badge badge-subtle-primary"><i class="fas fa-check-circle me-1"></i> Confirmed</span>
                                             @break
                                         @case('partially_dispatched')
-                                            <span class="badge bg-soft-warning text-dark"><i class="fas fa-truck-loading me-1"></i> Dispatched</span>
+                                            <span class="badge badge-subtle-warning text-dark"><i class="fas fa-truck-loading me-1"></i> Dispatched</span>
                                             @break
                                         @case('completed')
-                                            <span class="badge bg-soft-success text-success"><i class="fas fa-flag-checkered me-1"></i> Completed</span>
+                                            <span class="badge badge-subtle-success"><i class="fas fa-flag-checkered me-1"></i> Completed</span>
                                             @break
                                         @case('cancelled')
-                                            <span class="badge bg-soft-danger text-danger"><i class="fas fa-ban me-1"></i> Cancelled</span>
+                                            <span class="badge badge-subtle-danger"><i class="fas fa-ban me-1"></i> Cancelled</span>
                                             @break
                                     @endswitch
                                 </td>
@@ -170,7 +170,7 @@
         <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" aria-modal="true" role="dialog">
             <div class="modal-dialog modal-xl modal-dialog-scrollable">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header bg-light py-2">
+                    <div class="modal-header bg-body-tertiary py-2">
                         <h6 class="modal-title text-primary fw-bold">
                             <i class="fas fa-calendar-plus me-1"></i> Create Direct Cargo Booking
                         </h6>
@@ -178,10 +178,10 @@
                     </div>
                     <form wire:submit.prevent="saveBooking">
                         <div class="modal-body p-3">
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">1. Client, Corridor & Freight Schedule</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">1. Client, Corridor & Freight Schedule</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Commercial Client <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Commercial Client <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm @error('customer_id') is-invalid @enderror" wire:model.live="customer_id">
                                         <option value="">Select Customer Account</option>
                                         @foreach($customers as $c)
@@ -191,7 +191,7 @@
                                     @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Contract Agreement (Optional)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Contract Agreement (Optional)</label>
                                     <select class="form-select form-select-sm" wire:model.live="customer_contract_id">
                                         <option value="">None (Spot Order)</option>
                                         @foreach($contracts as $cnt)
@@ -200,7 +200,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-semi-bold">Payment Terms <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Payment Terms <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm" wire:model="payment_terms">
                                         <option value="to_pay">To-Pay (Cash on Delivery)</option>
                                         <option value="paid">Paid (Cash at Booking)</option>
@@ -209,34 +209,34 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Origin City <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Origin City <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('origin_city') is-invalid @enderror" wire:model="origin_city">
                                     @error('origin_city') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Destination City <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Destination City <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('destination_city') is-invalid @enderror" wire:model="destination_city">
                                     @error('destination_city') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Expected Dispatch</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Expected Dispatch</label>
                                     <input type="date" class="form-control form-control-sm" wire:model="expected_dispatch_date">
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Expected Delivery</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Expected Delivery</label>
                                     <input type="date" class="form-control form-control-sm" wire:model="expected_delivery_date">
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">2. Cargo Specs & Consignee (Receiver)</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">2. Cargo Specs & Consignee (Receiver)</h6>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Cargo Description <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Cargo Description <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('cargo_description') is-invalid @enderror" wire:model="cargo_description" placeholder="e.g. Rice Bags / Industrial Parts">
                                     @error('cargo_description') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Packaging Type</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Packaging Type</label>
                                     <select class="form-select form-select-sm" wire:model="packaging_type">
                                         <option value="bags">Bags</option>
                                         <option value="cartons">Cartons</option>
@@ -247,7 +247,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Cargo Category</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Cargo Category</label>
                                     <select class="form-select form-select-sm" wire:model="cargo_category">
                                         <option value="GENERAL_CARGO">General Cargo</option>
                                         <option value="FMCG">FMCG</option>
@@ -256,44 +256,44 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Weight (Tons) <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Weight (Tons) <span class="text-danger">*</span></label>
                                     <input type="number" step="0.01" class="form-control form-control-sm @error('weight_tons') is-invalid @enderror" wire:model="weight_tons">
                                     @error('weight_tons') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Package Quantity <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Package Quantity <span class="text-danger">*</span></label>
                                     <input type="number" class="form-control form-control-sm @error('package_count') is-invalid @enderror" wire:model="package_count">
                                     @error('package_count') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Consignee Name <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Consignee Name <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('consignee_name') is-invalid @enderror" wire:model="consignee_name">
                                     @error('consignee_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Consignee Phone <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Consignee Phone <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control form-control-sm @error('consignee_phone') is-invalid @enderror" wire:model="consignee_phone">
                                     @error('consignee_phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                             </div>
 
-                            <h6 class="fw-bold fs--1 text-uppercase text-700 border-bottom pb-1 mb-2">3. Commercial Financials & Advance Collection</h6>
+                            <h6 class="fw-bold fs-10 text-uppercase text-700 border-bottom pb-1 mb-2">3. Commercial Financials & Advance Collection</h6>
                             <div class="row g-2">
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Total Freight (PKR) <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Total Freight (PKR) <span class="text-danger">*</span></label>
                                     <input type="number" step="0.01" class="form-control form-control-sm @error('total_freight') is-invalid @enderror" wire:model="total_freight">
                                     @error('total_freight') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Additional Surcharges (PKR)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Additional Surcharges (PKR)</label>
                                     <input type="number" step="0.01" class="form-control form-control-sm" wire:model="additional_charges">
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Advance Collected (PKR)</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Advance Collected (PKR)</label>
                                     <input type="number" step="0.01" class="form-control form-control-sm" wire:model="advance_received">
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-semi-bold">Advance Payment Method</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Advance Payment Method</label>
                                     <select class="form-select form-select-sm" wire:model="advance_payment_method">
                                         <option value="cash">Cash in Hand</option>
                                         <option value="bank_transfer">Bank Transfer</option>
@@ -304,7 +304,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer bg-light py-2">
+                        <div class="modal-footer bg-body-tertiary py-2">
                             <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showCreateModal', false)">Cancel</button>
                             <button type="submit" class="btn btn-primary btn-sm">
                                 <i class="fas fa-check-circle me-1"></i> Register Booking & Issue Bilty
@@ -329,19 +329,19 @@
                     </div>
                     <form wire:submit.prevent="recordAdvance">
                         <div class="modal-body p-3">
-                            <div class="alert alert-soft-success py-2 mb-3 fs--1">
+                            <div class="alert alert-soft-success py-2 mb-3 fs-10">
                                 <div>Booking: <strong>{{ $advancingBooking->booking_number }}</strong></div>
                                 <div>Client: <strong>{{ $advancingBooking->customer->name }}</strong></div>
                                 <div class="mt-1">Net Freight: <strong>PKR {{ number_format($advancingBooking->net_amount, 2) }}</strong> | Outstanding Balance: <strong class="text-danger">PKR {{ number_format($advancingBooking->balance_amount, 2) }}</strong></div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label fs--1 fw-semi-bold">Advance Amount (PKR) <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10 fw-semi-bold">Advance Amount (PKR) <span class="text-danger">*</span></label>
                                 <input type="number" step="0.01" class="form-control form-control-sm @error('new_advance_amount') is-invalid @enderror" wire:model="new_advance_amount">
                                 @error('new_advance_amount') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="row g-2 mb-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Payment Method <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-semi-bold">Payment Method <span class="text-danger">*</span></label>
                                     <select class="form-select form-select-sm" wire:model="new_advance_method">
                                         <option value="cash">Petty Cash</option>
                                         <option value="bank_transfer">Bank Transfer</option>
@@ -351,12 +351,12 @@
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-semi-bold">Reference / Txn #</label>
+                                    <label class="form-label fs-10 fw-semi-bold">Reference / Txn #</label>
                                     <input type="text" class="form-control form-control-sm" wire:model="new_advance_ref" placeholder="e.g. TXN-998811">
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer bg-light py-2">
+                        <div class="modal-footer bg-body-tertiary py-2">
                             <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showAdvanceModal', false)">Cancel</button>
                             <button type="submit" class="btn btn-success btn-sm text-white">Record Advance Receipt</button>
                         </div>
@@ -379,14 +379,14 @@
                     </div>
                     <form wire:submit.prevent="cancelBooking">
                         <div class="modal-body p-3">
-                            <p class="fs--1 text-danger">Are you sure you want to cancel Booking <strong>{{ $cancellingBooking->booking_number }}</strong>? This action will cancel all associated un-dispatched bilties.</p>
+                            <p class="fs-10 text-danger">Are you sure you want to cancel Booking <strong>{{ $cancellingBooking->booking_number }}</strong>? This action will cancel all associated un-dispatched bilties.</p>
                             <div class="mb-3">
-                                <label class="form-label fs--1 fw-semi-bold">Cancellation Reason <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10 fw-semi-bold">Cancellation Reason <span class="text-danger">*</span></label>
                                 <textarea class="form-control form-control-sm @error('cancellation_reason') is-invalid @enderror" rows="2" wire:model="cancellation_reason"></textarea>
                                 @error('cancellation_reason') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
-                        <div class="modal-footer bg-light py-2">
+                        <div class="modal-footer bg-body-tertiary py-2">
                             <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showCancelModal', false)">Keep Active</button>
                             <button type="submit" class="btn btn-danger btn-sm">Confirm Cancellation</button>
                         </div>
@@ -401,7 +401,7 @@
         <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);" aria-modal="true" role="dialog">
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content border-0 shadow">
-                    <div class="modal-header bg-light py-2">
+                    <div class="modal-header bg-body-tertiary py-2">
                         <h6 class="modal-title text-primary fw-bold">
                             <i class="fas fa-calendar-check me-1"></i> Booking Dossier: {{ $viewingBooking->booking_number }}
                         </h6>
@@ -412,32 +412,32 @@
                             <div class="col-md-6">
                                 <div class="card h-100 bg-light border-0">
                                     <div class="card-body p-3">
-                                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Booking Identification</h6>
-                                        <div class="fs--1 mb-1"><strong>Client:</strong> {{ $viewingBooking->customer->name }}</div>
-                                        <div class="fs--1 mb-1"><strong>Corridor:</strong> {{ $viewingBooking->origin_city }} &rarr; {{ $viewingBooking->destination_city }}</div>
-                                        <div class="fs--1 mb-1"><strong>Booking Date:</strong> {{ $viewingBooking->booking_date->format('d M Y') }}</div>
-                                        <div class="fs--1 mb-1"><strong>Payment Terms:</strong> {{ str_replace('_', ' ', strtoupper($viewingBooking->payment_terms)) }}</div>
-                                        <div class="fs--1"><strong>Status:</strong> <span class="badge bg-soft-primary text-primary">{{ ucfirst($viewingBooking->status) }}</span></div>
+                                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Booking Identification</h6>
+                                        <div class="fs-10 mb-1"><strong>Client:</strong> {{ $viewingBooking->customer->name }}</div>
+                                        <div class="fs-10 mb-1"><strong>Corridor:</strong> {{ $viewingBooking->origin_city }} &rarr; {{ $viewingBooking->destination_city }}</div>
+                                        <div class="fs-10 mb-1"><strong>Booking Date:</strong> {{ $viewingBooking->booking_date->format('d M Y') }}</div>
+                                        <div class="fs-10 mb-1"><strong>Payment Terms:</strong> {{ str_replace('_', ' ', strtoupper($viewingBooking->payment_terms)) }}</div>
+                                        <div class="fs-10"><strong>Status:</strong> <span class="badge badge-subtle-primary">{{ ucfirst($viewingBooking->status) }}</span></div>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="card h-100 bg-light border-0">
                                     <div class="card-body p-3">
-                                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Financial Accounting</h6>
-                                        <div class="fs--1 mb-1"><strong>Total Net Freight:</strong> PKR {{ number_format($viewingBooking->net_amount, 2) }}</div>
-                                        <div class="fs--1 mb-1"><strong>Advance Collected:</strong> <span class="text-success fw-bold">PKR {{ number_format($viewingBooking->advance_received, 2) }}</span></div>
-                                        <div class="fs--1 mb-1"><strong>Advance Txn Ref:</strong> {{ $viewingBooking->advance_receipt_reference ?: 'N/A' }}</div>
-                                        <div class="fs--1"><strong>Outstanding Due:</strong> <span class="text-danger fw-bold">PKR {{ number_format($viewingBooking->balance_amount, 2) }}</span></div>
+                                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Financial Accounting</h6>
+                                        <div class="fs-10 mb-1"><strong>Total Net Freight:</strong> PKR {{ number_format($viewingBooking->net_amount, 2) }}</div>
+                                        <div class="fs-10 mb-1"><strong>Advance Collected:</strong> <span class="text-success fw-bold">PKR {{ number_format($viewingBooking->advance_received, 2) }}</span></div>
+                                        <div class="fs-10 mb-1"><strong>Advance Txn Ref:</strong> {{ $viewingBooking->advance_receipt_reference ?: 'N/A' }}</div>
+                                        <div class="fs-10"><strong>Outstanding Due:</strong> <span class="text-danger fw-bold">PKR {{ number_format($viewingBooking->balance_amount, 2) }}</span></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Associated Consignments (Bilties) -->
-                        <h6 class="fw-bold fs--1 text-uppercase text-700 mb-2">Associated Consignment Bilties</h6>
+                        <h6 class="fw-bold fs-10 text-uppercase text-700 mb-2">Associated Consignment Bilties</h6>
                         <div class="table-responsive mb-3">
-                            <table class="table table-sm table-bordered fs--2 mb-0">
+                            <table class="table table-sm table-bordered fs-11 mb-0">
                                 <thead class="bg-200">
                                     <tr>
                                         <th>Bilty #</th>
@@ -461,7 +461,7 @@
                                             <td class="text-center text-warning fw-bold">{{ $cn->remaining_quantity }}</td>
                                             <td class="text-end">PKR {{ number_format($cn->total_charges, 2) }}</td>
                                             <td class="text-center">
-                                                <span class="badge bg-soft-info text-info">{{ ucfirst(str_replace('_', ' ', $cn->status)) }}</span>
+                                                <span class="badge badge-subtle-info">{{ ucfirst(str_replace('_', ' ', $cn->status)) }}</span>
                                             </td>
                                         </tr>
                                     @empty
@@ -473,8 +473,8 @@
                             </table>
                         </div>
                     </div>
-                    <div class="modal-footer bg-light py-2">
-                        <a href="{{ route('print.booking', $viewingBooking->id) }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                    <div class="modal-footer bg-body-tertiary py-2">
+                        <a href="{{ route('print.booking', $viewingBooking->id) }}" target="_blank" class="btn btn-falcon-default btn-sm">
                             <i class="fas fa-print me-1"></i> Print Confirmation (A4)
                         </a>
                         <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showDetailModal', false)">Close</button>

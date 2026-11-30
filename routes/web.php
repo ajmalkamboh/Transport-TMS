@@ -27,8 +27,9 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        // Multi-Branch Switching
+        // Multi-Branch & Super Admin Tenant Switching
         Route::post('/branch/switch', [BranchSwitchController::class, 'switch'])->name('branch.switch');
+        Route::post('/tenant/switch', [BranchSwitchController::class, 'switchTenant'])->name('tenant.switch');
 
         // Tenant-Safe Private Document Download Gateway
         Route::get('/documents/download', [DocumentDownloadController::class, 'download'])->name('documents.download');

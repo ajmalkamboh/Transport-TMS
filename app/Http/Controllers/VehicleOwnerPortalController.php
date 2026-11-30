@@ -22,9 +22,8 @@ class VehicleOwnerPortalController extends Controller
      */
     public function dashboard(Request $request): View
     {
-        $user = auth()->user();
         $owner = $this->resolveOwner();
-        $companyId = $user->company_id;
+        $companyId = $owner->company_id;
         $ownerId = $owner->id;
 
         $attachedVehiclesCount = Vehicle::withoutGlobalScopes()
@@ -85,7 +84,7 @@ class VehicleOwnerPortalController extends Controller
         $owner = $this->resolveOwner();
 
         $vehicles = Vehicle::withoutGlobalScopes()
-            ->where('company_id', auth()->user()->company_id)
+            ->where('company_id', $owner->company_id)
             ->where('vehicle_owner_id', $owner->id)
             ->latest('id')
             ->paginate(15);
@@ -99,7 +98,7 @@ class VehicleOwnerPortalController extends Controller
     public function trips(Request $request): View
     {
         $owner = $this->resolveOwner();
-        $companyId = auth()->user()->company_id;
+        $companyId = $owner->company_id;
         $ownerId = $owner->id;
 
         $trips = Trip::withoutGlobalScopes()
@@ -123,7 +122,7 @@ class VehicleOwnerPortalController extends Controller
     {
         $owner = $this->resolveOwner();
         $query = OwnerSettlement::withoutGlobalScopes()
-            ->where('company_id', auth()->user()->company_id)
+            ->where('company_id', $owner->company_id)
             ->where('vehicle_owner_id', $owner->id)
             ->with('vehicle');
 
@@ -152,24 +151,40 @@ class VehicleOwnerPortalController extends Controller
     protected function resolveOwner(): VehicleOwner
     {
         $user = auth()->user();
-        if (!$user->vehicle_owner_id) {
-            abort(403, 'Access restricted to vehicle owner portal accounts.');
+        $companyId = $this->tenantContext->getCompanyId() ?? $user->company_id;
+
+        if ($user->vehicle_owner_id) {
+            $owner = VehicleOwner::withoutGlobalScopes()
+                ->where('company_id', $companyId)
+                ->find($user->vehicle_owner_id);
+
+            if (!$owner) {
+                abort(404, 'Associated vehicle owner account not found.');
+            }
+
+            return $owner;
         }
 
-        $owner = VehicleOwner::withoutGlobalScopes()
-            ->where('company_id', $user->company_id)
-            ->find($user->vehicle_owner_id);
+        if ($user->isSuperAdmin() || $user->isTenantAdmin()) {
+            $owner = VehicleOwner::withoutGlobalScopes()
+                ->where('company_id', $companyId)
+                ->orderBy('id')
+                ->first();
 
-        if (!$owner) {
-            abort(404, 'Associated vehicle owner account not found.');
+            if ($owner) {
+                return $owner;
+            }
         }
 
-        return $owner;
+        abort(403, 'Access restricted to vehicle owner portal accounts.');
     }
 
     protected function authorizeOwnerAccess(OwnerSettlement $settlement): void
     {
         $user = auth()->user();
+        if ($user->isSuperAdmin() || ($user->isTenantAdmin() && $settlement->company_id === $user->company_id)) {
+            return;
+        }
         if ($settlement->company_id !== $user->company_id || $settlement->vehicle_owner_id !== $user->vehicle_owner_id) {
             abort(403, 'Unauthorized access to owner settlement.');
         }

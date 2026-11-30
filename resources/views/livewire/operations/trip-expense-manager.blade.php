@@ -3,7 +3,7 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-md-8">
             <h3 class="mb-0 text-primary fw-bold"><i class="fas fa-money-bill-wave me-2"></i>Trip & Operational Expenses</h3>
-            <p class="text-muted fs--1 mb-0">Toll Taxes, Driver Allowances, En-Route Accommodations, Multi-Stage Approval Workflow & Ledger Posting</p>
+            <p class="text-muted fs-10 mb-0">Toll Taxes, Driver Allowances, En-Route Accommodations, Multi-Stage Approval Workflow & Ledger Posting</p>
         </div>
         <div class="col-12 col-md-4 text-md-end">
             <button wire:click="openExpenseModal" class="btn btn-primary">
@@ -37,27 +37,27 @@
         <div class="col-4">
             <div class="card h-100 shadow-sm border-start border-4 border-primary">
                 <div class="card-body p-3">
-                    <div class="fs--2 text-muted text-uppercase fw-bold">TOTAL VOUCHERS AMOUNT</div>
-                    <div class="fs-2 fw-bold text-primary">PKR {{ number_format($totalExpenses, 2) }}</div>
-                    <div class="fs--2 text-muted mt-1">All recorded voyage expenses</div>
+                    <div class="fs-11 text-muted text-uppercase fw-bold">TOTAL VOUCHERS AMOUNT</div>
+                    <div class="fs-7 fw-bold text-primary">PKR {{ number_format($totalExpenses, 2) }}</div>
+                    <div class="fs-11 text-muted mt-1">All recorded voyage expenses</div>
                 </div>
             </div>
         </div>
         <div class="col-4">
             <div class="card h-100 shadow-sm border-start border-4 border-dark">
                 <div class="card-body p-3">
-                    <div class="fs--2 text-muted text-uppercase fw-bold">POSTED TO LEDGER</div>
-                    <div class="fs-2 fw-bold text-dark">PKR {{ number_format($postedExpenses, 2) }}</div>
-                    <div class="fs--2 text-muted mt-1">Permanently locked & audited</div>
+                    <div class="fs-11 text-muted text-uppercase fw-bold">POSTED TO LEDGER</div>
+                    <div class="fs-7 fw-bold text-dark">PKR {{ number_format($postedExpenses, 2) }}</div>
+                    <div class="fs-11 text-muted mt-1">Permanently locked & audited</div>
                 </div>
             </div>
         </div>
         <div class="col-4">
             <div class="card h-100 shadow-sm border-start border-4 border-warning">
                 <div class="card-body p-3">
-                    <div class="fs--2 text-muted text-uppercase fw-bold">PENDING APPROVAL</div>
-                    <div class="fs-2 fw-bold text-warning">{{ $pendingCount }}</div>
-                    <div class="fs--2 text-muted mt-1">Submitted vouchers awaiting review</div>
+                    <div class="fs-11 text-muted text-uppercase fw-bold">PENDING APPROVAL</div>
+                    <div class="fs-7 fw-bold text-warning">{{ $pendingCount }}</div>
+                    <div class="fs-11 text-muted mt-1">Submitted vouchers awaiting review</div>
                 </div>
             </div>
         </div>
@@ -69,7 +69,7 @@
             <div class="row g-2 align-items-center">
                 <div class="col-md-5">
                     <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by Voucher #, Vehicle Reg, Trip #, Notes...">
                     </div>
                 </div>
@@ -108,7 +108,7 @@
     <div class="card shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead class="bg-200 text-900">
                     <tr>
                         <th>Voucher # & Date</th>
                         <th>Trip & Vehicle</th>
@@ -126,28 +126,28 @@
                                 <a href="javascript:void(0)" wire:click="viewDetails({{ $exp->id }})" class="fw-bold text-primary text-decoration-none">
                                     {{ $exp->voucher_number }}
                                 </a>
-                                <div class="fs--2 text-muted">{{ $exp->expense_date->format('d M Y') }}</div>
+                                <div class="fs-11 text-muted">{{ $exp->expense_date->format('d M Y') }}</div>
                             </td>
                             <td>
                                 @if($exp->trip)
                                     <div class="fw-semi-bold">{{ $exp->trip->trip_number }}</div>
-                                    <div class="fs--2 text-muted">{{ $exp->trip->origin_city }} &rarr; {{ $exp->trip->destination_city }}</div>
+                                    <div class="fs-11 text-muted">{{ $exp->trip->origin_city }} &rarr; {{ $exp->trip->destination_city }}</div>
                                 @else
-                                    <span class="text-muted fs--2">General Operational</span>
+                                    <span class="text-muted fs-11">General Operational</span>
                                 @endif
                                 @if($exp->vehicle)
-                                    <div class="fs--2 text-dark"><i class="fas fa-truck text-muted me-1"></i>{{ $exp->vehicle->registration_number }}</div>
+                                    <div class="fs-11 text-dark"><i class="fas fa-truck text-muted me-1"></i>{{ $exp->vehicle->registration_number }}</div>
                                 @endif
                             </td>
                             <td>
-                                <span class="badge bg-secondary fs--2">{{ strtoupper(str_replace('_', ' ', $exp->expense_category)) }}</span>
-                                @if($exp->notes)<div class="fs--2 text-muted mt-1">{{ Str::limit($exp->notes, 40) }}</div>@endif
+                                <span class="badge bg-secondary fs-11">{{ strtoupper(str_replace('_', ' ', $exp->expense_category)) }}</span>
+                                @if($exp->notes)<div class="fs-11 text-muted mt-1">{{ Str::limit($exp->notes, 40) }}</div>@endif
                             </td>
-                            <td class="text-end fw-bold fs-0 text-success">
+                            <td class="text-end fw-bold fs-9 text-success">
                                 PKR {{ number_format($exp->amount, 2) }}
                             </td>
                             <td>
-                                <span class="badge bg-light text-dark border fs--2">{{ strtoupper(str_replace('_', ' ', $exp->payment_method)) }}</span>
+                                <span class="badge bg-light text-dark border fs-11">{{ strtoupper(str_replace('_', ' ', $exp->payment_method)) }}</span>
                             </td>
                             <td>
                                 @if($exp->status === 'draft')
@@ -165,18 +165,18 @@
                             <td class="text-end pe-3">
                                 <div class="d-flex justify-content-end gap-1">
                                     @if($exp->status === 'draft')
-                                        <button wire:click="submit({{ $exp->id }})" class="btn btn-sm btn-outline-warning py-0 fs--2" title="Submit for Approval">
+                                        <button wire:click="submit({{ $exp->id }})" class="btn btn-sm btn-outline-warning py-0 fs-11" title="Submit for Approval">
                                             Submit
                                         </button>
                                     @elseif($exp->status === 'submitted')
-                                        <button wire:click="approve({{ $exp->id }})" class="btn btn-sm btn-outline-success py-0 fs--2" title="Approve">
+                                        <button wire:click="approve({{ $exp->id }})" class="btn btn-sm btn-outline-success py-0 fs-11" title="Approve">
                                             Approve
                                         </button>
-                                        <button wire:click="openRejectModal({{ $exp->id }})" class="btn btn-sm btn-outline-danger py-0 fs--2" title="Reject">
+                                        <button wire:click="openRejectModal({{ $exp->id }})" class="btn btn-sm btn-outline-danger py-0 fs-11" title="Reject">
                                             Reject
                                         </button>
                                     @elseif($exp->status === 'approved')
-                                        <button wire:click="post({{ $exp->id }})" class="btn btn-sm btn-dark py-0 fs--2" title="Post to Ledger">
+                                        <button wire:click="post({{ $exp->id }})" class="btn btn-sm btn-dark py-0 fs-11" title="Post to Ledger">
                                             <i class="fas fa-lock me-1"></i> Post
                                         </button>
                                     @endif
@@ -184,7 +184,7 @@
                                     <a href="{{ route('print.expense-voucher', $exp->id) }}" target="_blank" class="btn btn-sm btn-outline-primary" title="Print Voucher">
                                         <i class="fas fa-print"></i>
                                     </a>
-                                    <button wire:click="viewDetails({{ $exp->id }})" class="btn btn-sm btn-outline-secondary" title="View Details">
+                                    <button wire:click="viewDetails({{ $exp->id }})" class="btn btn-sm btn-falcon-default" title="View Details">
                                         <i class="fas fa-eye"></i>
                                     </button>
                                 </div>
@@ -201,7 +201,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-light p-2">
+        <div class="card-footer bg-body-tertiary p-2">
             {{ $expenses->links() }}
         </div>
     </div>
@@ -283,7 +283,7 @@
                                 <div class="col-md-6">
                                     <div class="form-check mt-4">
                                         <input class="form-check-input" type="checkbox" wire:model="auto_submit" id="autoSubmitCheck">
-                                        <label class="form-check-label fs--1 fw-bold" for="autoSubmitCheck">
+                                        <label class="form-check-label fs-10 fw-bold" for="autoSubmitCheck">
                                             Immediately Submit for Approval
                                         </label>
                                     </div>
@@ -335,30 +335,30 @@
         <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header bg-light">
+                    <div class="modal-header bg-body-tertiary">
                         <h5 class="modal-title text-primary"><i class="fas fa-receipt me-2"></i>Voucher Details &bull; {{ $selectedExpense->voucher_number }}</h5>
                         <button type="button" class="btn-close" wire:click="$set('showDetailModal', false)"></button>
                     </div>
                     <div class="modal-body">
                         <div class="p-2 border rounded bg-light mb-3">
-                            <div class="fs--1">Category: <strong>{{ strtoupper(str_replace('_', ' ', $selectedExpense->expense_category)) }}</strong></div>
-                            <div class="fs--1">Trip: <strong>{{ $selectedExpense->trip?->trip_number ?: 'General Fleet' }}</strong></div>
-                            <div class="fs--1">Vehicle: <strong>{{ $selectedExpense->vehicle?->registration_number ?: 'N/A' }}</strong></div>
-                            <div class="fs--1">Driver: <strong>{{ $selectedExpense->driver?->name ?: 'N/A' }}</strong></div>
-                            <div class="fs--1">Payment: <strong>{{ strtoupper(str_replace('_', ' ', $selectedExpense->payment_method)) }}</strong></div>
-                            <div class="fs--1">Status: <span class="badge bg-primary">{{ strtoupper($selectedExpense->status) }}</span></div>
+                            <div class="fs-10">Category: <strong>{{ strtoupper(str_replace('_', ' ', $selectedExpense->expense_category)) }}</strong></div>
+                            <div class="fs-10">Trip: <strong>{{ $selectedExpense->trip?->trip_number ?: 'General Fleet' }}</strong></div>
+                            <div class="fs-10">Vehicle: <strong>{{ $selectedExpense->vehicle?->registration_number ?: 'N/A' }}</strong></div>
+                            <div class="fs-10">Driver: <strong>{{ $selectedExpense->driver?->name ?: 'N/A' }}</strong></div>
+                            <div class="fs-10">Payment: <strong>{{ strtoupper(str_replace('_', ' ', $selectedExpense->payment_method)) }}</strong></div>
+                            <div class="fs-10">Status: <span class="badge bg-primary">{{ strtoupper($selectedExpense->status) }}</span></div>
                         </div>
                         <div class="text-center p-3 border rounded mb-3 bg-light">
-                            <div class="fs--2 text-muted">VOUCHER DISBURSEMENT AMOUNT</div>
-                            <div class="fs-2 fw-bold text-success">PKR {{ number_format($selectedExpense->amount, 2) }}</div>
+                            <div class="fs-11 text-muted">VOUCHER DISBURSEMENT AMOUNT</div>
+                            <div class="fs-7 fw-bold text-success">PKR {{ number_format($selectedExpense->amount, 2) }}</div>
                         </div>
                         @if($selectedExpense->notes)
-                            <div class="fs--1 mb-3">
+                            <div class="fs-10 mb-3">
                                 <strong>Notes:</strong> {{ $selectedExpense->notes }}
                             </div>
                         @endif
                         @if($selectedExpense->rejection_reason)
-                            <div class="alert alert-danger fs--1 p-2">
+                            <div class="alert alert-danger fs-10 p-2">
                                 <strong>Rejection Reason:</strong> {{ $selectedExpense->rejection_reason }}
                             </div>
                         @endif

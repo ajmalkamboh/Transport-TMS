@@ -1,13 +1,13 @@
 <div>
     @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show py-2 fs--1 mb-3" role="alert">
+        <div class="alert alert-success alert-dismissible fade show py-2 fs-10 mb-3" role="alert">
             {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show py-2 fs--1 mb-3" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show py-2 fs-10 mb-3" role="alert">
             {{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -17,7 +17,7 @@
         <!-- User Form Column (Create / Edit) -->
         <div class="col-lg-4">
             <div class="card">
-                <div class="card-header bg-light">
+                <div class="card-header bg-body-tertiary">
                     <h6 class="mb-0 fw-bold">
                         <i class="fas {{ $isEditing ? 'fa-user-edit' : 'fa-user-plus' }} me-1 text-primary"></i>
                         {{ $isEditing ? 'Edit Company User' : 'Register New User' }}
@@ -26,31 +26,31 @@
                 <div class="card-body">
                     <form wire:submit.prevent="save">
                         <div class="mb-2">
-                            <label class="form-label fs--1">Full Name <span class="text-danger">*</span></label>
+                            <label class="form-label fs-10">Full Name <span class="text-danger">*</span></label>
                             <input type="text" class="form-control form-control-sm @error('name') is-invalid @enderror" wire:model="name" placeholder="e.g. Asif Ali">
                             @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Email Address <span class="text-danger">*</span></label>
+                            <label class="form-label fs-10">Email Address <span class="text-danger">*</span></label>
                             <input type="email" class="form-control form-control-sm @error('email') is-invalid @enderror" wire:model="email" placeholder="name@company.com">
                             @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Phone Number</label>
+                            <label class="form-label fs-10">Phone Number</label>
                             <input type="text" class="form-control form-control-sm @error('phone') is-invalid @enderror" wire:model="phone" placeholder="+92-300-1234567">
                             @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Password {{ $isEditing ? '(Leave blank to retain)' : '*' }}</label>
+                            <label class="form-label fs-10">Password {{ $isEditing ? '(Leave blank to retain)' : '*' }}</label>
                             <input type="password" class="form-control form-control-sm @error('password') is-invalid @enderror" wire:model="password" placeholder="Min 8 characters">
                             @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Primary Assigned Branch <span class="text-danger">*</span></label>
+                            <label class="form-label fs-10">Primary Assigned Branch <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm @error('branch_id') is-invalid @enderror" wire:model="branch_id">
                                 <option value="">-- Select Home Hub --</option>
                                 @foreach($branches as $b)
@@ -61,7 +61,7 @@
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Company Role <span class="text-danger">*</span></label>
+                            <label class="form-label fs-10">Company Role <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm @error('role_id') is-invalid @enderror" wire:model="role_id">
                                 <option value="">-- Select Role --</option>
                                 @foreach($roles as $r)
@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label fs--1">Account Status <span class="text-danger">*</span></label>
+                            <label class="form-label fs-10">Account Status <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm @error('status') is-invalid @enderror" wire:model="status">
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
@@ -82,10 +82,10 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fs--1">Secondary Authorized Hubs (Optional)</label>
+                            <label class="form-label fs-10">Secondary Authorized Hubs (Optional)</label>
                             <div class="border rounded p-2 bg-50" style="max-height: 120px; overflow-y: auto;">
                                 @foreach($branches as $b)
-                                    <div class="form-check fs--1 mb-1">
+                                    <div class="form-check fs-10 mb-1">
                                         <input class="form-check-input" type="checkbox" value="{{ $b->id }}" id="sec_branch_{{ $b->id }}" wire:model="authorized_branch_ids">
                                         <label class="form-check-label" for="sec_branch_{{ $b->id }}">
                                             {{ $b->city }} ({{ $b->code }})
@@ -113,7 +113,7 @@
         <!-- User Directory List Column -->
         <div class="col-lg-8">
             <div class="card">
-                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <div class="card-header bg-body-tertiary d-flex justify-content-between align-items-center">
                     <h6 class="mb-0 fw-bold">Company Staff Directory</h6>
                     <div class="w-50">
                         <input type="text" class="form-control form-control-sm" placeholder="Search by name, email, phone..." wire:model.live.debounce.300ms="search">
@@ -121,7 +121,7 @@
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-sm table-striped fs--1 mb-0">
+                        <table class="table table-sm table-striped fs-10 mb-0">
                             <thead class="bg-200 text-900">
                                 <tr>
                                     <th>User</th>
@@ -137,29 +137,29 @@
                                 <tr>
                                     <td>
                                         <div class="fw-bold text-dark">{{ $u->name }}</div>
-                                        <div class="fs--2 text-500">{{ $u->email }}</div>
-                                        @if($u->phone) <div class="fs--2 text-muted">{{ $u->phone }}</div> @endif
+                                        <div class="fs-11 text-500">{{ $u->email }}</div>
+                                        @if($u->phone) <div class="fs-11 text-muted">{{ $u->phone }}</div> @endif
                                     </td>
                                     <td>
-                                        <span class="badge bg-soft-info text-info">{{ $u->role?->name ?? 'Staff' }}</span>
+                                        <span class="badge badge-subtle-info">{{ $u->role?->name ?? 'Staff' }}</span>
                                     </td>
                                     <td>
-                                        <span class="badge bg-soft-secondary text-secondary">{{ $u->branch?->name ?? 'None' }}</span>
+                                        <span class="badge badge-subtle-secondary">{{ $u->branch?->name ?? 'None' }}</span>
                                     </td>
                                     <td>
                                         @if($u->branches->count() > 0)
-                                            <span class="badge bg-soft-success text-success">+{{ $u->branches->count() }} Authorized</span>
+                                            <span class="badge badge-subtle-success">+{{ $u->branches->count() }} Authorized</span>
                                         @else
-                                            <span class="text-muted fs--2">Home Only</span>
+                                            <span class="text-muted fs-11">Home Only</span>
                                         @endif
                                     </td>
                                     <td>
                                         @if($u->status === 'active')
-                                            <span class="badge bg-soft-success text-success">Active</span>
+                                            <span class="badge badge-subtle-success">Active</span>
                                         @elseif($u->status === 'suspended')
-                                            <span class="badge bg-soft-danger text-danger">Suspended</span>
+                                            <span class="badge badge-subtle-danger">Suspended</span>
                                         @else
-                                            <span class="badge bg-soft-warning text-warning">Inactive</span>
+                                            <span class="badge badge-subtle-warning">Inactive</span>
                                         @endif
                                     </td>
                                     <td class="text-end">

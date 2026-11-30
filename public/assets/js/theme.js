@@ -1,9 +1,6 @@
 "use strict";
 
 var _excluded = ["endValue"];
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var s = Object.getOwnPropertySymbols(e); for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (e.includes(n)) continue; t[n] = r[n]; } return t; }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -1907,111 +1904,968 @@ var glightboxInit = function glightboxInit() {
 |   Gooogle Map
 -----------------------------------------------*/
 
-function destroyMap(map) {
-  if (map) {
-    window.google.maps.event.clearInstanceListeners(map);
-    map = null;
-  }
-}
 function initMap() {
   var themeController = document.body;
   var $googlemaps = document.querySelectorAll('.googlemap');
   if ($googlemaps.length && window.google) {
-    $googlemaps.forEach( /*#__PURE__*/function () {
-      var _ref4 = _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee(itm) {
-        var _yield$window$google$, Map, InfoWindow, _yield$window$google$2, AdvancedMarkerElement, _yield$window$google$3, ColorScheme, latLng, markerPopup, zoom, mapId, mapElement, lightIconUrl, darkIconUrl, pov, _mapOptions, mapOptions, map, infowindow, iconImage, marker;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.next = 2;
-              return window.google.maps.importLibrary('maps');
-            case 2:
-              _yield$window$google$ = _context.sent;
-              Map = _yield$window$google$.Map;
-              InfoWindow = _yield$window$google$.InfoWindow;
-              _context.next = 7;
-              return window.google.maps.importLibrary('marker');
-            case 7:
-              _yield$window$google$2 = _context.sent;
-              AdvancedMarkerElement = _yield$window$google$2.AdvancedMarkerElement;
-              _context.next = 11;
-              return window.google.maps.importLibrary('core');
-            case 11:
-              _yield$window$google$3 = _context.sent;
-              ColorScheme = _yield$window$google$3.ColorScheme;
-              latLng = utils.getData(itm, 'latlng').split(',');
-              markerPopup = itm.innerHTML;
-              zoom = utils.getData(itm, 'zoom');
-              mapId = utils.getData(itm, 'mapid');
-              mapElement = itm;
-              lightIconUrl = utils.getData(itm, 'icon') ? utils.getData(itm, 'icon') : 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi.png';
-              darkIconUrl = utils.getData(itm, 'dark-icon') ? utils.getData(itm, 'dark-icon') : lightIconUrl; // Fallback
-              if (!(utils.getData(itm, 'theme') === 'streetview')) {
-                _context.next = 24;
-                break;
-              }
-              pov = utils.getData(itm, 'pov');
-              _mapOptions = {
-                position: {
-                  lat: Number(latLng[0]),
-                  lng: Number(latLng[1])
-                },
-                pov: pov,
-                zoom: zoom,
-                gestureHandling: 'none',
-                scrollwheel: false,
-                linksControl: true,
-                panControl: true,
-                motionTracking: false,
-                visible: true
-              };
-              return _context.abrupt("return", new window.google.maps.StreetViewPanorama(mapElement, _mapOptions));
-            case 24:
-              mapOptions = {
-                mapId: mapId,
-                zoom: zoom,
-                scrollwheel: utils.getData(itm, 'scrollwheel'),
-                center: {
-                  lat: Number(latLng[0]),
-                  lng: Number(latLng[1])
-                },
-                colorScheme: utils.isDark() === 'dark' ? ColorScheme.DARK : ColorScheme.LIGHT
-              };
-              map = new Map(mapElement, mapOptions);
-              infowindow = new InfoWindow({
-                content: markerPopup
-              });
-              iconImage = document.createElement('img');
-              iconImage.src = utils.isDark() === 'dark' ? darkIconUrl : lightIconUrl;
-              marker = new AdvancedMarkerElement({
-                position: {
-                  lat: Number(latLng[0]),
-                  lng: Number(latLng[1])
-                },
-                content: iconImage,
-                map: map
-              });
-              marker.addListener('click', function () {
-                infowindow.open(map, marker);
-              });
-              themeController && themeController.addEventListener('clickControl', function (_ref5) {
-                var control = _ref5.detail.control;
-                if (control === 'theme') {
-                  destroyMap(map);
-                  initMap();
-                }
-              });
-              return _context.abrupt("return", null);
-            case 33:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee);
-      }));
-      return function (_x) {
-        return _ref4.apply(this, arguments);
+    // Visit https://snazzymaps.com/ for more themes
+    var mapStyles = {
+      Default: [{
+        featureType: 'water',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#e9e9e9'
+        }, {
+          lightness: 17
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#f5f5f5'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#ffffff'
+        }, {
+          lightness: 17
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#ffffff'
+        }, {
+          lightness: 29
+        }, {
+          weight: 0.2
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#ffffff'
+        }, {
+          lightness: 18
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#ffffff'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#f5f5f5'
+        }, {
+          lightness: 21
+        }]
+      }, {
+        featureType: 'poi.park',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#dedede'
+        }, {
+          lightness: 21
+        }]
+      }, {
+        elementType: 'labels.text.stroke',
+        stylers: [{
+          visibility: 'on'
+        }, {
+          color: '#ffffff'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        elementType: 'labels.text.fill',
+        stylers: [{
+          saturation: 36
+        }, {
+          color: '#333333'
+        }, {
+          lightness: 40
+        }]
+      }, {
+        elementType: 'labels.icon',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#f2f2f2'
+        }, {
+          lightness: 19
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#fefefe'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#fefefe'
+        }, {
+          lightness: 17
+        }, {
+          weight: 1.2
+        }]
+      }],
+      Gray: [{
+        featureType: 'all',
+        elementType: 'labels.text.fill',
+        stylers: [{
+          saturation: 36
+        }, {
+          color: '#000000'
+        }, {
+          lightness: 40
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.text.stroke',
+        stylers: [{
+          visibility: 'on'
+        }, {
+          color: '#000000'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.icon',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 17
+        }, {
+          weight: 1.2
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 21
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 17
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 29
+        }, {
+          weight: 0.2
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 18
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 19
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 17
+        }]
+      }],
+      Midnight: [{
+        featureType: 'all',
+        elementType: 'labels.text.fill',
+        stylers: [{
+          color: '#ffffff'
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.text.stroke',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 13
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#144b53'
+        }, {
+          lightness: 14
+        }, {
+          weight: 1.4
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'all',
+        stylers: [{
+          color: '#08304b'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#0c4152'
+        }, {
+          lightness: 5
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#0b434f'
+        }, {
+          lightness: 25
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#0b3d51'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'all',
+        stylers: [{
+          color: '#146474'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'all',
+        stylers: [{
+          color: '#021019'
+        }]
+      }],
+      Hopper: [{
+        featureType: 'water',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#165c64'
+        }, {
+          saturation: 34
+        }, {
+          lightness: -69
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#b7caaa'
+        }, {
+          saturation: -14
+        }, {
+          lightness: -18
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'landscape.man_made',
+        elementType: 'all',
+        stylers: [{
+          hue: '#cbdac1'
+        }, {
+          saturation: -6
+        }, {
+          lightness: -9
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'road',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#8d9b83'
+        }, {
+          saturation: -89
+        }, {
+          lightness: -12
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#d4dad0'
+        }, {
+          saturation: -88
+        }, {
+          lightness: 54
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#bdc5b6'
+        }, {
+          saturation: -89
+        }, {
+          lightness: -3
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#bdc5b6'
+        }, {
+          saturation: -89
+        }, {
+          lightness: -26
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#c17118'
+        }, {
+          saturation: 61
+        }, {
+          lightness: -45
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'poi.park',
+        elementType: 'all',
+        stylers: [{
+          hue: '#8ba975'
+        }, {
+          saturation: -46
+        }, {
+          lightness: -28
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#a43218'
+        }, {
+          saturation: 74
+        }, {
+          lightness: -51
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'administrative.province',
+        elementType: 'all',
+        stylers: [{
+          hue: '#ffffff'
+        }, {
+          saturation: 0
+        }, {
+          lightness: 100
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'administrative.neighborhood',
+        elementType: 'all',
+        stylers: [{
+          hue: '#ffffff'
+        }, {
+          saturation: 0
+        }, {
+          lightness: 100
+        }, {
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative.locality',
+        elementType: 'labels',
+        stylers: [{
+          hue: '#ffffff'
+        }, {
+          saturation: 0
+        }, {
+          lightness: 100
+        }, {
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative.land_parcel',
+        elementType: 'all',
+        stylers: [{
+          hue: '#ffffff'
+        }, {
+          saturation: 0
+        }, {
+          lightness: 100
+        }, {
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'all',
+        stylers: [{
+          hue: '#3a3935'
+        }, {
+          saturation: 5
+        }, {
+          lightness: -57
+        }, {
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'poi.medical',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#cba923'
+        }, {
+          saturation: 50
+        }, {
+          lightness: -46
+        }, {
+          visibility: 'on'
+        }]
+      }],
+      Beard: [{
+        featureType: 'poi.business',
+        elementType: 'labels.text',
+        stylers: [{
+          visibility: 'on'
+        }, {
+          color: '#333333'
+        }]
+      }],
+      AssassianCreed: [{
+        featureType: 'all',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels',
+        stylers: [{
+          visibility: 'off'
+        }, {
+          saturation: '-100'
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.text.fill',
+        stylers: [{
+          saturation: 36
+        }, {
+          color: '#000000'
+        }, {
+          lightness: 40
+        }, {
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.text.stroke',
+        stylers: [{
+          visibility: 'off'
+        }, {
+          color: '#000000'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'all',
+        elementType: 'labels.icon',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 17
+        }, {
+          weight: 1.2
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 20
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#4d6059'
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#4d6059'
+        }]
+      }, {
+        featureType: 'landscape.natural',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#4d6059'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry',
+        stylers: [{
+          lightness: 21
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#4d6059'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#4d6059'
+        }]
+      }, {
+        featureType: 'road',
+        elementType: 'geometry',
+        stylers: [{
+          visibility: 'on'
+        }, {
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'road',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#7f8d89'
+        }, {
+          lightness: 17
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#7f8d89'
+        }, {
+          lightness: 29
+        }, {
+          weight: 0.2
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 18
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 16
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#7f8d89'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#000000'
+        }, {
+          lightness: 19
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'all',
+        stylers: [{
+          color: '#2b3638'
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'geometry',
+        stylers: [{
+          color: '#2b3638'
+        }, {
+          lightness: 17
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'geometry.fill',
+        stylers: [{
+          color: '#24282b'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'geometry.stroke',
+        stylers: [{
+          color: '#24282b'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels.text',
+        stylers: [{
+          visibility: 'off '
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels.text.fill',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels.text.stroke',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels.icon',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }],
+      SubtleGray: [{
+        featureType: 'administrative',
+        elementType: 'all',
+        stylers: [{
+          saturation: '-100'
+        }]
+      }, {
+        featureType: 'administrative.province',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'all',
+        stylers: [{
+          saturation: -100
+        }, {
+          lightness: 65
+        }, {
+          visibility: 'on'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'all',
+        stylers: [{
+          saturation: -100
+        }, {
+          lightness: '50'
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'road',
+        elementType: 'all',
+        stylers: [{
+          saturation: -100
+        }]
+      }, {
+        featureType: 'road.highway',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'road.arterial',
+        elementType: 'all',
+        stylers: [{
+          lightness: '30'
+        }]
+      }, {
+        featureType: 'road.local',
+        elementType: 'all',
+        stylers: [{
+          lightness: '40'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'all',
+        stylers: [{
+          saturation: -100
+        }, {
+          visibility: 'simplified'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'geometry',
+        stylers: [{
+          hue: '#ffff00'
+        }, {
+          lightness: -25
+        }, {
+          saturation: -97
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'labels',
+        stylers: [{
+          lightness: -25
+        }, {
+          saturation: -100
+        }]
+      }],
+      Tripitty: [{
+        featureType: 'all',
+        elementType: 'labels',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'administrative',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'landscape',
+        elementType: 'all',
+        stylers: [{
+          color: '#2c5ca5'
+        }]
+      }, {
+        featureType: 'poi',
+        elementType: 'all',
+        stylers: [{
+          color: '#2c5ca5'
+        }]
+      }, {
+        featureType: 'road',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'transit',
+        elementType: 'all',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }, {
+        featureType: 'water',
+        elementType: 'all',
+        stylers: [{
+          color: '#193a70'
+        }, {
+          visibility: 'on'
+        }]
+      }],
+      Cobalt: [{
+        featureType: 'all',
+        elementType: 'all',
+        stylers: [{
+          invert_lightness: true
+        }, {
+          saturation: 10
+        }, {
+          lightness: 30
+        }, {
+          gamma: 0.5
+        }, {
+          hue: '#435158'
+        }]
+      }]
+    };
+    $googlemaps.forEach(function (itm) {
+      var latLng = utils.getData(itm, 'latlng').split(',');
+      var markerPopup = itm.innerHTML;
+      var icon = utils.getData(itm, 'icon') ? utils.getData(itm, 'icon') : 'https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi.png';
+      var zoom = utils.getData(itm, 'zoom');
+      var mapElement = itm;
+      var mapStyle = utils.getData(itm, 'theme');
+      if (utils.getData(itm, 'theme') === 'streetview') {
+        var pov = utils.getData(itm, 'pov');
+        var _mapOptions = {
+          position: {
+            lat: Number(latLng[0]),
+            lng: Number(latLng[1])
+          },
+          pov: pov,
+          zoom: zoom,
+          gestureHandling: 'none',
+          scrollwheel: false
+        };
+        return new window.google.maps.StreetViewPanorama(mapElement, _mapOptions);
+      }
+      var mapOptions = {
+        zoom: zoom,
+        scrollwheel: utils.getData(itm, 'scrollwheel'),
+        center: new window.google.maps.LatLng(latLng[0], latLng[1]),
+        styles: utils.isDark() === 'dark' ? mapStyles.Cobalt : mapStyles[mapStyle]
       };
-    }());
+      var map = new window.google.maps.Map(mapElement, mapOptions);
+      var infowindow = new window.google.maps.InfoWindow({
+        content: markerPopup
+      });
+      var marker = new window.google.maps.Marker({
+        position: new window.google.maps.LatLng(latLng[0], latLng[1]),
+        icon: icon,
+        map: map
+      });
+      marker.addListener('click', function () {
+        infowindow.open(map, marker);
+      });
+      themeController && themeController.addEventListener('clickControl', function (_ref4) {
+        var _ref4$detail = _ref4.detail,
+          control = _ref4$detail.control,
+          value = _ref4$detail.value;
+        if (control === 'theme') {
+          map.set('styles', value === 'dark' ? mapStyles.Cobalt : mapStyles[mapStyle]);
+        }
+      });
+      return null;
+    });
   }
 }
 var hideOnCollapseInit = function hideOnCollapseInit() {
@@ -2098,8 +2952,8 @@ var kanbanInit = function kanbanInit() {
 
   // Show add card form and place scrollbar bottom of the list
   addCardButtons && addCardButtons.forEach(function (button) {
-    button.addEventListener(Events.CLICK, function (_ref6) {
-      var el = _ref6.currentTarget;
+    button.addEventListener(Events.CLICK, function (_ref5) {
+      var el = _ref5.currentTarget;
       var column = el.closest(Selectors.KANBAN_COLUMN);
       var container = column.querySelector(Selectors.KANBAN_ITEMS_CONTAINER);
       var scrollHeight = container.scrollHeight;
@@ -2113,30 +2967,30 @@ var kanbanInit = function kanbanInit() {
 
   // Remove add card form
   formHideButtons.forEach(function (button) {
-    button.addEventListener(Events.CLICK, function (_ref7) {
-      var el = _ref7.currentTarget;
+    button.addEventListener(Events.CLICK, function (_ref6) {
+      var el = _ref6.currentTarget;
       el.closest(Selectors.KANBAN_COLUMN).classList.remove(ClassNames.FORM_ADDED);
     });
   });
   if (addListForm) {
     // Hide add list button when the form is going to show
-    addListForm.addEventListener(Events.SHOW_BS_COLLAPSE, function (_ref8) {
-      var el = _ref8.currentTarget;
+    addListForm.addEventListener(Events.SHOW_BS_COLLAPSE, function (_ref7) {
+      var el = _ref7.currentTarget;
       var nextElement = el.nextElementSibling;
       nextElement && nextElement.classList.add(ClassNames.D_NONE);
     });
 
     // Focus input field when the form is shown
-    addListForm.addEventListener(Events.SHOWN_BS_COLLAPSE, function (_ref9) {
-      var el = _ref9.currentTarget;
+    addListForm.addEventListener(Events.SHOWN_BS_COLLAPSE, function (_ref8) {
+      var el = _ref8.currentTarget;
       el.querySelector(Selectors.INPUT_ADD_LIST).focus();
     });
   }
 
   // Hide add list form when the dismiss button is clicked
   collapseDismissButtons.forEach(function (button) {
-    button.addEventListener(Events.CLICK, function (_ref10) {
-      var el = _ref10.currentTarget;
+    button.addEventListener(Events.CLICK, function (_ref9) {
+      var el = _ref9.currentTarget;
       var collapseElement = el.closest(Selectors.COLLAPSE);
       var collapse = window.bootstrap.Collapse.getInstance(collapseElement);
       utils.hasClass(collapseElement.nextElementSibling, ClassNames.D_NONE) && collapseElement.nextElementSibling.classList.remove(ClassNames.D_NONE);
@@ -3132,7 +3986,7 @@ var leafletActiveUserInit = function leafletActiveUserInit() {
       return utils.isDark() === 'dark' ? ['invert:98%', 'grayscale:69%', 'bright:89%', 'contrast:111%', 'hue:205deg', 'saturate:1000%'] : ['bright:101%', 'contrast:101%', 'hue:23deg', 'saturate:225%'];
     };
     var tileLayerTheme = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-    var tiles = L.tileLayer(tileLayerTheme, {
+    var tiles = L.tileLayer.colorFilter(tileLayerTheme, {
       attribution: null,
       transparent: true,
       filter: getFilterColor()
@@ -3173,10 +4027,10 @@ var leafletActiveUserInit = function leafletActiveUserInit() {
     });
     map.addLayer(mcg);
     var themeController = document.body;
-    themeController.addEventListener('clickControl', function (_ref11) {
-      var _ref11$detail = _ref11.detail,
-        control = _ref11$detail.control,
-        value = _ref11$detail.value;
+    themeController.addEventListener('clickControl', function (_ref10) {
+      var _ref10$detail = _ref10.detail,
+        control = _ref10$detail.control,
+        value = _ref10$detail.value;
       if (control === 'theme') {
         tiles.updateFilter(value === 'dark' ? ['invert:98%', 'grayscale:69%', 'bright:89%', 'contrast:111%', 'hue:205deg', 'saturate:1000%'] : ['bright:101%', 'contrast:101%', 'hue:23deg', 'saturate:225%']);
       }
@@ -3468,10 +4322,10 @@ var navbarDarkenOnScroll = function navbarDarkenOnScroll() {
     var name = utils.getData(navbar, DataKey.NAVBAR_DARKEN_ON_SCROLL);
     toggleThemeClass(theme);
     var themeController = document.body;
-    themeController.addEventListener('clickControl', function (_ref12) {
-      var _ref12$detail = _ref12.detail,
-        control = _ref12$detail.control,
-        value = _ref12$detail.value;
+    themeController.addEventListener('clickControl', function (_ref11) {
+      var _ref11$detail = _ref11.detail,
+        control = _ref11$detail.control,
+        value = _ref11$detail.value;
       if (control === 'theme') {
         toggleThemeClass(value);
         defaultColorName = value === 'dark' ? '100' : 'dark';
@@ -3857,8 +4711,8 @@ var searchInit = function searchInit() {
         dropdownMenu.classList.add(ClassName.SHOW);
       });
     }
-    document.addEventListener(Events.CLICK, function (_ref13) {
-      var target = _ref13.target;
+    document.addEventListener(Events.CLICK, function (_ref12) {
+      var target = _ref12.target;
       !searchArea.contains(target) && hideSearchSuggestion(searchArea);
     });
     btnDropdownClose && btnDropdownClose.addEventListener(Events.CLICK, function (e) {
@@ -4085,10 +4939,10 @@ var themeControl = function themeControl() {
       pageUrl ? window.location.replace(pageUrl) : window.location.replace(window.location.href.split('#')[0]);
     }
   });
-  themeController.on('clickControl', function (_ref14) {
-    var _ref14$detail = _ref14.detail,
-      control = _ref14$detail.control,
-      value = _ref14$detail.value;
+  themeController.on('clickControl', function (_ref13) {
+    var _ref13$detail = _ref13.detail,
+      control = _ref13$detail.control,
+      value = _ref13$detail.value;
     if (control === 'theme') {
       handleThemeDropdownIcon(value);
     }
@@ -4129,8 +4983,8 @@ var tinymceInit = function tinymceInit() {
     }
     var themeController = document.body;
     if (themeController) {
-      themeController.addEventListener('clickControl', function (_ref15) {
-        var control = _ref15.detail.control;
+      themeController.addEventListener('clickControl', function (_ref14) {
+        var control = _ref14.detail.control;
         if (control === 'theme') {
           tinymces.forEach(function (tinymceEl) {
             var instance = window.tinymce.get(tinymceEl.id);
@@ -4663,8 +5517,8 @@ var appCalendarInit = function appCalendarInit() {
       window.bootstrap.Modal.getInstance(addEventModal).hide();
     });
   }
-  addEventModal && addEventModal.addEventListener(Events.SHOWN_BS_MODAL, function (_ref16) {
-    var currentTarget = _ref16.currentTarget;
+  addEventModal && addEventModal.addEventListener(Events.SHOWN_BS_MODAL, function (_ref15) {
+    var currentTarget = _ref15.currentTarget;
     currentTarget.querySelector(Selectors.INPUT_TITLE).focus();
   });
 };
@@ -5436,8 +6290,8 @@ var chartJsInit = function chartJsInit(chartEl, config) {
   var ctx = chartEl.getContext('2d');
   var chart = new window.Chart(ctx, config());
   var themeController = document.body;
-  themeController.addEventListener('clickControl', function (_ref17) {
-    var control = _ref17.detail.control;
+  themeController.addEventListener('clickControl', function (_ref16) {
+    var control = _ref16.detail.control;
     if (control === 'theme') {
       chart.destroy();
       chart = new window.Chart(ctx, config());
@@ -6245,10 +7099,10 @@ var audienceChartInit = function audienceChartInit() {
 var avgEnrollmentRateInit = function avgEnrollmentRateInit() {
   var $echartsLineAvgEnrollmentLms = document.querySelector('.echart-avg-enrollment-rate');
   function getFormatter(params) {
-    return params.map(function (_ref18) {
-      var seriesName = _ref18.seriesName,
-        value = _ref18.value,
-        borderColor = _ref18.borderColor;
+    return params.map(function (_ref17) {
+      var seriesName = _ref17.seriesName,
+        value = _ref17.value,
+        borderColor = _ref17.borderColor;
       return "<span class= \"fas fa-circle fs-11\" style=\"color: ".concat(borderColor, "\"></span>\n            <span class='text-600'>\n              ").concat(seriesName, " : <strong>").concat(value, "</strong>\n            </span>");
     }).join('<br/>');
   }
@@ -6425,8 +7279,7 @@ var avgEnrollmentRateInit = function avgEnrollmentRateInit() {
           right: '10px',
           left: '30px',
           bottom: '15%',
-          top: '5%',
-          outerBoundsMode: 'none'
+          top: '5%'
         }
       };
     };
@@ -6631,9 +7484,7 @@ var bounceRateChartInit = function bounceRateChartInit() {
             color: utils.getGrays()['900'],
             fontSize: 13,
             fontWeight: 600
-          },
-          left: 'left',
-          top: 'top'
+          }
         },
         tooltip: {
           trigger: 'axis',
@@ -6725,8 +7576,7 @@ var bounceRateChartInit = function bounceRateChartInit() {
           right: '10px',
           left: '40px',
           bottom: '10%',
-          top: '13%',
-          outerBoundsMode: 'none'
+          top: '13%'
         }
       };
     };
@@ -6758,10 +7608,10 @@ var browsedCoursesInit = function browsedCoursesInit() {
   var $echartsBrowsedCourses = document.querySelector('.echart-browsed-courses');
   var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var tooltipFormatter = function tooltipFormatter(params) {
-    return "\n    <div>\n      <p class='mb-2 text-600'>\n      ".concat(window.dayjs(params[0].axisValue).isValid() ? window.dayjs(params[0].axisValue).format('MMMM YYYY') : params[0].axisValue, "\n      </p>\n      ").concat(params.map(function (_ref19) {
-      var seriesName = _ref19.seriesName,
-        value = _ref19.value,
-        borderColor = _ref19.borderColor;
+    return "\n    <div>\n      <p class='mb-2 text-600'>\n      ".concat(window.dayjs(params[0].axisValue).isValid() ? window.dayjs(params[0].axisValue).format('MMMM YYYY') : params[0].axisValue, "\n      </p>\n      ").concat(params.map(function (_ref18) {
+      var seriesName = _ref18.seriesName,
+        value = _ref18.value,
+        borderColor = _ref18.borderColor;
       return "\n          <span class= \"fas fa-circle fs-11\" style=\"color: ".concat(borderColor, "\"></span>\n          <span class='text-600'>\n            ").concat(seriesName, " : <strong>").concat(value, "</strong>\n          </span>\n        ");
     }).join('<br />'), "\n    </div>");
   };
@@ -7099,7 +7949,6 @@ var closedVsGoalInit = function closedVsGoalInit() {
         },
         legend: {
           left: 'left',
-          top: 'top',
           data: ['Closed Amount', 'Revenue Date'],
           itemWidth: 10,
           itemHeight: 10,
@@ -7217,8 +8066,7 @@ var closedVsGoalInit = function closedVsGoalInit() {
           right: '25px',
           left: '100px',
           bottom: '60px',
-          top: '35px',
-          outerBoundsMode: 'none'
+          top: '35px'
         }
       };
     };
@@ -7259,10 +8107,8 @@ var courseEnrollmentsInit = function courseEnrollmentsInit() {
         legend: {
           data: ['Free Course', 'Paid Course', 'On sale Course'],
           left: 'left',
-          top: 'top',
           itemWidth: 10,
           itemHeight: 10,
-          itemGap: 10,
           borderRadius: 0,
           icon: 'circle',
           inactiveColor: utils.getGrays()['400'],
@@ -7709,7 +8555,7 @@ var dealStorageFunnelInit = function dealStorageFunnelInit() {
             borderRadius: 5,
             backgroundColor: utils.getSubtleColors().primary,
             padding: [6, 16, 6, 16],
-            width: 60
+            width: 115
           },
           axisTick: {
             show: false
@@ -7757,11 +8603,10 @@ var dealStorageFunnelInit = function dealStorageFunnelInit() {
           data: data
         }],
         grid: {
-          right: '64px',
+          right: '65px',
           left: '0',
           bottom: '0',
-          top: '0',
-          outerBoundsMode: 'none'
+          top: '0'
         }
       };
     };
@@ -7796,7 +8641,6 @@ var echartsDistributionOfPerformanceInit = function echartsDistributionOfPerform
             fontSize: '13px'
           },
           left: 0,
-          top: 0,
           itemGap: 16
         },
         tooltip: {
@@ -7865,7 +8709,8 @@ var echartsDistributionOfPerformanceInit = function echartsDistributionOfPerform
           top: '15%',
           bottom: 0,
           left: 0,
-          right: 0
+          right: 0,
+          containLabel: true
         }
       };
     };
@@ -7882,8 +8727,8 @@ var echartSetOption = function echartSetOption(chart, userOptions, getDefaultOpt
   var themeController = document.body;
   // Merge user options with lodash
   chart.setOption(window._.merge(getDefaultOptions(), userOptions));
-  themeController.addEventListener('clickControl', function (_ref20) {
-    var control = _ref20.detail.control;
+  themeController.addEventListener('clickControl', function (_ref19) {
+    var control = _ref19.detail.control;
     if (control === 'theme') {
       chart.setOption(window._.merge(getDefaultOptions(), userOptions));
     }
@@ -7961,8 +8806,6 @@ var grossRevenueChartInit = function grossRevenueChartInit() {
       return {
         title: {
           text: 'Sales over time',
-          left: 'left',
-          top: 'top',
           textStyle: {
             fontWeight: 500,
             fontSize: 13,
@@ -8080,8 +8923,7 @@ var grossRevenueChartInit = function grossRevenueChartInit() {
           right: '8px',
           left: '40px',
           bottom: '15%',
-          top: '20%',
-          outerBoundsMode: 'none'
+          top: '20%'
         }
       };
     };
@@ -8141,7 +8983,6 @@ var leadConversionInit = function leadConversionInit() {
         legend: {
           data: ['Campaigns', 'Lead', 'Opportunity', 'Deal'],
           left: '0%',
-          top: 0,
           icon: 'circle',
           inactiveColor: utils.getGrays()['400'],
           textStyle: {
@@ -8230,9 +9071,10 @@ var leadConversionInit = function leadConversionInit() {
         }],
         grid: {
           right: 5,
-          left: 0,
+          left: 5,
           bottom: 8,
-          top: 60
+          top: 60,
+          containLabel: true
         }
       };
     };
@@ -9313,7 +10155,6 @@ var marketingExpensesInit = function marketingExpensesInit() {
             show: false
           },
           label: {
-            distanceToLabelLine: -10,
             formatter: '{per|{d}%}',
             rich: {
               per: {
@@ -9520,7 +10361,8 @@ var echartsNumberOfTicketsInit = function echartsNumberOfTicketsInit() {
           top: '10%',
           bottom: 0,
           left: 0,
-          right: 0
+          right: 0,
+          containLabel: true
         }
       };
     };
@@ -9662,7 +10504,6 @@ var echartsReceivedTicketsInit = function echartsReceivedTicketsInit() {
             fontSize: '13px'
           },
           left: 0,
-          top: 0,
           itemGap: 16
         },
         tooltip: {
@@ -9735,12 +10576,11 @@ var echartsReceivedTicketsInit = function echartsReceivedTicketsInit() {
         },
         barWidth: '13.03px',
         grid: {
-          top: '12%',
+          top: '13%',
           bottom: 0,
-          left: -3,
+          left: 0,
           right: 0,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -9860,8 +10700,7 @@ var reportForThisWeekInit = function reportForThisWeekInit() {
           right: '0',
           left: '40px',
           bottom: '10%',
-          top: '15%',
-          outerBoundsMode: 'none'
+          top: '15%'
         }
       };
     };
@@ -9913,9 +10752,7 @@ var returningCustomerRateInit = function returningCustomerRateInit() {
             fontSize: 13,
             fontFamily: 'poppins',
             color: utils.getColor('gray-900')
-          },
-          left: 'left',
-          top: 'top'
+          }
         },
         legend: {
           show: false,
@@ -10062,8 +10899,7 @@ var returningCustomerRateInit = function returningCustomerRateInit() {
           right: '7px',
           left: '35px',
           bottom: '8%',
-          top: '15%',
-          outerBoundsMode: 'none'
+          top: '15%'
         }
       };
     };
@@ -10261,7 +11097,6 @@ var echartsSatisfactionSurveyInit = function echartsSatisfactionSurveyInit() {
             fontSize: '13px'
           },
           left: 0,
-          top: 0,
           itemGap: 16
         },
         tooltip: {
@@ -10327,12 +11162,11 @@ var echartsSatisfactionSurveyInit = function echartsSatisfactionSurveyInit() {
         },
         barWidth: '13.03px',
         grid: {
-          top: '12%',
+          top: '13%',
           bottom: 0,
-          left: -3,
+          left: 0,
           right: 0,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -11500,9 +12334,7 @@ var topProductsInit = function topProductsInit() {
           inactiveColor: utils.getGrays()['400'],
           textStyle: {
             color: utils.getGrays()['700']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         xAxis: {
           type: 'category',
@@ -11572,8 +12404,7 @@ var topProductsInit = function topProductsInit() {
           right: '0',
           left: '30px',
           bottom: '10%',
-          top: '20%',
-          outerBoundsMode: 'none'
+          top: '20%'
         }
       };
     };
@@ -11715,10 +12546,10 @@ var totalSalesEcommerce = function totalSalesEcommerce() {
   var $echartsLineTotalSalesEcomm = document.querySelector(ECHART_LINE_TOTAL_SALES_ECOMM);
   var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function getFormatter(params) {
-    return params.map(function (_ref21) {
-      var value = _ref21.value,
-        borderColor = _ref21.borderColor,
-        seriesName = _ref21.seriesName;
+    return params.map(function (_ref20) {
+      var value = _ref20.value,
+        borderColor = _ref20.borderColor,
+        seriesName = _ref20.seriesName;
       return "\n          <span class= \"fas fa-circle\" style=\"color: ".concat(borderColor, "\"></span>\n          <span class='text-600'>").concat(seriesName === 'lastMonth' ? 'Last Month' : 'Previous Year', ": ").concat(value, "</span>\n        ");
     }).join('<br/>');
   }
@@ -12010,11 +12841,10 @@ var totalSalesInit = function totalSalesInit() {
         }],
         grid: {
           right: utils.getItemFromStore('isRTL') ? '10px' : '7%',
-          left: utils.getItemFromStore('isRTL') ? '5%' : 0,
+          left: utils.getItemFromStore('isRTL') ? '5%' : '0px',
           bottom: '5%',
-          top: '3%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          top: '5%',
+          containLabel: true
         }
       };
     };
@@ -12069,7 +12899,6 @@ var trafficChannelChartInit = function trafficChannelChartInit() {
         legend: {
           data: ['Display', 'Direct', 'Organic Search', 'Paid Search', 'Other'],
           left: 5,
-          top: 0,
           padding: [0, 0, 10],
           itemWidth: 10,
           itemHeight: 10,
@@ -12283,12 +13112,11 @@ var echartsUnresolvedTicketsInit = function echartsUnresolvedTicketsInit() {
         }],
         barWidth: '15px',
         grid: {
-          top: '7%',
+          top: '8%',
           bottom: 10,
           left: 0,
           right: 2,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -13008,8 +13836,8 @@ var usersByTimeChartInit = function usersByTimeChartInit() {
         visualMap: {
           type: 'piecewise',
           orient: 'horizontal',
-          left: -10,
-          bottom: 2,
+          left: 'left',
+          bottom: '3%',
           itemSymbol: 'diamond',
           itemWidth: '10px',
           itemHeight: '10px',

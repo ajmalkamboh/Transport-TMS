@@ -6,60 +6,60 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $trip->company->name }}</h4>
-        <div class="text-muted fs--1">DISPATCH OPERATIONS - DRIVER TRIP SHEET & ROUTE MANIFEST</div>
-        <div class="text-muted fs--2">{{ $trip->branch?->name ?: 'Central Terminal' }} | Generated: {{ now()->format('d M Y H:i') }}</div>
+        <div class="text-muted fs-10">DISPATCH OPERATIONS - DRIVER TRIP SHEET & ROUTE MANIFEST</div>
+        <div class="text-muted fs-11">{{ $trip->branch?->name ?: 'Central Terminal' }} | Generated: {{ now()->format('d M Y H:i') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-success fs--2 mb-1">OFFICIAL DISPATCH MANIFEST</div>
-        <div class="fs-1 fw-bolder text-primary">{{ $trip->trip_number }}</div>
-        <div class="fs--2 text-muted">Trip Date: {{ $trip->trip_date->format('d M Y') }}</div>
-        <div class="fs--2 text-muted">Status: {{ strtoupper($trip->trip_status) }}</div>
+        <div class="badge bg-success fs-11 mb-1">OFFICIAL DISPATCH MANIFEST</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $trip->trip_number }}</div>
+        <div class="fs-11 text-muted">Trip Date: {{ $trip->trip_date->format('d M Y') }}</div>
+        <div class="fs-11 text-muted">Status: {{ strtoupper($trip->trip_status) }}</div>
     </div>
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-4">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">ROUTING & TIMINGS:</h6>
-            <div class="fs--1"><strong>Origin:</strong> {{ $trip->origin_city }}</div>
-            <div class="fs--1"><strong>Destination:</strong> {{ $trip->destination_city }}</div>
-            <div class="fs--2 text-muted">Route: {{ $trip->planned_route ?: 'Direct Highway Route' }}</div>
-            <div class="fs--2 text-muted">Actual Departure: {{ $trip->actual_departure?->format('d M Y H:i') ?: 'Scheduled' }}</div>
-            <div class="fs--2 text-muted">Departure Odometer: <strong>{{ $trip->departure_odometer_km ? number_format($trip->departure_odometer_km) . ' KM' : 'N/A' }}</strong></div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">ROUTING & TIMINGS:</h6>
+            <div class="fs-10"><strong>Origin:</strong> {{ $trip->origin_city }}</div>
+            <div class="fs-10"><strong>Destination:</strong> {{ $trip->destination_city }}</div>
+            <div class="fs-11 text-muted">Route: {{ $trip->planned_route ?: 'Direct Highway Route' }}</div>
+            <div class="fs-11 text-muted">Actual Departure: {{ $trip->actual_departure?->format('d M Y H:i') ?: 'Scheduled' }}</div>
+            <div class="fs-11 text-muted">Departure Odometer: <strong>{{ $trip->departure_odometer_km ? number_format($trip->departure_odometer_km) . ' KM' : 'N/A' }}</strong></div>
         </div>
     </div>
     <div class="col-4">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">DEPLOYED VEHICLES:</h6>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">DEPLOYED VEHICLES:</h6>
             @forelse($trip->resources->where('resource_type', 'vehicle')->where('is_active', true) as $res)
-                <div class="fs--1">
-                    <span class="badge bg-secondary fs--2">{{ strtoupper(str_replace('_', ' ', $res->role)) }}</span>
+                <div class="fs-10">
+                    <span class="badge bg-secondary fs-11">{{ strtoupper(str_replace('_', ' ', $res->role)) }}</span>
                     <strong>{{ $res->vehicle?->registration_number }}</strong>
                 </div>
-                <div class="fs--2 text-muted">{{ $res->vehicle?->make_model }} (Cap: {{ $res->vehicle?->capacity_tons }}T)</div>
+                <div class="fs-11 text-muted">{{ $res->vehicle?->make_model }} (Cap: {{ $res->vehicle?->capacity_tons }}T)</div>
             @empty
-                <div class="fs--2 text-muted">No vehicle assigned</div>
+                <div class="fs-11 text-muted">No vehicle assigned</div>
             @endforelse
         </div>
     </div>
     <div class="col-4">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">DRIVER CREW & DISPATCH:</h6>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">DRIVER CREW & DISPATCH:</h6>
             @forelse($trip->resources->where('resource_type', 'driver')->where('is_active', true) as $res)
-                <div class="fs--1">
-                    <span class="badge bg-info text-dark fs--2">{{ strtoupper(str_replace('_', ' ', $res->role)) }}</span>
+                <div class="fs-10">
+                    <span class="badge bg-info text-dark fs-11">{{ strtoupper(str_replace('_', ' ', $res->role)) }}</span>
                     <strong>{{ $res->driver?->name }}</strong>
                 </div>
-                <div class="fs--2">Phone: {{ $res->driver?->phone }} | CNIC: {{ $res->driver?->cnic }}</div>
+                <div class="fs-11">Phone: {{ $res->driver?->phone }} | CNIC: {{ $res->driver?->cnic }}</div>
             @empty
-                <div class="fs--2 text-muted">No driver assigned</div>
+                <div class="fs-11 text-muted">No driver assigned</div>
             @endforelse
-            <div class="fs--2 text-muted mt-1">Dispatcher: <strong>{{ $trip->dispatcher?->name ?: 'Duty Officer' }}</strong></div>
+            <div class="fs-11 text-muted mt-1">Dispatcher: <strong>{{ $trip->dispatcher?->name ?: 'Duty Officer' }}</strong></div>
         </div>
     </div>
 </div>
 
-<h6 class="fw-bold text-uppercase fs--2 mb-2">DELIVERY DROP-OFF POINTS & CONSIGNMENTS</h6>
+<h6 class="fw-bold text-uppercase fs-11 mb-2">DELIVERY DROP-OFF POINTS & CONSIGNMENTS</h6>
 <table class="table table-print mb-3 w-100">
     <thead>
         <tr>
@@ -77,17 +77,17 @@
                 <td class="text-center">{{ $index + 1 }}</td>
                 <td>
                     <div class="fw-bold">{{ $alloc->consignment->consignment_number }}</div>
-                    <div class="fs--2 text-muted">Sender: {{ $alloc->consignment->customer?->name }}</div>
+                    <div class="fs-11 text-muted">Sender: {{ $alloc->consignment->customer?->name }}</div>
                 </td>
                 <td>
                     <div class="fw-semi-bold">{{ $alloc->consignment->consignee_name }}</div>
-                    <div class="fs--2 text-muted">City: <strong>{{ $alloc->consignment->consignee_city }}</strong></div>
+                    <div class="fs-11 text-muted">City: <strong>{{ $alloc->consignment->consignee_city }}</strong></div>
                 </td>
                 <td>
-                    <div class="fs--1">{{ $alloc->consignment->consignee_phone }}</div>
-                    <div class="fs--2 text-muted">{{ $alloc->consignment->consignee_address ?: 'Contact on arrival' }}</div>
+                    <div class="fs-10">{{ $alloc->consignment->consignee_phone }}</div>
+                    <div class="fs-11 text-muted">{{ $alloc->consignment->consignee_address ?: 'Contact on arrival' }}</div>
                 </td>
-                <td class="text-center fw-bold fs-0">
+                <td class="text-center fw-bold fs-9">
                     {{ $alloc->assigned_quantity }}
                 </td>
                 <td class="text-end">
@@ -103,14 +103,14 @@
     <tfoot>
         <tr class="fw-bold bg-light">
             <td colspan="4" class="text-end">TOTAL CONSIGNMENTS ON MANIFEST:</td>
-            <td class="text-center fs-0 text-primary">{{ $trip->total_packages_count }} Pkgs</td>
+            <td class="text-center fs-9 text-primary">{{ $trip->total_packages_count }} Pkgs</td>
             <td class="text-end text-primary">{{ number_format($trip->total_weight_tons * 1000, 1) }} KG</td>
         </tr>
     </tfoot>
 </table>
 
 @if($trip->checkpoints->isNotEmpty())
-    <h6 class="fw-bold text-uppercase fs--2 mb-1">TRANSIT CHECKPOINTS & EN-ROUTE LOG:</h6>
+    <h6 class="fw-bold text-uppercase fs-11 mb-1">TRANSIT CHECKPOINTS & EN-ROUTE LOG:</h6>
     <table class="table table-print mb-3 w-100">
         <thead>
             <tr>
@@ -131,11 +131,11 @@
                     <td>
                         @if($cp->delay_minutes > 0)
                             <span class="badge bg-warning text-dark">{{ $cp->delay_minutes }}m delay</span>
-                            <span class="fs--2">{{ $cp->delay_reason }}</span>
+                            <span class="fs-11">{{ $cp->delay_reason }}</span>
                         @else
-                            <span class="text-success fs--2">On Schedule</span>
+                            <span class="text-success fs-11">On Schedule</span>
                         @endif
-                        @if($cp->notes)<div class="fs--2 text-muted">{{ $cp->notes }}</div>@endif
+                        @if($cp->notes)<div class="fs-11 text-muted">{{ $cp->notes }}</div>@endif
                     </td>
                 </tr>
             @endforeach
@@ -147,15 +147,15 @@
     <div class="col-6">
         <div class="text-center">
             <div style="height: 45px;"></div>
-            <div class="border-top pt-1 fw-bold fs--1">Dispatcher / Terminal Authority</div>
-            <div class="fs--2 text-muted">Authorized Vehicle Departure & Safe Route Plan</div>
+            <div class="border-top pt-1 fw-bold fs-10">Dispatcher / Terminal Authority</div>
+            <div class="fs-11 text-muted">Authorized Vehicle Departure & Safe Route Plan</div>
         </div>
     </div>
     <div class="col-6">
         <div class="text-center">
             <div style="height: 45px;"></div>
-            <div class="border-top pt-1 fw-bold fs--1">Driver Sign-off & Acceptance</div>
-            <div class="fs--2 text-muted">I acknowledge receipt of trip documents and manifest</div>
+            <div class="border-top pt-1 fw-bold fs-10">Driver Sign-off & Acceptance</div>
+            <div class="fs-11 text-muted">I acknowledge receipt of trip documents and manifest</div>
         </div>
     </div>
 </div>

@@ -6,24 +6,24 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $grn->company->name }}</h4>
-        <div class="text-muted fs--1">GOODS RECEIPT NOTE (GRN)</div>
-        <div class="text-muted fs--2">{{ $grn->branch?->name ?: 'Central Operations' }} | Received Date: {{ $grn->received_date->format('d M Y') }}</div>
+        <div class="text-muted fs-10">GOODS RECEIPT NOTE (GRN)</div>
+        <div class="text-muted fs-11">{{ $grn->branch?->name ?: 'Central Operations' }} | Received Date: {{ $grn->received_date->format('d M Y') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-success fs--2 mb-1">
+        <div class="badge bg-success fs-11 mb-1">
             {{ strtoupper($grn->status) }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">{{ $grn->grn_number }}</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $grn->grn_number }}</div>
         @if($grn->purchaseOrder)
-            <div class="fs--2 text-muted">Against PO: {{ $grn->purchaseOrder->po_number }}</div>
+            <div class="fs-11 text-muted">Against PO: {{ $grn->purchaseOrder->po_number }}</div>
         @endif
     </div>
 </div>
 
-<div class="row g-3 mb-3 fs--1">
+<div class="row g-3 mb-3 fs-10">
     <div class="col-6">
         <div class="p-2 border rounded bg-light">
-            <strong class="d-block text-uppercase text-muted fs--2">Supplier:</strong>
+            <strong class="d-block text-uppercase text-muted fs-11">Supplier:</strong>
             <div class="fw-bold text-dark">{{ $grn->supplier?->name }}</div>
             <div>Delivery Challan #: {{ $grn->supplier_challan_number ?? 'N/A' }}</div>
             <div>Contact: {{ $grn->supplier?->phone }}</div>
@@ -31,7 +31,7 @@
     </div>
     <div class="col-6">
         <div class="p-2 border rounded bg-light">
-            <strong class="d-block text-uppercase text-muted fs--2">Receiving Warehouse:</strong>
+            <strong class="d-block text-uppercase text-muted fs-11">Receiving Warehouse:</strong>
             <div class="fw-bold text-dark">{{ $grn->warehouse?->name }} ({{ $grn->warehouse?->code }})</div>
             <div>Branch: {{ $grn->warehouse?->branch?->name ?? 'Head Office' }}</div>
             <div>Received By: {{ $grn->receiver?->name ?? 'Store In-Charge' }}</div>
@@ -74,13 +74,13 @@
 
 <div class="row text-center mt-5 pt-4">
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Delivery Driver (Supplier)</div>
+        <div class="border-top pt-2 fs-10 text-muted">Delivery Driver (Supplier)</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Inspection Technician</div>
+        <div class="border-top pt-2 fs-10 text-muted">Inspection Technician</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Store In-Charge (Warehouse)</div>
+        <div class="border-top pt-2 fs-10 text-muted">Store In-Charge (Warehouse)</div>
     </div>
 </div>
 @endsection

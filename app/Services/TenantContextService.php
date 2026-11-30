@@ -10,6 +10,7 @@ class TenantContextService
     protected ?int $branchId = null;
     protected bool $bypassTenant = false;
     protected bool $allBranchAccess = false;
+    protected bool $isSuperAdmin = false;
 
     /**
      * Set the active tenant company.
@@ -97,13 +98,26 @@ class TenantContextService
     }
 
     /**
+     * Explicitly set Super Admin status.
+     */
+    public function setIsSuperAdmin(bool $isSuperAdmin): void
+    {
+        $this->isSuperAdmin = $isSuperAdmin;
+    }
+
+    /**
      * Check if authenticated user is Super Admin.
      */
     public function isSuperAdmin(): bool
     {
-        if (auth()->hasUser()) {
+        if ($this->isSuperAdmin) {
+            return true;
+        }
+
+        if (app()->bound('auth') && auth()->hasUser()) {
             return (bool) (auth()->user()->is_super_admin ?? false);
         }
+
         return false;
     }
 
@@ -116,6 +130,7 @@ class TenantContextService
         $this->branchId = null;
         $this->bypassTenant = false;
         $this->allBranchAccess = false;
+        $this->isSuperAdmin = false;
     }
 }
 

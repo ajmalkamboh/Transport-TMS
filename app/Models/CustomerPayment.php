@@ -60,6 +60,11 @@ class CustomerPayment extends Model
         'unapplied_amount' => 'decimal:2',
     ];
 
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'customer_id');

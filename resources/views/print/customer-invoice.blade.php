@@ -6,38 +6,38 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $invoice->company->name }}</h4>
-        <div class="text-muted fs--1">FREIGHT TRANSPORTATION TAX INVOICE</div>
-        <div class="text-muted fs--2">{{ $invoice->branch?->name ?: 'Central Operations' }} | Date: {{ $invoice->invoice_date->format('d M Y') }}</div>
+        <div class="text-muted fs-10">FREIGHT TRANSPORTATION TAX INVOICE</div>
+        <div class="text-muted fs-11">{{ $invoice->branch?->name ?: 'Central Operations' }} | Date: {{ $invoice->invoice_date->format('d M Y') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-{{ $invoice->isPosted() ? 'success' : 'secondary' }} fs--2 mb-1">
+        <div class="badge bg-{{ $invoice->isPosted() ? 'success' : 'secondary' }} fs-11 mb-1">
             {{ strtoupper($invoice->payment_status) }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">{{ $invoice->invoice_number }}</div>
-        <div class="fs--2 text-muted">Due Date: {{ $invoice->due_date->format('d M Y') }}</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $invoice->invoice_number }}</div>
+        <div class="fs-11 text-muted">Due Date: {{ $invoice->due_date->format('d M Y') }}</div>
     </div>
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">BILLED TO (CUSTOMER):</h6>
-            <div class="fs--1"><strong>{{ $invoice->customer?->name }}</strong></div>
-            <div class="fs--2 text-muted">{{ $invoice->customer?->billing_address ?: 'Commercial Client' }}</div>
-            <div class="fs--2 text-muted">NTN / Tax ID: {{ $invoice->customer?->tax_number ?: 'N/A' }}</div>
-            <div class="fs--2 text-muted">Phone: {{ $invoice->customer?->phone }} | Email: {{ $invoice->customer?->email }}</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">BILLED TO (CUSTOMER):</h6>
+            <div class="fs-10"><strong>{{ $invoice->customer?->name }}</strong></div>
+            <div class="fs-11 text-muted">{{ $invoice->customer?->billing_address ?: 'Commercial Client' }}</div>
+            <div class="fs-11 text-muted">NTN / Tax ID: {{ $invoice->customer?->tax_number ?: 'N/A' }}</div>
+            <div class="fs-11 text-muted">Phone: {{ $invoice->customer?->phone }} | Email: {{ $invoice->customer?->email }}</div>
         </div>
     </div>
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">INVOICE & TRIP REFERENCE:</h6>
-            <div class="fs--1"><strong>Invoice Number:</strong> {{ $invoice->invoice_number }}</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">INVOICE & TRIP REFERENCE:</h6>
+            <div class="fs-10"><strong>Invoice Number:</strong> {{ $invoice->invoice_number }}</div>
             @if ($invoice->trip)
-                <div class="fs--2 text-muted">Trip #: {{ $invoice->trip->trip_number }} (Vehicle: {{ $invoice->trip->vehicle?->registration_number }})</div>
+                <div class="fs-11 text-muted">Trip #: {{ $invoice->trip->trip_number }} (Vehicle: {{ $invoice->trip->vehicle?->registration_number }})</div>
             @endif
-            <div class="fs--2 text-muted">Status: {{ strtoupper($invoice->status) }}</div>
+            <div class="fs-11 text-muted">Status: {{ strtoupper($invoice->status) }}</div>
             @if($invoice->voucher)
-                <div class="fs--2 text-muted">General Ledger Ref: {{ $invoice->voucher->voucher_number }}</div>
+                <div class="fs-11 text-muted">General Ledger Ref: {{ $invoice->voucher->voucher_number }}</div>
             @endif
         </div>
     </div>
@@ -97,20 +97,20 @@
 </table>
 
 @if($invoice->notes)
-    <div class="p-2 border rounded bg-light mb-3 fs--2">
+    <div class="p-2 border rounded bg-light mb-3 fs-11">
         <strong>Notes / Terms:</strong> {{ $invoice->notes }}
     </div>
 @endif
 
 <div class="row text-center mt-5">
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Prepared By</div>
+        <div class="border-top pt-1 fs-11">Prepared By</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Accounts Manager</div>
+        <div class="border-top pt-1 fs-11">Accounts Manager</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Customer Acknowledgment</div>
+        <div class="border-top pt-1 fs-11">Customer Acknowledgment</div>
     </div>
 </div>
 @endsection

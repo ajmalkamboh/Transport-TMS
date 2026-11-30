@@ -86,11 +86,12 @@ class BusinessIntelligenceService
         if ($branchId) {
             $consignmentQuery->where('branch_id', $branchId);
         }
-        $pendingDeliveries = (clone $consignmentQuery)->whereIn('delivery_status', [
+        $pendingDeliveries = (clone $consignmentQuery)->whereIn('status', [
             Consignment::STATUS_BOOKED,
-            Consignment::STATUS_DISPATCHED,
-            Consignment::STATUS_IN_TRANSIT,
-            'pending_pod'
+            Consignment::STATUS_AT_ORIGIN_HUB,
+            Consignment::STATUS_DISPATCHED_IN_TRANSIT,
+            Consignment::STATUS_AT_DESTINATION_HUB,
+            Consignment::STATUS_OUT_FOR_DELIVERY,
         ])->count();
 
         // 5. Freight Revenue in Period
@@ -454,13 +455,13 @@ class BusinessIntelligenceService
             $totalCollected = (float) CustomerPayment::withoutGlobalScopes()
                 ->where('company_id', $companyId)
                 ->where('customer_id', $c->id)
-                ->whereDate('payment_date', '<=', $asOfDate)
+                ->whereDate('receipt_date', '<=', $asOfDate)
                 ->sum('amount');
 
             $records[] = [
                 'customer_id' => $c->id,
                 'name' => $c->name,
-                'code' => $c->code,
+                'code' => $c->customer_code ?? "CUST-{$c->id}",
                 'phone' => $c->phone,
                 'credit_limit' => (float) $c->credit_limit,
                 'total_billed' => $totalBilled,

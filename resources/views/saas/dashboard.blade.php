@@ -3,104 +3,95 @@
 @section('title', 'Super Admin & SaaS Governance')
 
 @section('content')
-<!-- Header Banner -->
-<div class="row g-3 mb-3">
-    <div class="col-md-12">
-        <div class="card bg-soft-warning border-warning shadow-sm">
-            <div class="card-body py-3">
-                <div class="row flex-between-center">
-                    <div class="col-sm-auto mb-2 mb-sm-0">
-                        <div class="d-flex align-items-center">
-                            <div class="avatar avatar-xl bg-warning rounded-circle me-3">
-                                <div class="avatar-name text-white"><span class="fas fa-crown fs-2"></span></div>
-                            </div>
-                            <div>
-                                <h4 class="text-warning fw-bolder mb-0">Platform SaaS Governance Console</h4>
-                                <div class="fs--1 text-700">Governance of multi-tenant transport companies, subscription tiers, MRR analytics, and platform billing.</div>
-                            </div>
-                        </div>
+<!-- Falcon SaaS Governance Banner -->
+<div class="card mb-3 overflow-hidden">
+    <div class="bg-holder bg-card" style="background-image:url({{ asset('assets/img/icons/spot-illustrations/corner-4.png') }});"></div>
+    <div class="card-body position-relative py-3">
+        <div class="row flex-between-center g-3">
+            <div class="col-md-auto">
+                <div class="d-flex align-items-center">
+                    <div class="avatar avatar-xl me-3">
+                        <div class="avatar-name rounded-circle bg-warning-subtle text-warning"><span class="fas fa-crown fs-7"></span></div>
                     </div>
-                    <div class="col-sm-auto">
-                        <a href="{{ route('saas.tenants') }}" class="btn btn-warning btn-sm shadow-sm me-1 text-dark fw-bold">
-                            <i class="fas fa-plus-circle me-1"></i> Provision Tenant
-                        </a>
-                        <a href="{{ route('saas.plans') }}" class="btn btn-outline-dark btn-sm shadow-sm me-1">
-                            <i class="fas fa-layer-group me-1"></i> Subscription Plans
-                        </a>
-                        <a href="{{ route('saas.billing') }}" class="btn btn-outline-dark btn-sm shadow-sm">
-                            <i class="fas fa-file-invoice-dollar me-1"></i> SaaS Billing
-                        </a>
+                    <div>
+                        <h4 class="text-primary fw-bold mb-0">Platform SaaS Governance Console</h4>
+                        <div class="fs-10 text-600">Governance of multi-tenant transport companies, subscription tiers, MRR analytics, and platform billing.</div>
                     </div>
                 </div>
+            </div>
+            <div class="col-md-auto d-flex flex-wrap gap-2">
+                <a href="{{ route('saas.tenants') }}" class="btn btn-primary btn-sm">
+                    <span class="fas fa-plus-circle me-1"></span> Provision Tenant
+                </a>
+                <a href="{{ route('saas.plans') }}" class="btn btn-falcon-default btn-sm">
+                    <span class="fas fa-layer-group me-1"></span> Subscription Plans
+                </a>
+                <a href="{{ route('saas.billing') }}" class="btn btn-falcon-default btn-sm">
+                    <span class="fas fa-file-invoice-dollar me-1"></span> SaaS Billing
+                </a>
             </div>
         </div>
     </div>
 </div>
 
-<!-- 10 Platform KPI Cards -->
+<!-- Platform KPI Cards -->
 <div class="row g-3 mb-3">
-    <!-- Total Transport Companies -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold">Total Tenants</div>
-                <h3 class="fw-bolder text-primary mb-0 mt-1">{{ $totalCompanies }}</h3>
-                <div class="fs--2 text-500 mt-1">Registered Logistics Companies</div>
+                <div class="fs-11 text-600 text-uppercase fw-semi-bold">Total Tenants</div>
+                <h3 class="fw-bold text-primary mb-0 mt-1">{{ $totalCompanies }}</h3>
+                <div class="fs-11 text-500 mt-1">Registered Logistics Companies</div>
             </div>
         </div>
     </div>
 
-    <!-- Active Tenants -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold text-success">Active Tenants</div>
-                <h3 class="fw-bolder text-success mb-0 mt-1">{{ $activeTenants }}</h3>
-                <div class="fs--2 text-500 mt-1">Operational & Compliant</div>
+                <div class="fs-11 text-success text-uppercase fw-semi-bold">Active Tenants</div>
+                <h3 class="fw-bold text-success mb-0 mt-1">{{ $activeTenants }}</h3>
+                <div class="fs-11 text-500 mt-1">Operational &amp; Compliant</div>
             </div>
         </div>
     </div>
 
-    <!-- Suspended Tenants -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold text-danger">Suspended</div>
-                <h3 class="fw-bolder text-danger mb-0 mt-1">{{ $suspendedTenants }}</h3>
-                <div class="fs--2 text-500 mt-1">Locked / Past Due</div>
+                <div class="fs-11 text-danger text-uppercase fw-semi-bold">Suspended</div>
+                <h3 class="fw-bold text-danger mb-0 mt-1">{{ $suspendedTenants }}</h3>
+                <div class="fs-11 text-500 mt-1">Locked / Past Due</div>
             </div>
         </div>
     </div>
 
-    <!-- Trial Tenants -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold text-info">Free Trials</div>
-                <h3 class="fw-bolder text-info mb-0 mt-1">{{ $trialTenants }}</h3>
-                <div class="fs--2 text-500 mt-1">Evaluating Platform</div>
+                <div class="fs-11 text-info text-uppercase fw-semi-bold">Free Trials</div>
+                <h3 class="fw-bold text-info mb-0 mt-1">{{ $trialTenants }}</h3>
+                <div class="fs-11 text-500 mt-1">Evaluating Platform</div>
             </div>
         </div>
     </div>
 
-    <!-- Active Subscriptions -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold text-dark">Active Subs</div>
-                <h3 class="fw-bolder text-dark mb-0 mt-1">{{ $activeSubscriptions }}</h3>
-                <div class="fs--2 text-500 mt-1">Current Active Plans</div>
+                <div class="fs-11 text-700 text-uppercase fw-semi-bold">Active Subs</div>
+                <h3 class="fw-bold text-900 mb-0 mt-1">{{ $activeSubscriptions }}</h3>
+                <div class="fs-11 text-500 mt-1">Current Active Plans</div>
             </div>
         </div>
     </div>
 
-    <!-- Expired Subscriptions -->
     <div class="col-sm-6 col-md-4 col-xl-2">
-        <div class="card h-100 shadow-sm border">
+        <div class="card h-100">
             <div class="card-body p-3">
-                <div class="fs--2 text-600 text-uppercase fw-semi-bold text-warning">Expired Subs</div>
-                <h3 class="fw-bolder text-warning mb-0 mt-1">{{ $expiredSubscriptions }}</h3>
-                <div class="fs--2 text-500 mt-1">Requires Renewal</div>
+                <div class="fs-11 text-warning text-uppercase fw-semi-bold">Expired Subs</div>
+                <h3 class="fw-bold text-warning mb-0 mt-1">{{ $expiredSubscriptions }}</h3>
+                <div class="fs-11 text-500 mt-1">Requires Renewal</div>
             </div>
         </div>
     </div>
@@ -108,66 +99,46 @@
 
 <!-- Revenue & Billing Row -->
 <div class="row g-3 mb-3">
-    <!-- Monthly Recurring Revenue (MRR) -->
-    <div class="col-md-3">
-        <div class="card h-100 bg-soft-primary border-primary shadow-sm">
-            <div class="card-body p-3">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fs--1 text-primary fw-semi-bold text-uppercase">Monthly Recurring Revenue (MRR)</div>
-                        <h2 class="fw-bolder text-primary mb-0 mt-1">PKR {{ number_format($mrr, 0) }}</h2>
-                        <div class="fs--2 text-700 mt-1">Normalized monthly subscription rate</div>
-                    </div>
-                    <span class="fas fa-chart-line text-primary fs-3"></span>
-                </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 overflow-hidden">
+            <div class="bg-holder bg-card" style="background-image:url({{ asset('assets/img/icons/spot-illustrations/corner-1.png') }});"></div>
+            <div class="card-body position-relative p-3">
+                <h6 class="text-600 mb-1">Monthly Recurring Revenue (MRR)</h6>
+                <div class="display-4 fs-6 fw-bold text-primary mb-1">PKR {{ number_format($mrr, 0) }}</div>
+                <div class="fs-11 text-600">Normalized monthly subscription rate</div>
             </div>
         </div>
     </div>
 
-    <!-- Total Collected Revenue -->
-    <div class="col-md-3">
-        <div class="card h-100 bg-soft-success border-success shadow-sm">
-            <div class="card-body p-3">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fs--1 text-success fw-semi-bold text-uppercase">Total Collected Revenue</div>
-                        <h2 class="fw-bolder text-success mb-0 mt-1">PKR {{ number_format($totalRevenue, 0) }}</h2>
-                        <div class="fs--2 text-700 mt-1">Verified subscription receipts</div>
-                    </div>
-                    <span class="fas fa-hand-holding-usd text-success fs-3"></span>
-                </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 overflow-hidden">
+            <div class="bg-holder bg-card" style="background-image:url({{ asset('assets/img/icons/spot-illustrations/corner-2.png') }});"></div>
+            <div class="card-body position-relative p-3">
+                <h6 class="text-600 mb-1">Total Collected Revenue</h6>
+                <div class="display-4 fs-6 fw-bold text-success mb-1">PKR {{ number_format($totalRevenue, 0) }}</div>
+                <div class="fs-11 text-600">Verified subscription receipts</div>
             </div>
         </div>
     </div>
 
-    <!-- Pending / Outstanding Invoices -->
-    <div class="col-md-3">
-        <div class="card h-100 bg-soft-danger border-danger shadow-sm">
-            <div class="card-body p-3">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fs--1 text-danger fw-semi-bold text-uppercase">Pending Invoices Amount</div>
-                        <h2 class="fw-bolder text-danger mb-0 mt-1">PKR {{ number_format($pendingInvoicesAmount, 0) }}</h2>
-                        <div class="fs--2 text-700 mt-1">Unpaid platform billing</div>
-                    </div>
-                    <span class="fas fa-exclamation-circle text-danger fs-3"></span>
-                </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 overflow-hidden">
+            <div class="bg-holder bg-card" style="background-image:url({{ asset('assets/img/icons/spot-illustrations/corner-3.png') }});"></div>
+            <div class="card-body position-relative p-3">
+                <h6 class="text-600 mb-1">Pending Invoices Amount</h6>
+                <div class="display-4 fs-6 fw-bold text-danger mb-1">PKR {{ number_format($pendingInvoicesAmount, 0) }}</div>
+                <div class="fs-11 text-600">Unpaid platform billing</div>
             </div>
         </div>
     </div>
 
-    <!-- Payments Awaiting Manual Verification -->
-    <div class="col-md-3">
-        <div class="card h-100 bg-soft-warning border-warning shadow-sm">
-            <div class="card-body p-3">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <div class="fs--1 text-warning fw-semi-bold text-uppercase">Pending Payment Verifications</div>
-                        <h2 class="fw-bolder text-warning mb-0 mt-1">{{ $pendingPayments }}</h2>
-                        <div class="fs--2 text-700 mt-1">Bank transfer receipts to review</div>
-                    </div>
-                    <span class="fas fa-receipt text-warning fs-3"></span>
-                </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100 overflow-hidden">
+            <div class="bg-holder bg-card" style="background-image:url({{ asset('assets/img/icons/spot-illustrations/corner-4.png') }});"></div>
+            <div class="card-body position-relative p-3">
+                <h6 class="text-600 mb-1">Pending Payment Verifications</h6>
+                <div class="display-4 fs-6 fw-bold text-warning mb-1">{{ $pendingPayments }}</div>
+                <div class="fs-11 text-600">Bank transfer receipts to review</div>
             </div>
         </div>
     </div>
@@ -175,57 +146,56 @@
 
 <!-- Main Feed: Recent Tenants and Recent Platform Invoices -->
 <div class="row g-3">
-    <!-- Registered Companies Feed -->
     <div class="col-lg-7">
-        <div class="card h-100 shadow-sm">
-            <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 fw-bold"><i class="fas fa-building me-1 text-primary"></i> Transport Companies Feed</h6>
-                <a href="{{ route('saas.tenants') }}" class="fs--1 text-primary">View All Tenants &rarr;</a>
+        <div class="card h-100">
+            <div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+                <h6 class="mb-0"><span class="fas fa-building me-2 text-primary"></span>Transport Companies Feed</h6>
+                <a href="{{ route('saas.tenants') }}" class="btn btn-link btn-sm px-0">View All Tenants <span class="fas fa-chevron-right ms-1 fs-11"></span></a>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-sm table-striped fs--1 mb-0">
+                <div class="table-responsive scrollbar">
+                    <table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
                         <thead class="bg-200">
                             <tr>
-                                <th>Company</th>
-                                <th>Plan</th>
-                                <th>Owner</th>
-                                <th>Status</th>
-                                <th>Expiry</th>
+                                <th class="text-900">Company</th>
+                                <th class="text-900">Plan</th>
+                                <th class="text-900">Owner</th>
+                                <th class="text-900">Status</th>
+                                <th class="text-900">Expiry</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($recentTenants as $t)
-                            <tr>
+                            <tr class="align-middle">
                                 <td>
-                                    <div class="fw-bold text-primary">{{ $t->name }}</div>
-                                    <div class="fs--2 text-muted">Code: {{ $t->code }} | Slug: {{ $t->slug }}</div>
+                                    <div class="fw-semi-bold text-primary">{{ $t->name }}</div>
+                                    <div class="fs-11 text-500">Code: {{ $t->code }} | Slug: {{ $t->slug }}</div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-soft-info text-info">{{ $t->plan?->name ?? 'Custom' }}</span>
+                                    <span class="badge badge-subtle-info">{{ $t->plan?->name ?? 'Custom' }}</span>
                                 </td>
                                 <td>
-                                    <div class="text-dark">{{ $t->owner?->name ?? 'Unassigned' }}</div>
-                                    <div class="fs--2 text-500">{{ $t->owner?->email }}</div>
+                                    <div class="text-800">{{ $t->owner?->name ?? 'Unassigned' }}</div>
+                                    <div class="fs-11 text-500">{{ $t->owner?->email }}</div>
                                 </td>
                                 <td>
                                     @if($t->status === 'active')
-                                        <span class="badge bg-soft-success text-success">Active</span>
+                                        <span class="badge badge-subtle-success rounded-pill">Active</span>
                                     @elseif($t->status === 'suspended')
-                                        <span class="badge bg-soft-danger text-danger">Suspended</span>
+                                        <span class="badge badge-subtle-danger rounded-pill">Suspended</span>
                                     @elseif($t->status === 'trial')
-                                        <span class="badge bg-soft-info text-info">Trial</span>
+                                        <span class="badge badge-subtle-info rounded-pill">Trial</span>
                                     @else
-                                        <span class="badge bg-soft-secondary text-secondary">{{ ucfirst($t->status) }}</span>
+                                        <span class="badge badge-subtle-secondary rounded-pill">{{ ucfirst($t->status) }}</span>
                                     @endif
                                 </td>
-                                <td>
+                                <td class="text-nowrap">
                                     {{ $t->subscription_expires_at ? $t->subscription_expires_at->format('d M Y') : 'N/A' }}
                                 </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="5" class="text-center py-3 text-500">No transport companies provisioned yet.</td>
+                                <td colspan="5" class="text-center py-4 text-500">No transport companies provisioned yet.</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -235,46 +205,45 @@
         </div>
     </div>
 
-    <!-- Recent Subscription Payments Feed -->
     <div class="col-lg-5">
-        <div class="card h-100 shadow-sm">
-            <div class="card-header bg-light d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 fw-bold"><i class="fas fa-receipt me-1 text-success"></i> Recent SaaS Subscription Payments</h6>
-                <a href="{{ route('saas.billing') }}" class="fs--1 text-success">Billing Console &rarr;</a>
+        <div class="card h-100">
+            <div class="card-header bg-body-tertiary d-flex flex-between-center py-2">
+                <h6 class="mb-0"><span class="fas fa-receipt me-2 text-success"></span>Recent SaaS Subscription Payments</h6>
+                <a href="{{ route('saas.billing') }}" class="btn btn-link btn-sm px-0">Billing Console <span class="fas fa-chevron-right ms-1 fs-11"></span></a>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-sm table-striped fs--1 mb-0">
+                <div class="table-responsive scrollbar">
+                    <table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
                         <thead class="bg-200">
                             <tr>
-                                <th>Payment #</th>
-                                <th>Company</th>
-                                <th>Amount</th>
-                                <th>Status</th>
+                                <th class="text-900">Payment #</th>
+                                <th class="text-900">Company</th>
+                                <th class="text-900">Amount</th>
+                                <th class="text-900">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($recentPayments as $p)
-                            <tr>
+                            <tr class="align-middle">
                                 <td>
-                                    <div class="fw-bold">{{ $p->payment_number }}</div>
-                                    <div class="fs--2 text-500">{{ $p->payment_date->format('d M Y') }} &bull; {{ strtoupper($p->payment_method) }}</div>
+                                    <div class="fw-semi-bold text-900">{{ $p->payment_number }}</div>
+                                    <div class="fs-11 text-500">{{ $p->payment_date->format('d M Y') }} &bull; {{ strtoupper($p->payment_method) }}</div>
                                 </td>
-                                <td class="text-primary">{{ $p->company?->name }}</td>
-                                <td class="fw-bold text-success">PKR {{ number_format($p->amount, 2) }}</td>
+                                <td class="text-primary fw-medium">{{ $p->company?->name }}</td>
+                                <td class="fw-bold text-success text-nowrap">PKR {{ number_format($p->amount, 2) }}</td>
                                 <td>
                                     @if($p->status === 'verified')
-                                        <span class="badge bg-soft-success text-success">Verified</span>
+                                        <span class="badge badge-subtle-success rounded-pill">Verified</span>
                                     @elseif($p->status === 'pending_verification')
-                                        <span class="badge bg-soft-warning text-warning">Pending</span>
+                                        <span class="badge badge-subtle-warning rounded-pill">Pending</span>
                                     @else
-                                        <span class="badge bg-soft-danger text-danger">Rejected</span>
+                                        <span class="badge badge-subtle-danger rounded-pill">Rejected</span>
                                     @endif
                                 </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="4" class="text-center py-3 text-500">No subscription payments logged yet.</td>
+                                <td colspan="4" class="text-center py-4 text-500">No subscription payments logged yet.</td>
                             </tr>
                             @endforelse
                         </tbody>

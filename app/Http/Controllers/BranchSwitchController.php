@@ -36,5 +36,26 @@ class BranchSwitchController extends Controller
 
         return back()->with('status', 'Active branch switched successfully.');
     }
+
+    /**
+     * Switch Super Admin inspected tenant company context.
+     */
+    public function switchTenant(Request $request): RedirectResponse
+    {
+        if (!auth()->user()?->isSuperAdmin()) {
+            abort(403, 'Only Platform Super Administrators can switch tenant context.');
+        }
+
+        $validated = $request->validate([
+            'company_id' => ['required', 'integer', 'exists:companies,id'],
+        ]);
+
+        session([
+            'scoped_company_id' => (int) $validated['company_id'],
+            'active_branch_id' => null,
+        ]);
+
+        return back()->with('status', 'Switched inspected tenant company context.');
+    }
 }
 

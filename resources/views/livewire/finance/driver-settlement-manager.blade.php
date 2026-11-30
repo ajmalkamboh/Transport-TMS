@@ -30,7 +30,7 @@
             <div class="row g-2 mb-3">
                 <div class="col-md-5">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by settlement #, driver name...">
                     </div>
                 </div>
@@ -53,7 +53,7 @@
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light text-uppercase fs--1">
+                    <thead class="bg-200 text-900 text-uppercase fs-10">
                         <tr>
                             <th>Settlement #</th>
                             <th>Date</th>
@@ -73,13 +73,13 @@
                                 <td>
                                     <span class="badge bg-light text-dark font-monospace fw-bold">{{ $st->settlement_number }}</span>
                                 </td>
-                                <td class="text-nowrap fs--1">{{ $st->settlement_date->format('d M Y') }}</td>
+                                <td class="text-nowrap fs-10">{{ $st->settlement_date->format('d M Y') }}</td>
                                 <td><span class="fw-semibold text-dark">{{ $st->driver?->name }}</span></td>
                                 <td>
                                     @if($st->trip)
                                         <span class="badge bg-light text-muted">{{ $st->trip->trip_number }}</span>
                                     @else
-                                        <span class="text-muted fs--2">—</span>
+                                        <span class="text-muted fs-11">—</span>
                                     @endif
                                 </td>
                                 <td class="text-end font-monospace text-muted">{{ number_format($st->total_advances, 2) }}</td>
@@ -96,14 +96,14 @@
                                 </td>
                                 <td class="text-center">
                                     @if($st->status === 'posted')
-                                        <span class="badge bg-success-subtle text-success">Posted</span>
+                                        <span class="badge badge-subtle-success">Posted</span>
                                     @else
-                                        <span class="badge bg-secondary-subtle text-secondary">Draft</span>
+                                        <span class="badge badge-subtle-secondary">Draft</span>
                                     @endif
                                 </td>
                                 <td class="text-end">
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('print.driver-settlement', $st->id) }}" target="_blank" class="btn btn-outline-secondary" title="Print Settlement">
+                                        <a href="{{ route('print.driver-settlement', $st->id) }}" target="_blank" class="btn btn-falcon-default" title="Print Settlement">
                                             <i class="fas fa-print"></i>
                                         </a>
                                         @if($st->status === 'draft')
@@ -148,7 +148,7 @@
                                         <option value="{{ $d->id }}">{{ $d->name }} ({{ $d->license_number }})</option>
                                     @endforeach
                                 </select>
-                                @error('selectedDriverId') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                @error('selectedDriverId') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="row g-2 mb-2">

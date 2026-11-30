@@ -47,7 +47,7 @@
             <div class="row g-2">
                 <div class="col-md-5">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by number, customer...">
                     </div>
                 </div>
@@ -80,7 +80,7 @@
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light text-uppercase fs--1">
+                        <thead class="bg-200 text-900 text-uppercase fs-10">
                             <tr>
                                 <th>Invoice #</th>
                                 <th>Date</th>
@@ -99,12 +99,12 @@
                                     <td>
                                         <span class="badge bg-light text-dark font-monospace fw-bold">{{ $inv->invoice_number }}</span>
                                         @if($inv->trip)
-                                            <div class="text-muted fs--2">Trip: {{ $inv->trip->trip_number }}</div>
+                                            <div class="text-muted fs-11">Trip: {{ $inv->trip->trip_number }}</div>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap fs--1">
+                                    <td class="text-nowrap fs-10">
                                         {{ $inv->invoice_date->format('d M Y') }}
-                                        <div class="text-muted fs--2">Due: {{ $inv->due_date->format('d M') }}</div>
+                                        <div class="text-muted fs-11">Due: {{ $inv->due_date->format('d M') }}</div>
                                     </td>
                                     <td>
                                         <span class="fw-semibold text-dark">{{ $inv->customer?->name }}</span>
@@ -120,9 +120,9 @@
                                     </td>
                                     <td class="text-center">
                                         @if($inv->isPosted())
-                                            <span class="badge bg-success-subtle text-success">Posted</span>
+                                            <span class="badge badge-subtle-success">Posted</span>
                                         @else
-                                            <span class="badge bg-secondary-subtle text-secondary">Draft</span>
+                                            <span class="badge badge-subtle-secondary">Draft</span>
                                         @endif
                                     </td>
                                     <td class="text-center">
@@ -131,12 +131,12 @@
                                         @elseif($inv->payment_status === 'partially_paid')
                                             <span class="badge bg-warning text-dark">Partially Paid</span>
                                         @else
-                                            <span class="badge bg-danger-subtle text-danger">Unpaid</span>
+                                            <span class="badge badge-subtle-danger">Unpaid</span>
                                         @endif
                                     </td>
                                     <td class="text-end">
                                         <div class="btn-group btn-group-sm">
-                                            <a href="{{ route('print.customer-invoice', $inv->id) }}" target="_blank" class="btn btn-outline-secondary" title="Print Invoice">
+                                            <a href="{{ route('print.customer-invoice', $inv->id) }}" target="_blank" class="btn btn-falcon-default" title="Print Invoice">
                                                 <i class="fas fa-print"></i>
                                             </a>
                                             @if(!$inv->isPosted())
@@ -172,7 +172,7 @@
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light text-uppercase fs--1">
+                        <thead class="bg-200 text-900 text-uppercase fs-10">
                             <tr>
                                 <th>Receipt #</th>
                                 <th>Date</th>
@@ -191,10 +191,10 @@
                                     <td>
                                         <span class="badge bg-light text-dark font-monospace fw-bold">{{ $rec->receipt_number }}</span>
                                         @if($rec->reference_number)
-                                            <div class="text-muted fs--2">Ref: {{ $rec->reference_number }}</div>
+                                            <div class="text-muted fs-11">Ref: {{ $rec->reference_number }}</div>
                                         @endif
                                     </td>
-                                    <td class="text-nowrap fs--1">
+                                    <td class="text-nowrap fs-10">
                                         {{ $rec->receipt_date->format('d M Y') }}
                                     </td>
                                     <td>
@@ -202,15 +202,15 @@
                                     </td>
                                     <td>
                                         @if($rec->isAdvance())
-                                            <span class="badge bg-warning-subtle text-warning">Customer Advance</span>
+                                            <span class="badge badge-subtle-warning">Customer Advance</span>
                                         @else
-                                            <span class="badge bg-info-subtle text-info">Invoice Payment</span>
+                                            <span class="badge badge-subtle-info">Invoice Payment</span>
                                         @endif
                                     </td>
                                     <td>
                                         <span class="badge bg-light text-muted text-uppercase">{{ str_replace('_', ' ', $rec->payment_method) }}</span>
                                         @if($rec->bankAccount)
-                                            <div class="text-muted fs--2">{{ $rec->bankAccount->account_name }}</div>
+                                            <div class="text-muted fs-11">{{ $rec->bankAccount->account_name }}</div>
                                         @endif
                                     </td>
                                     <td class="text-end font-monospace fw-bold text-success">
@@ -220,11 +220,11 @@
                                         {{ number_format($rec->unapplied_amount, 2) }}
                                     </td>
                                     <td class="text-center">
-                                        <span class="badge bg-success-subtle text-success">Posted</span>
+                                        <span class="badge badge-subtle-success">Posted</span>
                                     </td>
                                     <td class="text-end">
                                         <div class="btn-group btn-group-sm">
-                                            <a href="{{ route('print.customer-receipt', $rec->id) }}" target="_blank" class="btn btn-outline-secondary" title="Print Receipt">
+                                            <a href="{{ route('print.customer-receipt', $rec->id) }}" target="_blank" class="btn btn-falcon-default" title="Print Receipt">
                                                 <i class="fas fa-print"></i>
                                             </a>
                                             @if($rec->isAdvance() && (float)$rec->unapplied_amount > 0)
@@ -272,7 +272,7 @@
                                             <option value="{{ $c->id }}">{{ $c->name }}</option>
                                         @endforeach
                                     </select>
-                                    @error('selectedCustomerId') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('selectedCustomerId') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Linked Trip (Optional)</label>
@@ -306,7 +306,7 @@
 
                             <!-- Invoice Items -->
                             <div class="card border border-light-subtle mb-2">
-                                <div class="card-header bg-light py-1 d-flex justify-content-between align-items-center">
+                                <div class="card-header bg-body-tertiary py-1 d-flex justify-content-between align-items-center">
                                     <span class="small fw-bold">Line Items</span>
                                     <button type="button" wire:click="addInvoiceItem" class="btn btn-xs btn-outline-primary">
                                         <i class="fas fa-plus me-1"></i> Add Item
@@ -393,7 +393,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Amount (PKR) <span class="text-danger">*</span></label>
                                     <input type="number" step="0.01" wire:model="paymentAmount" class="form-control form-control-sm font-monospace">
-                                    @error('paymentAmount') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('paymentAmount') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Payment Method</label>
@@ -462,13 +462,13 @@
                                         </option>
                                     @endforeach
                                 </select>
-                                @error('targetInvoiceId') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                @error('targetInvoiceId') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="mb-2">
                                 <label class="form-label small fw-bold">Allocation Amount <span class="text-danger">*</span></label>
                                 <input type="number" step="0.01" wire:model="allocationAmount" class="form-control form-control-sm font-monospace">
-                                @error('allocationAmount') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                @error('allocationAmount') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="modal-footer">

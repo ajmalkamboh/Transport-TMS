@@ -1,91 +1,102 @@
 @extends('layouts.app')
 
+@section('title', 'Consignment Tracking')
+
 @section('content')
-<div class="space-y-6">
-    <div class="sm:flex sm:items-center sm:justify-between">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-900">Consignment Tracking</h1>
-            <p class="mt-1 text-sm text-gray-500">Track real-time shipment progress, delivery milestones, and POD documents.</p>
-        </div>
-        <a href="{{ route('portal.customer.dashboard') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
-            &larr; Back to Dashboard
-        </a>
-    </div>
-
-    <!-- Filter Form -->
-    <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex flex-wrap gap-3 items-center justify-between">
-        <form method="GET" action="{{ route('portal.customer.consignments') }}" class="flex flex-wrap gap-3 items-center w-full sm:w-auto">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Consignment # or City..."
-                   class="rounded-md border-gray-300 shadow-sm text-xs px-3 py-2 border w-64">
-            <select name="status" class="rounded-md border-gray-300 shadow-sm text-xs px-3 py-2 border">
-                <option value="">All Statuses</option>
-                <option value="booked" {{ request('status') === 'booked' ? 'selected' : '' }}>Booked</option>
-                <option value="in_transit" {{ request('status') === 'in_transit' ? 'selected' : '' }}>In Transit</option>
-                <option value="delivered" {{ request('status') === 'delivered' ? 'selected' : '' }}>Delivered</option>
-            </select>
-            <button type="submit" class="px-3 py-2 bg-indigo-600 text-white rounded text-xs font-semibold hover:bg-indigo-500">
-                Filter
-            </button>
-            @if(request()->hasAny(['search', 'status']))
-                <a href="{{ route('portal.customer.consignments') }}" class="text-xs text-gray-500 hover:text-gray-700">Clear</a>
-            @endif
-        </form>
-    </div>
-
-    <!-- Consignments Table -->
-    <div class="bg-white shadow rounded-lg border border-gray-200 overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200 text-xs">
-            <thead class="bg-gray-50 font-semibold text-gray-600 uppercase">
-                <tr>
-                    <th class="px-4 py-3 text-left">Consignment #</th>
-                    <th class="px-4 py-3 text-left">Route</th>
-                    <th class="px-4 py-3 text-left">Packages / Weight</th>
-                    <th class="px-4 py-3 text-center">Status</th>
-                    <th class="px-4 py-3 text-left">Created Date</th>
-                    <th class="px-4 py-3 text-right">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-                @forelse($consignments as $cons)
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-3 font-mono font-bold text-indigo-600">
-                            {{ $cons->consignment_number }}
-                        </td>
-                        <td class="px-4 py-3">
-                            <span class="font-medium text-gray-800">{{ $cons->origin_city }}</span> &rarr;
-                            <span class="font-medium text-gray-800">{{ $cons->destination_city }}</span>
-                        </td>
-                        <td class="px-4 py-3 text-gray-600">
-                            {{ $cons->package_count }} pkgs &bull; {{ number_format($cons->weight_kg) }} kg
-                        </td>
-                        <td class="px-4 py-3 text-center">
-                            <span class="px-2 py-0.5 rounded text-[11px] font-semibold 
-                                {{ in_array($cons->delivery_status, ['delivered', 'delivered_full']) ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800' }}">
-                                {{ strtoupper($cons->delivery_status ?? 'BOOKED') }}
-                            </span>
-                        </td>
-                        <td class="px-4 py-3 text-gray-500">
-                            {{ \Carbon\Carbon::parse($cons->created_at)->format('M d, Y') }}
-                        </td>
-                        <td class="px-4 py-3 text-right">
-                            <a href="{{ route('portal.customer.consignment.detail', $cons->id) }}" class="text-indigo-600 hover:text-indigo-800 font-semibold">
-                                View Tracking &rarr;
-                            </a>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="px-4 py-8 text-center text-gray-400">No consignments found.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-        @if($consignments->hasPages())
-            <div class="p-3 border-t border-gray-200">
-                {{ $consignments->links() }}
+<div class="card mb-3">
+    <div class="card-body py-3">
+        <div class="row flex-between-center g-2">
+            <div class="col-sm-auto">
+                <h5 class="mb-0 text-primary fw-bold"><span class="fas fa-shipping-fast me-2"></span>Consignment Tracking</h5>
+                <p class="mb-0 fs-10 text-600">Track real-time shipment progress, delivery milestones, and POD documents.</p>
             </div>
-        @endif
+            <div class="col-sm-auto">
+                <a href="{{ route('portal.customer.dashboard') }}" class="btn btn-falcon-default btn-sm">
+                    <span class="fas fa-arrow-left me-1"></span>Back to Dashboard
+                </a>
+            </div>
+        </div>
     </div>
 </div>
-@endsection
 
+<!-- Filter Form -->
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="GET" action="{{ route('portal.customer.consignments') }}" class="row g-2 align-items-center">
+            <div class="col-sm-5 col-md-4">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search Consignment # or City..." class="form-control form-control-sm">
+            </div>
+            <div class="col-sm-4 col-md-3">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">All Statuses</option>
+                    <option value="booked" {{ request('status') === 'booked' ? 'selected' : '' }}>Booked</option>
+                    <option value="in_transit" {{ request('status') === 'in_transit' ? 'selected' : '' }}>In Transit</option>
+                    <option value="delivered" {{ request('status') === 'delivered' ? 'selected' : '' }}>Delivered</option>
+                </select>
+            </div>
+            <div class="col-auto d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm">
+                    <span class="fas fa-filter me-1"></span>Filter
+                </button>
+                @if(request()->hasAny(['search', 'status']))
+                    <a href="{{ route('portal.customer.consignments') }}" class="btn btn-falcon-default btn-sm">Clear</a>
+                @endif
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Consignments Table -->
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive scrollbar">
+            <table class="table table-sm table-striped fs-10 mb-0 overflow-hidden">
+                <thead class="bg-200 text-900">
+                    <tr>
+                        <th>Consignment #</th>
+                        <th>Route</th>
+                        <th>Packages / Weight</th>
+                        <th class="text-center">Status</th>
+                        <th>Created Date</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    @forelse($consignments as $cons)
+                        <tr>
+                            <td class="font-monospace fw-bold text-primary">{{ $cons->consignment_number }}</td>
+                            <td>
+                                <span class="fw-semi-bold">{{ $cons->origin_city }}</span> &rarr;
+                                <span class="fw-semi-bold">{{ $cons->destination_city }}</span>
+                            </td>
+                            <td class="text-700">
+                                {{ $cons->package_count }} pkgs &bull; {{ number_format($cons->weight_kg) }} kg
+                            </td>
+                            <td class="text-center">
+                                <span class="badge rounded-pill {{ in_array($cons->delivery_status, ['delivered', 'delivered_full']) ? 'badge-subtle-success' : 'badge-subtle-info' }}">
+                                    {{ strtoupper($cons->delivery_status ?? $cons->status ?? 'BOOKED') }}
+                                </span>
+                            </td>
+                            <td class="text-600">{{ \Carbon\Carbon::parse($cons->created_at)->format('M d, Y') }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('portal.customer.consignment.detail', $cons->id) }}" class="btn btn-falcon-primary btn-sm">
+                                    View Tracking &rarr;
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="py-4 text-center text-500">No consignments found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($consignments->hasPages())
+        <div class="card-footer bg-body-tertiary py-2">
+            {{ $consignments->links() }}
+        </div>
+    @endif
+</div>
+@endsection

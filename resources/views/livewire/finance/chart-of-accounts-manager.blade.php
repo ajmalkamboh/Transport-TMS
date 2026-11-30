@@ -5,7 +5,7 @@
             <p class="text-muted small mb-0">Tenant-specific double-entry accounting structure with transport industry standards</p>
         </div>
         <div class="d-flex gap-2">
-            <button wire:click="seedDefaults" wire:loading.attr="disabled" class="btn btn-outline-secondary btn-sm">
+            <button wire:click="seedDefaults" wire:loading.attr="disabled" class="btn btn-falcon-default btn-sm">
                 <i class="fas fa-magic me-1"></i> Seed Default Accounts
             </button>
             <button wire:click="openCreateModal" class="btn btn-primary btn-sm">
@@ -71,7 +71,7 @@
             <div class="row g-2 mb-3">
                 <div class="col-md-6">
                     <div class="input-group input-group-sm">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by account code, name, or classification...">
                     </div>
                 </div>
@@ -89,7 +89,7 @@
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light text-uppercase fs--1">
+                    <thead class="bg-200 text-900 text-uppercase fs-10">
                         <tr>
                             <th>Account Code</th>
                             <th>Account Title</th>
@@ -106,27 +106,20 @@
                                 <td>
                                     <span class="badge bg-light text-dark font-monospace fw-bold">{{ $acc->account_code }}</span>
                                     @if($acc->is_system)
-                                        <span class="badge bg-secondary-subtle text-secondary" title="System Standard Account"><i class="fas fa-lock"></i></span>
+                                        <span class="badge badge-subtle-secondary" title="System Standard Account"><i class="fas fa-lock"></i></span>
                                     @endif
                                 </td>
                                 <td>
                                     <span class="fw-semibold text-dark">{{ $acc->account_name }}</span>
                                     @if($acc->description)
-                                        <div class="text-muted fs--2">{{ $acc->description }}</div>
+                                        <div class="text-muted fs-11">{{ $acc->description }}</div>
                                     @endif
                                 </td>
                                 <td>
-                                    <span class="badge {{ match($acc->account_type) {
-                                        'asset' => 'bg-primary-subtle text-primary',
-                                        'liability' => 'bg-danger-subtle text-danger',
-                                        'equity' => 'bg-info-subtle text-info',
-                                        'revenue' => 'bg-success-subtle text-success',
-                                        'expense' => 'bg-warning-subtle text-warning',
-                                        default => 'bg-light text-dark'
-                                    } }}">
+                                    <span class="badge {{ match($acc->account_type) { 'asset' => 'badge-subtle-primary ', 'liability' => 'badge-subtle-danger ', 'equity' => 'badge-subtle-info ', 'revenue' => 'badge-subtle-success ', 'expense' => 'badge-subtle-warning ', default => 'bg-light text-dark' } }}">
                                         {{ ucfirst($acc->account_type) }}
                                     </span>
-                                    <span class="text-muted fs--2 ms-1">({{ str_replace('_', ' ', $acc->account_group) }})</span>
+                                    <span class="text-muted fs-11 ms-1">({{ str_replace('_', ' ', $acc->account_group) }})</span>
                                 </td>
                                 <td>
                                     <span class="badge bg-light text-muted">{{ strtoupper($acc->normal_balance) }}</span>
@@ -139,9 +132,9 @@
                                 </td>
                                 <td class="text-center">
                                     @if($acc->is_active)
-                                        <span class="badge bg-success-subtle text-success">Active</span>
+                                        <span class="badge badge-subtle-success">Active</span>
                                     @else
-                                        <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                        <span class="badge badge-subtle-danger">Inactive</span>
                                     @endif
                                 </td>
                             </tr>
@@ -177,7 +170,7 @@
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Account Code <span class="text-danger">*</span></label>
                                     <input type="text" wire:model="account_code" class="form-control form-control-sm" placeholder="e.g. 5220" {{ $editingAccountId ? 'disabled' : '' }}>
-                                    @error('account_code') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                    @error('account_code') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-bold">Account Class <span class="text-danger">*</span></label>
@@ -194,7 +187,7 @@
                             <div class="mb-2">
                                 <label class="form-label small fw-bold">Account Name <span class="text-danger">*</span></label>
                                 <input type="text" wire:model="account_name" class="form-control form-control-sm" placeholder="e.g. Weigh-Bridge & Port Handling Charges">
-                                @error('account_name') <span class="text-danger fs--2">{{ $message }}</span> @enderror
+                                @error('account_name') <span class="text-danger fs-11">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="row g-2 mb-2">

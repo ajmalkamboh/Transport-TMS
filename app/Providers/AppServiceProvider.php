@@ -10,6 +10,7 @@ use App\Services\FileStorageService;
 use App\Services\SubscriptionService;
 use App\Services\TenantAuthorizationService;
 use App\Services\TenantContextService;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -218,6 +219,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(191);
+        Paginator::useBootstrapFive();
 
         // Super Admin bypass: platform admins have global authority across platform features
         Gate::before(function ($user, $ability) {

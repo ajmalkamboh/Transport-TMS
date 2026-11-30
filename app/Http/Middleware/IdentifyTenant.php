@@ -23,19 +23,30 @@ class IdentifyTenant
             $user = auth()->user();
 
             if ($user->isSuperAdmin()) {
-                // Check if Super Admin is explicitly scoping to a specific tenant company
-                $scopedCompanyId = $request->header('X-Tenant-ID') ?? $request->query('scoped_company_id');
+                $this->tenantContext->setIsSuperAdmin(true);
+                $this->tenantContext->setBypassTenant(true);
+                $this->tenantContext->setAllBranchAccess(true);
 
-                if ($scopedCompanyId) {
-                    $company = Company::find($scopedCompanyId);
-                    if ($company) {
-                        $this->tenantContext->setCompany($company);
+                // Resolve Super Admin's inspected tenant company from header, query, session, or default active company
+                $explicitCompanyId = $request->header('X-Tenant-ID') ?? $request->query('scoped_company_id');
+                if ($explicitCompanyId) {
+                    session(['scoped_company_id' => (int) $explicitCompanyId]);
+                }
+
+                $scopedCompanyId = $explicitCompanyId ?? session('scoped_company_id');
+                $company = $scopedCompanyId
+                    ? Company::find($scopedCompanyId)
+                    : (Company::where('status', 'active')->orderBy('id')->first() ?? Company::orderBy('id')->first());
+
+                if ($company) {
+                    $this->tenantContext->setCompany($company);
+                    $activeBranchId = session('active_branch_id');
+                    if ($activeBranchId) {
+                        $this->tenantContext->setBranchId((int) $activeBranchId);
                     }
-                } else {
-                    // Global Super Admin mode
-                    $this->tenantContext->setBypassTenant(true);
                 }
             } elseif ($user->company_id) {
+                $this->tenantContext->setIsSuperAdmin(false);
                 // Standard Tenant User
                 $company = Company::find($user->company_id);
 

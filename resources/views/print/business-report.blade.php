@@ -6,23 +6,23 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $company->name }}</h4>
-        <div class="text-muted fs--1 text-uppercase">{{ $title }}</div>
-        <div class="text-muted fs--2">Report Period: {{ date('d M Y', strtotime($fromDate)) }} to {{ date('d M Y', strtotime($toDate)) }}</div>
+        <div class="text-muted fs-10 text-uppercase">{{ $title }}</div>
+        <div class="text-muted fs-11">Report Period: {{ date('d M Y', strtotime($fromDate)) }} to {{ date('d M Y', strtotime($toDate)) }}</div>
     </div>
     <div class="text-end">
-        <div class="fs--2 text-muted">Generated: {{ now()->format('d M Y H:i:s') }}</div>
-        <div class="fs--2 text-muted">User: {{ auth()->user()->name }}</div>
+        <div class="fs-11 text-muted">Generated: {{ now()->format('d M Y H:i:s') }}</div>
+        <div class="fs-11 text-muted">User: {{ auth()->user()->name }}</div>
     </div>
 </div>
 
 @if ($tab === 'executive')
-    <div class="row g-2 mb-3 fs--1">
+    <div class="row g-2 mb-3 fs-10">
         <div class="col-3 p-2 border bg-light"><strong>Total Fleet:</strong> {{ $data['total_fleet'] ?? 0 }}</div>
         <div class="col-3 p-2 border bg-light"><strong>Active Drivers:</strong> {{ $data['active_drivers'] ?? 0 }}</div>
         <div class="col-3 p-2 border bg-light"><strong>Completed Trips:</strong> {{ $data['completed_trips'] ?? 0 }}</div>
         <div class="col-3 p-2 border bg-light"><strong>Pending Deliveries:</strong> {{ $data['pending_deliveries'] ?? 0 }}</div>
     </div>
-    <div class="row g-2 mb-4 fs--1">
+    <div class="row g-2 mb-4 fs-10">
         <div class="col-3 p-2 border bg-light"><strong>Freight Revenue:</strong> PKR {{ number_format($data['monthly_freight_revenue'] ?? 0, 2) }}</div>
         <div class="col-3 p-2 border bg-light"><strong>Trip Expenses:</strong> PKR {{ number_format($data['trip_expenses'] ?? 0, 2) }}</div>
         <div class="col-3 p-2 border bg-light"><strong>Customer Receivables:</strong> PKR {{ number_format($data['outstanding_receivables'] ?? 0, 2) }}</div>
@@ -156,13 +156,13 @@
 
 <div class="row text-center mt-5 pt-4">
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Prepared By</div>
+        <div class="border-top pt-2 fs-10 text-muted">Prepared By</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Operations Manager</div>
+        <div class="border-top pt-2 fs-10 text-muted">Operations Manager</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Executive Auditor</div>
+        <div class="border-top pt-2 fs-10 text-muted">Executive Auditor</div>
     </div>
 </div>
 @endsection

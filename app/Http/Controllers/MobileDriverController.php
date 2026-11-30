@@ -29,7 +29,7 @@ class MobileDriverController extends Controller
     public function dashboard(Request $request): View
     {
         $user = auth()->user();
-        $companyId = $user->company_id;
+        $companyId = $this->tenantContext->getCompanyId() ?? $user->company_id;
         $driverId = $user->driver_id;
 
         // Query trips assigned to this driver via trip_resources or directly
@@ -108,11 +108,10 @@ class MobileDriverController extends Controller
         TripCheckpoint::create([
             'company_id' => $trip->company_id,
             'trip_id' => $trip->id,
-            'location_name' => $validated['location_name'],
-            'latitude' => $validated['latitude'] ?? null,
-            'longitude' => $validated['longitude'] ?? null,
+            'checkpoint_name' => $validated['location_name'],
             'stop_order' => $order,
-            'arrival_time' => now(),
+            'actual_arrival' => now(),
+            'status' => TripCheckpoint::STATUS_PASSED,
             'notes' => $validated['notes'] ?? null,
         ]);
 
@@ -278,6 +277,9 @@ class MobileDriverController extends Controller
     protected function authorizeTripAccess(Trip $trip): void
     {
         $user = auth()->user();
+        if ($user->isSuperAdmin()) {
+            return;
+        }
         if ($trip->company_id !== $user->company_id) {
             abort(403, 'Unauthorized tenant access.');
         }

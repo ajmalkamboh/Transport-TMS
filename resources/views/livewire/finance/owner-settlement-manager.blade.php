@@ -2,14 +2,14 @@
     <!-- Notification Alerts -->
     @if (session()->has('success'))
         <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-4" role="alert">
-            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <i class="fas fa-check-circle me-2 fs-8"></i>
             <div>{{ session('success') }}</div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     @endif
     @if (session()->has('error'))
         <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-4" role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+            <i class="fas fa-exclamation-triangle me-2 fs-8"></i>
             <div>{{ session('error') }}</div>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -23,10 +23,10 @@
         </div>
         <div class="d-flex gap-2">
             <button wire:click="openPaymentModal" class="btn btn-outline-success btn-sm">
-                <i class="bi bi-cash-stack me-1"></i> Record Owner Payment
+                <i class="fas fa-money-bill-wave me-1"></i> Record Owner Payment
             </button>
             <button wire:click="openCreateModal" class="btn btn-primary btn-sm">
-                <i class="bi bi-file-earmark-plus me-1"></i> New Trip Settlement
+                <i class="fas fa-file-medical me-1"></i> New Trip Settlement
             </button>
         </div>
     </div>
@@ -35,17 +35,17 @@
     <ul class="nav nav-pills mb-4 border-bottom pb-2">
         <li class="nav-item">
             <button wire:click="setTab('settlements')" class="nav-link {{ $activeTab === 'settlements' ? 'active fw-semibold' : 'text-muted' }}">
-                <i class="bi bi-receipt me-1"></i> Trip Settlements
+                <i class="fas fa-receipt me-1"></i> Trip Settlements
             </button>
         </li>
         <li class="nav-item">
             <button wire:click="setTab('ledger')" class="nav-link {{ $activeTab === 'ledger' ? 'active fw-semibold' : 'text-muted' }}">
-                <i class="bi bi-journal-text me-1"></i> Owner Ledgers
+                <i class="fas fa-book me-1"></i> Owner Ledgers
             </button>
         </li>
         <li class="nav-item">
             <button wire:click="setTab('payments')" class="nav-link {{ $activeTab === 'payments' ? 'active fw-semibold' : 'text-muted' }}">
-                <i class="bi bi-credit-card-2-front me-1"></i> Payment History
+                <i class="fas fa-credit-card me-1"></i> Payment History
             </button>
         </li>
     </ul>
@@ -57,7 +57,7 @@
                 <div class="row g-2">
                     <div class="col-md-4">
                         <div class="input-group input-group-sm">
-                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <span class="input-group-text"><i class="fas fa-search"></i></span>
                             <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by settlement # or owner name...">
                         </div>
                     </div>
@@ -88,7 +88,7 @@
         <div class="card shadow-sm border-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Settlement #</th>
                             <th>Date</th>
@@ -171,37 +171,37 @@
                                 </td>
                                 <td class="text-end">
                                     <div class="btn-group btn-group-sm">
-                                        <a href="{{ route('print.owner-settlement', $settlement->id) }}" target="_blank" class="btn btn-outline-secondary" title="Print Settlement Sheet">
-                                            <i class="bi bi-printer"></i>
+                                        <a href="{{ route('print.owner-settlement', $settlement->id) }}" target="_blank" class="btn btn-falcon-default" title="Print Settlement Sheet">
+                                            <i class="fas fa-print"></i>
                                         </a>
 
                                         @if ($settlement->canSubmit())
                                             <button wire:click="submitSettlement({{ $settlement->id }})" class="btn btn-outline-info" title="Submit for Approval">
-                                                <i class="bi bi-send"></i>
+                                                <i class="fas fa-paper-plane"></i>
                                             </button>
                                         @endif
 
                                         @if ($settlement->canApprove())
                                             <button wire:click="approveSettlement({{ $settlement->id }})" class="btn btn-outline-primary" title="Approve Settlement">
-                                                <i class="bi bi-check-lg"></i>
+                                                <i class="fas fa-check"></i>
                                             </button>
                                         @endif
 
                                         @if ($settlement->canPost())
                                             <button wire:click="postSettlement({{ $settlement->id }})" class="btn btn-outline-success" title="Post to Owner Ledger">
-                                                <i class="bi bi-check2-all"></i> Post
+                                                <i class="fas fa-check-double"></i> Post
                                             </button>
                                         @endif
 
                                         @if ($settlement->isPosted() && $settlement->balance_due > 0)
                                             <button wire:click="openPaymentModal({{ $settlement->id }})" class="btn btn-success" title="Record Payment">
-                                                <i class="bi bi-cash"></i> Pay
+                                                <i class="fas fa-money-bill"></i> Pay
                                             </button>
                                         @endif
 
                                         @if ($settlement->canReverse())
                                             <button wire:click="openReverseModal({{ $settlement->id }})" class="btn btn-outline-danger" title="Reverse Settlement">
-                                                <i class="bi bi-arrow-counterclockwise"></i>
+                                                <i class="fas fa-undo"></i>
                                             </button>
                                         @endif
                                     </div>
@@ -210,7 +210,7 @@
                         @empty
                             <tr>
                                 <td colspan="10" class="text-center py-4 text-muted">
-                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                    <i class="fas fa-inbox fs-7 d-block mb-2"></i>
                                     No owner settlements recorded yet. Click <strong>New Trip Settlement</strong> to create one.
                                 </td>
                             </tr>
@@ -250,8 +250,8 @@
                     </div>
                     <div class="col-md-2 text-end">
                         @if ($ledgerOwnerId)
-                            <a href="{{ route('print.owner-ledger', ['ownerId' => $ledgerOwnerId, 'from' => $ledgerFromDate, 'to' => $ledgerToDate]) }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
-                                <i class="bi bi-printer me-1"></i> Print Statement
+                            <a href="{{ route('print.owner-ledger', ['ownerId' => $ledgerOwnerId, 'from' => $ledgerFromDate, 'to' => $ledgerToDate]) }}" target="_blank" class="btn btn-falcon-default btn-sm w-100">
+                                <i class="fas fa-print me-1"></i> Print Statement
                             </a>
                         @endif
                     </div>
@@ -300,7 +300,7 @@
             <div class="card shadow-sm border-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
+                        <thead class="bg-200 text-900">
                             <tr>
                                 <th>Date</th>
                                 <th>Transaction Type</th>
@@ -346,7 +346,7 @@
         @else
             <div class="card shadow-sm border-0 text-center py-5">
                 <div class="text-muted">
-                    <i class="bi bi-person-lines-fill fs-1 d-block mb-2"></i>
+                    <i class="fas fa-address-book fs-8 d-block mb-2"></i>
                     Please select a vehicle owner above to view their financial ledger.
                 </div>
             </div>
@@ -358,7 +358,7 @@
         <div class="card shadow-sm border-0">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                    <thead class="bg-200 text-900">
                         <tr>
                             <th>Receipt / Payment #</th>
                             <th>Date</th>
@@ -405,8 +405,8 @@
                                     PKR {{ number_format($payment->amount, 2) }}
                                 </td>
                                 <td class="text-end">
-                                    <a href="{{ route('print.owner-payment', $payment->id) }}" target="_blank" class="btn btn-outline-secondary btn-sm" title="Print Payment Voucher">
-                                        <i class="bi bi-printer"></i>
+                                    <a href="{{ route('print.owner-payment', $payment->id) }}" target="_blank" class="btn btn-falcon-default btn-sm" title="Print Payment Voucher">
+                                        <i class="fas fa-print"></i>
                                     </a>
                                 </td>
                             </tr>
@@ -484,7 +484,7 @@
                                     <label class="form-label small fw-bold">Or Override With Negotiated Rate</label>
                                     <div class="input-group">
                                         <input type="number" step="0.01" wire:model="customNegotiatedRate" class="form-control" placeholder="Special Rate">
-                                        <button wire:click="applyNegotiatedRate" class="btn btn-outline-secondary" type="button">Apply</button>
+                                        <button wire:click="applyNegotiatedRate" class="btn btn-falcon-default" type="button">Apply</button>
                                     </div>
                                 </div>
                             </div>
@@ -494,14 +494,14 @@
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <label class="form-label small fw-bold mb-0">Authorized Deductions (Fuel, Advances, Repairs)</label>
                                     <button wire:click="addManualDeduction" type="button" class="btn btn-outline-danger btn-sm">
-                                        <i class="bi bi-plus-circle me-1"></i> Add Deduction / Penalty
+                                        <i class="fas fa-plus-circle me-1"></i> Add Deduction / Penalty
                                     </button>
                                 </div>
 
                                 @if (count($pendingDeductions) > 0)
                                     <div class="table-responsive border rounded">
                                         <table class="table table-sm table-bordered align-middle mb-0">
-                                            <thead class="table-light">
+                                            <thead class="bg-200 text-900">
                                                 <tr>
                                                     <th>Type</th>
                                                     <th>Description</th>
@@ -523,7 +523,7 @@
                                                         </td>
                                                         <td class="text-center">
                                                             <button wire:click="removeDeduction({{ $index }})" type="button" class="btn btn-sm text-danger p-0">
-                                                                <i class="bi bi-trash"></i>
+                                                                <i class="fas fa-trash-alt"></i>
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -570,7 +570,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-warning small">
-                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <i class="fas fa-exclamation-triangle me-1"></i>
                             Reversing this settlement will cancel its status and write compensating debit/credit reversal entries to the owner ledger.
                         </div>
                         <div class="mb-3">

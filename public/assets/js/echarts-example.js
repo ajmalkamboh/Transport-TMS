@@ -413,12 +413,11 @@ var echartsAreaPiecesChartInit = function echartsAreaPiecesChartInit() {
           data: [['2019-10-10', 200], ['2019-10-11', 560], ['2019-10-12', 750], ['2019-10-13', 580], ['2019-10-14', 250], ['2019-10-15', 300], ['2019-10-16', 450], ['2019-10-17', 300], ['2019-10-18', 100]]
         }],
         grid: {
-          right: 0,
-          left: 0,
+          right: 20,
+          left: 5,
           bottom: 5,
           top: 8,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -463,9 +462,7 @@ var echartsBarLineChartInit = function echartsBarLineChartInit() {
           formatter: tooltipFormatter
         },
         toolbox: {
-          top: -10,
-          right: -10,
-          itemGap: 8,
+          top: 0,
           feature: {
             dataView: {
               show: false
@@ -496,8 +493,7 @@ var echartsBarLineChartInit = function echartsBarLineChartInit() {
           data: ['Evaporation', 'Precipitation', 'Average temperature'],
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         xAxis: [{
           type: 'category',
@@ -585,7 +581,8 @@ var echartsBarLineChartInit = function echartsBarLineChartInit() {
           right: 5,
           left: 5,
           bottom: 5,
-          top: '23%'
+          top: '23%',
+          containLabel: true
         }
       };
     };
@@ -629,9 +626,6 @@ var echartsBarNegativeChartInit = function echartsBarNegativeChartInit() {
         xAxis: {
           type: 'value',
           position: 'top',
-          axisLabel: {
-            show: false
-          },
           splitLine: {
             lineStyle: {
               type: 'dashed',
@@ -746,7 +740,8 @@ var echartsBarRaceChartInit = function echartsBarRaceChartInit() {
           right: '10%',
           left: 5,
           bottom: 5,
-          top: 5
+          top: 5,
+          containLabel: true
         }
       };
     };
@@ -903,9 +898,7 @@ var echartsBarStackedChartInit = function echartsBarStackedChartInit() {
           textStyle: {
             color: utils.getGrays()['700']
           },
-          left: 0,
-          top: 0,
-          itemGap: 10
+          left: 0
         },
         toolbox: {
           feature: {
@@ -916,9 +909,7 @@ var echartsBarStackedChartInit = function echartsBarStackedChartInit() {
           iconStyle: {
             borderColor: utils.getGrays()['700'],
             borderWidth: 1
-          },
-          top: -10,
-          right: -10
+          }
         },
         tooltip: {
           trigger: 'item',
@@ -985,10 +976,10 @@ var echartsBarStackedChartInit = function echartsBarStackedChartInit() {
         }],
         grid: {
           top: '10%',
-          bottom: 20,
+          bottom: 10,
           left: 5,
           right: 7,
-          outerBoundMode: 'none'
+          containLabel: true
         }
       };
     };
@@ -1049,7 +1040,6 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
       return {
         baseOption: {
           timeline: {
-            bottom: -10,
             axisType: 'category',
             autoPlay: false,
             playInterval: 1000,
@@ -1078,9 +1068,7 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
           title: {
             textStyle: {
               color: utils.getGrays()['700']
-            },
-            top: 'top',
-            left: 'left'
+            }
           },
           tooltip: {
             trigger: 'axis',
@@ -1099,12 +1087,10 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
           },
           legend: {
             left: 'right',
-            top: 'top',
             data: ['Primary industry', 'Secondary industry', 'Tertiary Industry'],
             textStyle: {
               color: utils.getGrays()['700']
-            },
-            itemGap: 10
+            }
           },
           calculable: true,
           xAxis: [{
@@ -1160,9 +1146,10 @@ var echartsBarTimelineChartInit = function echartsBarTimelineChartInit() {
           }],
           grid: {
             top: '10%',
-            bottom: '20%',
+            bottom: '15%',
             left: 5,
-            right: 10
+            right: 10,
+            containLabel: true
           }
         },
         options: [{
@@ -1266,9 +1253,7 @@ var echartsWaterFallChartInit = function echartsWaterFallChartInit() {
           data: ['Expenditure', 'Income'],
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'axis',
@@ -1519,9 +1504,7 @@ var echartsBasicCandlestickChartInit = function echartsBasicCandlestickChartInit
           }
         },
         toolbox: {
-          top: -10,
-          right: -10,
-          itemGap: 8,
+          top: 0,
           feature: {
             dataZoom: {
               yAxisIndex: false
@@ -1622,12 +1605,11 @@ var echartsBasicCandlestickChartInit = function echartsBasicCandlestickChartInit
           }
         }],
         grid: {
-          right: -10,
-          left: 0,
+          right: 5,
+          left: 5,
           bottom: 5,
-          top: '13%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'all'
+          top: '15%',
+          containLabel: true
         }
       };
     };
@@ -1749,7 +1731,6 @@ var echartsLineChartInit = function echartsLineChartInit() {
             formatter: function formatter(value) {
               return value.substring(0, 3);
             },
-            interval: 0,
             margin: 15
           },
           splitLine: {
@@ -1835,8 +1816,7 @@ var echartsBubbleChartInit = function echartsBubbleChartInit() {
           data: ['1990', '2015'],
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         xAxis: {
           axisLabel: {
@@ -1920,12 +1900,11 @@ var echartsBubbleChartInit = function echartsBubbleChartInit() {
           }
         }],
         grid: {
-          left: 0,
-          right: 0,
+          left: 5,
+          right: 10,
           bottom: 5,
-          top: '18%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          top: '20%',
+          containLabel: true
         }
       };
     };
@@ -1969,8 +1948,7 @@ var echartsCandlestickMixedChartInit = function echartsCandlestickMixedChartInit
           data: ['MA1', 'MA5', 'Volume'],
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'axis',
@@ -2099,20 +2077,18 @@ var echartsCandlestickMixedChartInit = function echartsCandlestickMixedChartInit
           }
         }],
         grid: [{
-          left: 0,
+          left: 5,
           right: 12,
           // top: 110,
           bottom: 60,
           height: 160,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }, {
           left: 50,
           right: 12,
           height: 40,
           top: 260,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }],
         series: [{
           name: 'Volume',
@@ -2171,11 +2147,9 @@ var echartsDoughnutChartInit = function echartsDoughnutChartInit() {
       return {
         legend: {
           left: 'left',
-          top: 'top',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         series: [{
           type: 'pie',
@@ -2256,11 +2230,9 @@ var echartsDoughnutRoundedChartInit = function echartsDoughnutRoundedChartInit()
         legend: {
           orient: 'vertical',
           left: 'left',
-          top: 'top',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         series: [{
           type: 'pie',
@@ -2438,8 +2410,7 @@ var echartsDynamicLineChartInit = function echartsDynamicLineChartInit() {
           right: 5,
           left: '7%',
           bottom: '10%',
-          top: '5%',
-          outerBoundsMode: 'none'
+          top: '5%'
         }
       };
     };
@@ -3032,8 +3003,7 @@ var echartsGradientBarChartInit = function echartsGradientBarChartInit() {
           textStyle: {
             color: utils.getGrays()['600']
           },
-          left: 'center',
-          top: 'top'
+          left: 'center'
         },
         xAxis: {
           data: dataAxis,
@@ -3107,12 +3077,11 @@ var echartsGradientBarChartInit = function echartsGradientBarChartInit() {
           data: data
         }],
         grid: {
-          right: 0,
-          left: 0,
-          bottom: 0,
-          top: '8%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          right: 5,
+          left: 5,
+          bottom: 5,
+          top: '10%',
+          containLabel: true
         }
       };
     };
@@ -3159,12 +3128,11 @@ var echartsHeatMapChartInit = function echartsHeatMapChartInit() {
           borderWidth: 1
         },
         grid: {
-          right: 0,
-          left: 0,
+          right: 5,
+          left: 5,
           top: 5,
           bottom: '15%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         },
         xAxis: {
           type: 'category',
@@ -3199,12 +3167,6 @@ var echartsHeatMapChartInit = function echartsHeatMapChartInit() {
             lineStyle: {
               color: utils.getGrays()['400']
             }
-          },
-          axisTick: {
-            show: true,
-            lineStyle: {
-              color: utils.getGrays()['400']
-            }
           }
         },
         visualMap: {
@@ -3213,7 +3175,7 @@ var echartsHeatMapChartInit = function echartsHeatMapChartInit() {
           calculable: true,
           orient: 'horizontal',
           left: 'center',
-          bottom: -10,
+          bottom: '0%',
           textStyle: {
             color: utils.getGrays()['600'],
             fontWeight: 500
@@ -3276,12 +3238,11 @@ var echartsHeatMapSingleSeriesChartInit = function echartsHeatMapSingleSeriesCha
           borderWidth: 1
         },
         grid: {
-          right: 0,
-          left: 0,
+          right: 5,
+          left: 5,
           top: 5,
           bottom: 5,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         },
         xAxis: {
           axisTick: {
@@ -3514,8 +3475,7 @@ var echartsLineAreaChartInit = function echartsLineAreaChartInit() {
             formatter: function formatter(value) {
               return value.substring(0, 3);
             },
-            margin: 15,
-            interval: 0
+            margin: 15
           },
           splitLine: {
             show: false
@@ -3785,12 +3745,11 @@ var echartsLineLogChartInit = function echartsLineLogChartInit() {
           symbol: 'circle'
         }],
         grid: {
-          right: 5,
-          left: 0,
+          right: 10,
+          left: 5,
           bottom: 5,
-          top: 8,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          top: 10,
+          containLabel: true
         }
       };
     };
@@ -3825,8 +3784,7 @@ var echartsLineMarkerChartInit = function echartsLineMarkerChartInit() {
             textStyle: {
               color: utils.getGrays()['600']
             }
-          }],
-          top: 0
+          }]
         },
         tooltip: {
           trigger: 'axis',
@@ -3982,12 +3940,10 @@ var echartsLineMarkerChartInit = function echartsLineMarkerChartInit() {
           }
         }],
         grid: {
-          right: '5%',
-          left: 0,
-          bottom: 0,
-          top: '15%',
-          outerBoundsMode: 'same',
-          outerBOundsContain: 'axisLabel'
+          right: '8%',
+          left: '5%',
+          bottom: '10%',
+          top: '15%'
         }
       };
     };
@@ -4169,11 +4125,10 @@ var echartsLineShareDatasetChartInit = function echartsLineShareDatasetChartInit
       return {
         color: [utils.getColor('danger'), utils.getColor('warning'), utils.getColor('info'), utils.getColor('primary')],
         legend: {
-          top: 'top',
+          top: 0,
           textStyle: {
             color: utils.getGrays()['700']
-          },
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'axis',
@@ -4196,10 +4151,6 @@ var echartsLineShareDatasetChartInit = function echartsLineShareDatasetChartInit
             lineStyle: {
               color: utils.getGrays()['300']
             }
-          },
-          axisTick: {
-            show: true,
-            color: utils.getGrays()['300']
           }
         },
         yAxis: {
@@ -4293,9 +4244,6 @@ var echartsLineShareDatasetChartInit = function echartsLineShareDatasetChartInit
             formatter: '{b}: {@2012} ({d}%)',
             color: utils.getGrays()['600']
           },
-          labelLine: {
-            length2: 15
-          },
           encode: {
             itemName: 'product',
             value: '2012',
@@ -4304,11 +4252,10 @@ var echartsLineShareDatasetChartInit = function echartsLineShareDatasetChartInit
         }],
         grid: {
           right: 10,
-          left: 3,
+          left: 5,
           bottom: 5,
-          top: '54%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'all'
+          top: '55%',
+          containLabel: true
         }
       };
     };
@@ -4523,8 +4470,7 @@ var echartsUsaMapInit = function echartsUsaMapInit() {
           }
         },
         visualMap: {
-          right: -10,
-          bottom: -10,
+          left: 'right',
           min: 500000,
           max: 38000000,
           inRange: {
@@ -4700,12 +4646,11 @@ var echartsNestedPiesChartInit = function echartsNestedPiesChartInit() {
           },
           label: {
             formatter: '{per|{d}%}',
-            distanceToLabelLine: -10,
             rich: {
               per: {
                 fontSize: 14,
                 fontWeight: 'bold',
-                lineHeight: 0
+                lineHeight: 33
               }
             }
           },
@@ -4737,20 +4682,15 @@ var echartsPieChartInit = function echartsPieChartInit() {
       return {
         legend: {
           left: 'left',
-          top: 'top',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          itemGap: 10
+          }
         },
         series: [{
           type: 'pie',
           radius: window.innerWidth < 530 ? '45%' : '60%',
           label: {
             color: utils.getGrays()['700']
-          },
-          labelLine: {
-            length2: 15
           },
           center: ['50%', '55%'],
           data: [{
@@ -4901,8 +4841,7 @@ var echartsPieEdgeAlignChartInit = function echartsPieEdgeAlignChartInit() {
           left: 'center',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top'
+          }
         }, {
           subtext: 'alignTo: "edge"',
           left: '50%',
@@ -5037,8 +4976,7 @@ var echartsPieLabelAlignChartInit = function echartsPieLabelAlignChartInit() {
           left: 'center',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top'
+          }
         }, {
           subtext: 'alignTo: "labelLine"',
           left: '50%',
@@ -5072,9 +5010,6 @@ var echartsPieLabelAlignChartInit = function echartsPieLabelAlignChartInit() {
             alignTo: 'labelLine',
             bleedMargin: 5,
             color: utils.getGrays()['700']
-          },
-          labelLine: {
-            length2: 15
           },
           left: '5%',
           right: '5%',
@@ -5194,8 +5129,7 @@ var echartsPieMultipleChartInit = function echartsPieMultipleChartInit() {
           left: 'center',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top'
+          }
         }],
         tooltip: {
           trigger: 'item',
@@ -5265,9 +5199,7 @@ var echartsRadarChartInit = function echartsRadarChartInit() {
           left: 'left',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'item',
@@ -5354,9 +5286,7 @@ var echartsRadarCustomizedChartInit = function echartsRadarCustomizedChartInit()
           left: 'left',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'item',
@@ -5570,9 +5500,7 @@ var echartsRadarMultipleChartInit = function echartsRadarMultipleChartInit() {
           left: 'left',
           textStyle: {
             color: utils.getGrays()['600']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         tooltip: {
           trigger: 'item',
@@ -5798,12 +5726,11 @@ var echartsScatterBasicChartInit = function echartsScatterBasicChartInit() {
           }
         }],
         grid: {
-          right: 5,
-          left: 0,
+          right: 8,
+          left: 5,
           bottom: 5,
-          top: 5,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          top: 8,
+          containLabel: true
         }
       };
     };
@@ -6083,7 +6010,6 @@ var echartsScatterSingleAxisChartInit = function echartsScatterSingleAxisChartIn
             show: false
           },
           axisTick: {
-            show: true,
             lineStyle: {
               color: utils.getGrays()['600']
             }
@@ -6096,7 +6022,6 @@ var echartsScatterSingleAxisChartInit = function echartsScatterSingleAxisChartIn
             show: false
           },
           axisTick: {
-            show: true,
             lineStyle: {
               color: utils.getGrays()['600']
             }
@@ -6120,12 +6045,11 @@ var echartsScatterSingleAxisChartInit = function echartsScatterSingleAxisChartIn
           }
         }],
         grid: {
-          right: 7,
-          left: 0,
+          right: 12,
+          left: 5,
           bottom: 5,
           top: 5,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -6300,12 +6224,11 @@ var echartsStackedAreaChartInit = function echartsStackedAreaChartInit() {
           symbol: 'circle'
         }],
         grid: {
-          right: 5,
-          left: 0,
+          right: 10,
+          left: 5,
           bottom: 5,
           top: 8,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -6348,17 +6271,14 @@ var echartsHorizontalStackedChartInit = function echartsHorizontalStackedChartIn
               type: ['stack', 'tiled']
             }
           },
-          right: -10,
-          top: -10
+          right: 0
         },
         legend: {
           data: ['Direct', 'Mail Ad', 'Affiliate Ad', 'Video Ad', 'Search Engine'],
           textStyle: {
             color: utils.getGrays()['600']
           },
-          left: 0,
-          top: 0,
-          itemGap: 10
+          left: 0
         },
         xAxis: {
           type: 'value',
@@ -6466,12 +6386,11 @@ var echartsHorizontalStackedChartInit = function echartsHorizontalStackedChartIn
           data: [820, 832, 901, 934, 1290, 1330, 1320]
         }],
         grid: {
-          right: 0,
-          left: 0,
+          right: 15,
+          left: 5,
           bottom: 5,
           top: '15%',
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -6632,12 +6551,11 @@ var echartsStackedLineChartInit = function echartsStackedLineChartInit() {
           data: [820, 932, 901, 934, 1290, 1330, 1320]
         }],
         grid: {
-          right: 5,
-          left: 0,
+          right: 10,
+          left: 5,
           bottom: 5,
           top: 8,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };
@@ -6680,9 +6598,7 @@ var echartsStackedVerticalChartInit = function echartsStackedVerticalChartInit()
           data: ['Urgent', 'High', 'Medium', 'Low'],
           textStyle: {
             color: utils.getGrays()['700']
-          },
-          top: 'top',
-          itemGap: 10
+          }
         },
         xAxis: {
           data: xAxisData,
@@ -6752,8 +6668,7 @@ var echartsStackedVerticalChartInit = function echartsStackedVerticalChartInit()
           bottom: 10,
           left: 0,
           right: 2,
-          outerBoundsMode: 'same',
-          outerBoundsContain: 'axisLabel'
+          containLabel: true
         }
       };
     };

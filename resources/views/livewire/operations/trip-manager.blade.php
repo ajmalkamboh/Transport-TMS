@@ -3,7 +3,7 @@
     <div class="row g-3 mb-4">
         <div class="col-12 col-md-6">
             <h3 class="mb-0 text-primary fw-bold"><i class="fas fa-route me-2"></i>Trip Planning & Dispatch Operations</h3>
-            <p class="text-muted fs--1 mb-0">Nationwide Freight Movement, Multi-Consignment Dispatch, Fleet Combinations & Route Control</p>
+            <p class="text-muted fs-10 mb-0">Nationwide Freight Movement, Multi-Consignment Dispatch, Fleet Combinations & Route Control</p>
         </div>
         <div class="col-12 col-md-6 text-md-end">
             <button wire:click="openCreateModal" class="btn btn-primary">
@@ -32,7 +32,7 @@
             <div class="row g-2 align-items-center">
                 <div class="col-md-5">
                     <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                        <span class="input-group-text"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" wire:model.live.debounce.300ms="search" class="form-control" placeholder="Search by Trip #, Origin, Destination, Route...">
                     </div>
                 </div>
@@ -64,7 +64,7 @@
     <div class="card shadow-sm">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+                <thead class="bg-200 text-900">
                     <tr>
                         <th>Trip # & Date</th>
                         <th>Origin &rarr; Destination</th>
@@ -82,7 +82,7 @@
                                 <a href="javascript:void(0)" wire:click="viewDetails({{ $trip->id }})" class="fw-bold text-primary text-decoration-none">
                                     {{ $trip->trip_number }}
                                 </a>
-                                <div class="fs--2 text-muted">
+                                <div class="fs-11 text-muted">
                                     <i class="far fa-calendar-alt me-1"></i>{{ $trip->trip_date->format('d M Y') }}
                                     @if($trip->branch) &bull; {{ $trip->branch->name }} @endif
                                 </div>
@@ -93,7 +93,7 @@
                                     <i class="fas fa-arrow-right text-muted mx-1"></i>
                                     <span class="text-dark">{{ $trip->destination_city }}</span>
                                 </div>
-                                <div class="fs--2 text-muted">{{ $trip->planned_route ?: 'Direct Highway' }}</div>
+                                <div class="fs-11 text-muted">{{ $trip->planned_route ?: 'Direct Highway' }}</div>
                             </td>
                             <td>
                                 @php
@@ -103,17 +103,17 @@
                                 @if($primaryVeh)
                                     <div><i class="fas fa-truck text-primary me-1"></i><strong>{{ $primaryVeh->registration_number }}</strong></div>
                                 @else
-                                    <span class="badge bg-warning text-dark fs--2"><i class="fas fa-exclamation me-1"></i>No Truck</span>
+                                    <span class="badge bg-warning text-dark fs-11"><i class="fas fa-exclamation me-1"></i>No Truck</span>
                                 @endif
                                 @if($primaryDrv)
-                                    <div class="fs--2 text-muted"><i class="fas fa-user-circle me-1"></i>{{ $primaryDrv->name }}</div>
+                                    <div class="fs-11 text-muted"><i class="fas fa-user-circle me-1"></i>{{ $primaryDrv->name }}</div>
                                 @else
-                                    <span class="badge bg-warning text-dark fs--2"><i class="fas fa-exclamation me-1"></i>No Driver</span>
+                                    <span class="badge bg-warning text-dark fs-11"><i class="fas fa-exclamation me-1"></i>No Driver</span>
                                 @endif
                             </td>
                             <td>
                                 <div class="fw-bold">{{ $trip->total_packages_count }} Pkgs</div>
-                                <div class="fs--2 text-muted">{{ $trip->total_consignments_count }} Consignments &bull; {{ $trip->total_weight_tons }} Tons</div>
+                                <div class="fs-11 text-muted">{{ $trip->total_consignments_count }} Consignments &bull; {{ $trip->total_weight_tons }} Tons</div>
                             </td>
                             <td>
                                 @if($trip->trip_status === 'planned')
@@ -132,7 +132,7 @@
                                     <span class="badge bg-light text-dark">{{ strtoupper($trip->trip_status) }}</span>
                                 @endif
                                 @if($trip->departure_odometer_km)
-                                    <div class="fs--2 text-muted">{{ number_format($trip->departure_odometer_km) }} &rarr; {{ $trip->arrival_odometer_km ? number_format($trip->arrival_odometer_km) : '...' }} KM</div>
+                                    <div class="fs-11 text-muted">{{ number_format($trip->departure_odometer_km) }} &rarr; {{ $trip->arrival_odometer_km ? number_format($trip->arrival_odometer_km) : '...' }} KM</div>
                                 @endif
                             </td>
                             <td>
@@ -144,7 +144,7 @@
                             </td>
                             <td class="text-end pe-3">
                                 <div class="dropdown font-sans-serif btn-reveal-trigger d-inline-block">
-                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-sm btn-falcon-default dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         Manage
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
@@ -177,7 +177,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="card-footer bg-light p-2">
+        <div class="card-footer bg-body-tertiary p-2">
             {{ $trips->links() }}
         </div>
     </div>
@@ -254,15 +254,15 @@
                     </div>
                     <div class="modal-body">
                         @if(session()->has('resource_success'))
-                            <div class="alert alert-success p-2 fs--1">{{ session('resource_success') }}</div>
+                            <div class="alert alert-success p-2 fs-10">{{ session('resource_success') }}</div>
                         @endif
                         @if(session()->has('resource_error'))
-                            <div class="alert alert-danger p-2 fs--1"><i class="fas fa-ban me-1"></i>{{ session('resource_error') }}</div>
+                            <div class="alert alert-danger p-2 fs-10"><i class="fas fa-ban me-1"></i>{{ session('resource_error') }}</div>
                         @endif
 
                         <h6 class="fw-bold mb-2">Current Active Deployments</h6>
                         <table class="table table-sm table-bordered align-middle mb-3">
-                            <thead class="table-light">
+                            <thead class="bg-200 text-900">
                                 <tr>
                                     <th>Role</th>
                                     <th>Resource Details</th>
@@ -282,10 +282,10 @@
                                                 <strong>{{ $res->driver?->name }}</strong> (Cell: {{ $res->driver?->phone }})
                                             @endif
                                             @if($res->override_allowed)
-                                                <span class="badge bg-warning text-dark fs--2">Override: {{ $res->override_reason }}</span>
+                                                <span class="badge bg-warning text-dark fs-11">Override: {{ $res->override_reason }}</span>
                                             @endif
                                         </td>
-                                        <td class="fs--2">{{ $res->assigned_at->format('d M H:i') }}</td>
+                                        <td class="fs-11">{{ $res->assigned_at->format('d M H:i') }}</td>
                                         <td>
                                             @if($res->is_active)
                                                 <span class="badge bg-success">ACTIVE</span>
@@ -295,7 +295,7 @@
                                         </td>
                                         <td class="text-end">
                                             @if($res->is_active)
-                                                <button wire:click="releaseResource({{ $res->id }})" class="btn btn-sm btn-outline-danger py-0 fs--2">
+                                                <button wire:click="releaseResource({{ $res->id }})" class="btn btn-sm btn-outline-danger py-0 fs-11">
                                                     Release
                                                 </button>
                                             @endif
@@ -312,14 +312,14 @@
                         <form wire:submit.prevent="assignResource">
                             <div class="row g-2">
                                 <div class="col-md-3">
-                                    <label class="form-label fs--1 fw-bold">Resource Type</label>
+                                    <label class="form-label fs-10 fw-bold">Resource Type</label>
                                     <select wire:model.live="resource_type" class="form-select form-select-sm">
                                         <option value="vehicle">Vehicle / Truck / Trailer</option>
                                         <option value="driver">Commercial Driver</option>
                                     </select>
                                 </div>
                                 <div class="col-md-5">
-                                    <label class="form-label fs--1 fw-bold">Select {{ ucfirst($resource_type) }}</label>
+                                    <label class="form-label fs-10 fw-bold">Select {{ ucfirst($resource_type) }}</label>
                                     @if($resource_type === 'vehicle')
                                         <select wire:model="resource_id" class="form-select form-select-sm" required>
                                             <option value="">-- Choose Vehicle --</option>
@@ -337,7 +337,7 @@
                                     @endif
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-bold">Role Assignment</label>
+                                    <label class="form-label fs-10 fw-bold">Role Assignment</label>
                                     <select wire:model="role" class="form-select form-select-sm">
                                         @if($resource_type === 'vehicle')
                                             <option value="primary_vehicle">Primary Prime Mover</option>
@@ -352,7 +352,7 @@
                                 <div class="col-12 mt-2">
                                     <div class="form-check">
                                         <input class="form-check-input" type="checkbox" wire:model.live="override_allowed" id="overrideCheck">
-                                        <label class="form-check-label fs--1" for="overrideCheck">
+                                        <label class="form-check-label fs-10" for="overrideCheck">
                                             Allow Authorized Conflict Override (Dispatch even if resource is marked on trip)
                                         </label>
                                     </div>
@@ -387,15 +387,15 @@
                     </div>
                     <div class="modal-body">
                         @if(session()->has('allocation_success'))
-                            <div class="alert alert-success p-2 fs--1">{{ session('allocation_success') }}</div>
+                            <div class="alert alert-success p-2 fs-10">{{ session('allocation_success') }}</div>
                         @endif
                         @if(session()->has('allocation_error'))
-                            <div class="alert alert-danger p-2 fs--1">{{ session('allocation_error') }}</div>
+                            <div class="alert alert-danger p-2 fs-10">{{ session('allocation_error') }}</div>
                         @endif
 
                         <h6 class="fw-bold mb-2">Allocated Consignments on this Trip</h6>
                         <table class="table table-sm table-bordered align-middle mb-3">
-                            <thead class="table-light">
+                            <thead class="bg-200 text-900">
                                 <tr>
                                     <th>Bilty #</th>
                                     <th>Customer & Consignee</th>
@@ -424,7 +424,7 @@
                         <form wire:submit.prevent="allocateConsignment">
                             <div class="row g-2">
                                 <div class="col-md-8">
-                                    <label class="form-label fs--1 fw-bold">Select Active Consignment (Bilty)</label>
+                                    <label class="form-label fs-10 fw-bold">Select Active Consignment (Bilty)</label>
                                     <select wire:model="selected_consignment_id" class="form-select form-select-sm" required>
                                         <option value="">-- Choose Consignment --</option>
                                         @foreach($availableConsignments as $cs)
@@ -435,7 +435,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-bold">Quantity (Pkgs to Load)</label>
+                                    <label class="form-label fs-10 fw-bold">Quantity (Pkgs to Load)</label>
                                     <input type="number" wire:model="allocated_quantity" class="form-control form-control-sm" min="1" required>
                                 </div>
                                 <div class="col-12 text-end mt-2">
@@ -466,9 +466,9 @@
                     <form wire:submit.prevent="completeLoading">
                         <div class="modal-body">
                             <div class="p-2 border rounded bg-light mb-3">
-                                <div class="fs--1">Total Consignments: <strong>{{ $selectedTrip->tripConsignments->count() }}</strong></div>
-                                <div class="fs--1">Total Loaded Packages: <strong>{{ $selectedTrip->total_packages_count }} Pkgs</strong></div>
-                                <div class="fs--1">Gross Tonnage: <strong>{{ $selectedTrip->total_weight_tons }} Tons</strong></div>
+                                <div class="fs-10">Total Consignments: <strong>{{ $selectedTrip->tripConsignments->count() }}</strong></div>
+                                <div class="fs-10">Total Loaded Packages: <strong>{{ $selectedTrip->total_packages_count }} Pkgs</strong></div>
+                                <div class="fs-10">Gross Tonnage: <strong>{{ $selectedTrip->total_weight_tons }} Tons</strong></div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Loading Supervisor <span class="text-danger">*</span></label>
@@ -476,17 +476,17 @@
                             </div>
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label fs--1 fw-bold">Loading Started</label>
+                                    <label class="form-label fs-10 fw-bold">Loading Started</label>
                                     <input type="datetime-local" wire:model="loading_started_at" class="form-control form-control-sm">
                                 </div>
                                 <div class="col-6">
-                                    <label class="form-label fs--1 fw-bold">Loading Completed</label>
+                                    <label class="form-label fs-10 fw-bold">Loading Completed</label>
                                     <input type="datetime-local" wire:model="loading_completed_at" class="form-control form-control-sm">
                                 </div>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" id="verifyCargoCheck" required>
-                                <label class="form-check-label fs--1" for="verifyCargoCheck">
+                                <label class="form-check-label fs-10" for="verifyCargoCheck">
                                     I certify that all allocated consignments have been inspected, weighed, and securely loaded onto the vehicle.
                                 </label>
                             </div>
@@ -515,7 +515,7 @@
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Departure Odometer (KM) <span class="text-danger">*</span></label>
                                 <input type="number" wire:model="departure_odometer" class="form-control" min="0" required>
-                                <div class="fs--2 text-muted">Current vehicle dashboard odometer reading at gate exit.</div>
+                                <div class="fs-11 text-muted">Current vehicle dashboard odometer reading at gate exit.</div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Actual Departure Time <span class="text-danger">*</span></label>
@@ -524,11 +524,11 @@
                             <div class="p-2 border rounded bg-light mb-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" wire:model="driver_signoff_confirmed" id="driverSignCheck" required>
-                                    <label class="form-check-label fw-bold fs--1" for="driverSignCheck">
+                                    <label class="form-check-label fw-bold fs-10" for="driverSignCheck">
                                         Driver Handover Confirmed
                                     </label>
                                 </div>
-                                <div class="fs--2 text-muted mt-1">
+                                <div class="fs-11 text-muted mt-1">
                                     By checking this, you confirm that the driver has received the vehicle keys, physical cargo manifest (Trip Sheet), and authorized toll/fuel expenses.
                                 </div>
                             </div>
@@ -554,12 +554,12 @@
                     </div>
                     <div class="modal-body">
                         @if(session()->has('checkpoint_success'))
-                            <div class="alert alert-success p-2 fs--1">{{ session('checkpoint_success') }}</div>
+                            <div class="alert alert-success p-2 fs-10">{{ session('checkpoint_success') }}</div>
                         @endif
 
                         <h6 class="fw-bold mb-2">Milestone Log</h6>
                         <table class="table table-sm table-bordered align-middle mb-3">
-                            <thead class="table-light">
+                            <thead class="bg-200 text-900">
                                 <tr>
                                     <th>Stop #</th>
                                     <th>Checkpoint / City</th>
@@ -578,11 +578,11 @@
                                         <td>
                                             @if($cp->delay_minutes > 0)
                                                 <span class="badge bg-warning text-dark">{{ $cp->delay_minutes }}m delay</span>
-                                                <span class="fs--2">{{ $cp->delay_reason }}</span>
+                                                <span class="fs-11">{{ $cp->delay_reason }}</span>
                                             @else
-                                                <span class="badge bg-success fs--2">On Time</span>
+                                                <span class="badge bg-success fs-11">On Time</span>
                                             @endif
-                                            @if($cp->notes)<div class="fs--2 text-muted">{{ $cp->notes }}</div>@endif
+                                            @if($cp->notes)<div class="fs-11 text-muted">{{ $cp->notes }}</div>@endif
                                         </td>
                                     </tr>
                                 @empty
@@ -596,23 +596,23 @@
                         <form wire:submit.prevent="recordCheckpoint">
                             <div class="row g-2">
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-bold">Checkpoint / Toll Plaza / Station <span class="text-danger">*</span></label>
+                                    <label class="form-label fs-10 fw-bold">Checkpoint / Toll Plaza / Station <span class="text-danger">*</span></label>
                                     <input type="text" wire:model="checkpoint_name" class="form-control form-control-sm" placeholder="e.g. Sukkur Toll Plaza / Multan Hub" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fs--1 fw-bold">Odometer (KM)</label>
+                                    <label class="form-label fs-10 fw-bold">Odometer (KM)</label>
                                     <input type="number" wire:model="checkpoint_odometer" class="form-control form-control-sm">
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fs--1 fw-bold">Delay (Minutes)</label>
+                                    <label class="form-label fs-10 fw-bold">Delay (Minutes)</label>
                                     <input type="number" wire:model="delay_minutes" class="form-control form-control-sm" min="0">
                                 </div>
                                 <div class="col-md-8">
-                                    <label class="form-label fs--1 fw-bold">Delay Reason (if any)</label>
+                                    <label class="form-label fs-10 fw-bold">Delay Reason (if any)</label>
                                     <input type="text" wire:model="delay_reason" class="form-control form-control-sm" placeholder="Traffic jam, tire puncture, police check...">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fs--1 fw-bold">Milestone Notes</label>
+                                    <label class="form-label fs-10 fw-bold">Milestone Notes</label>
                                     <input type="text" wire:model="checkpoint_notes" class="form-control form-control-sm" placeholder="Driver status, fuel level, weather...">
                                 </div>
                                 <div class="col-12 text-end mt-2">
@@ -642,7 +642,7 @@
                     </div>
                     <form wire:submit.prevent="completeOperationally">
                         <div class="modal-body">
-                            <div class="alert alert-info fs--1">
+                            <div class="alert alert-info fs-10">
                                 <strong>Operational Closure Protocol:</strong> This action records destination arrival, closes trip odometer, and automatically releases all assigned vehicles and drivers back to "Available" status.
                             </div>
                             <div class="mb-3">
@@ -679,7 +679,7 @@
                     </div>
                     <form wire:submit.prevent="closeFinancially">
                         <div class="modal-body">
-                            <div class="alert alert-warning fs--1">
+                            <div class="alert alert-warning fs-10">
                                 <strong>Financial Lock:</strong> Once financially closed, all freight billing, driver expense settlements, and vehicle hire payable records for this trip are permanently finalized.
                             </div>
                             <div class="mb-3">
@@ -702,7 +702,7 @@
         <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <div class="modal-header bg-light">
+                    <div class="modal-header bg-body-tertiary">
                         <h5 class="modal-title text-primary"><i class="fas fa-route me-2"></i>Trip Details &bull; {{ $selectedTrip->trip_number }}</h5>
                         <button type="button" class="btn-close" wire:click="$set('showDetailModal', false)"></button>
                     </div>
@@ -710,28 +710,28 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-3">
                                 <div class="p-2 border rounded bg-light">
-                                    <div class="fs--2 text-muted text-uppercase">Trip Date</div>
+                                    <div class="fs-11 text-muted text-uppercase">Trip Date</div>
                                     <div class="fw-bold">{{ $selectedTrip->trip_date->format('d M Y') }}</div>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="p-2 border rounded bg-light">
-                                    <div class="fs--2 text-muted text-uppercase">Route</div>
+                                    <div class="fs-11 text-muted text-uppercase">Route</div>
                                     <div class="fw-bold">{{ $selectedTrip->origin_city }} &rarr; {{ $selectedTrip->destination_city }}</div>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="p-2 border rounded bg-light">
-                                    <div class="fs--2 text-muted text-uppercase">Odometer</div>
+                                    <div class="fs-11 text-muted text-uppercase">Odometer</div>
                                     <div class="fw-bold">{{ $selectedTrip->departure_odometer_km ? number_format($selectedTrip->departure_odometer_km) . ' KM' : 'N/A' }} &rarr; {{ $selectedTrip->arrival_odometer_km ? number_format($selectedTrip->arrival_odometer_km) . ' KM' : '...' }}</div>
-                                    <div class="fs--2 text-muted">Distance: {{ $selectedTrip->total_distance_km ? number_format($selectedTrip->total_distance_km) . ' KM' : '-' }}</div>
+                                    <div class="fs-11 text-muted">Distance: {{ $selectedTrip->total_distance_km ? number_format($selectedTrip->total_distance_km) . ' KM' : '-' }}</div>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="p-2 border rounded bg-light">
-                                    <div class="fs--2 text-muted text-uppercase">Operational Status</div>
+                                    <div class="fs-11 text-muted text-uppercase">Operational Status</div>
                                     <div><span class="badge bg-primary">{{ strtoupper($selectedTrip->trip_status) }}</span></div>
-                                    <div class="fs--2 text-muted mt-1">Finance: {{ strtoupper($selectedTrip->financial_status) }}</div>
+                                    <div class="fs-11 text-muted mt-1">Finance: {{ strtoupper($selectedTrip->financial_status) }}</div>
                                 </div>
                             </div>
                         </div>
@@ -747,7 +747,7 @@
 
                         <h6 class="fw-bold">Consignments Carried on this Trip</h6>
                         <table class="table table-sm table-bordered align-middle">
-                            <thead class="table-light">
+                            <thead class="bg-200 text-900">
                                 <tr>
                                     <th>Bilty #</th>
                                     <th>Customer (Sender)</th>

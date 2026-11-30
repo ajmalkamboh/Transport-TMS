@@ -478,6 +478,9 @@ class DatabaseSeeder extends Seeder
             ['company_id' => $companyB->id, 'document_type' => 'consignment', 'year' => date('Y')],
             ['prefix' => 'IFL-LR', 'last_number' => 200]
         );
+
+        // 6. Seed End-to-End Demo Operational, Financial, Inventory & Portal Data
+        $this->call(DemoOperationalDataSeeder::class);
     }
 }
 

@@ -1,5 +1,5 @@
 /**
- * TinyMCE version 8.2.0 (2025-10-23)
+ * TinyMCE version 7.9.1 (2025-05-29)
  */
 
 (function () {
@@ -9,12 +9,13 @@
 
     /* eslint-disable @typescript-eslint/no-wrapper-object-types */
     const hasProto = (v, constructor, predicate) => {
+        var _a;
         if (predicate(v, constructor.prototype)) {
             return true;
         }
         else {
             // String-based fallback time
-            return v.constructor?.name === constructor.name;
+            return ((_a = v.constructor) === null || _a === void 0 ? void 0 : _a.name) === constructor.name;
         }
     };
     const typeOf = (x) => {
@@ -81,11 +82,6 @@
      * strict-null-checks
      */
     class Optional {
-        tag;
-        value;
-        // Sneaky optimisation: every instance of Optional.none is identical, so just
-        // reuse the same object
-        static singletonNone = new Optional(false);
         // The internal representation has a `tag` and a `value`, but both are
         // private: able to be console.logged, but not able to be accessed by code
         constructor(tag, value) {
@@ -253,7 +249,7 @@
          */
         getOrDie(message) {
             if (!this.tag) {
-                throw new Error(message ?? 'Called getOrDie on None');
+                throw new Error(message !== null && message !== void 0 ? message : 'Called getOrDie on None');
             }
             else {
                 return this.value;
@@ -317,10 +313,15 @@
             return this.tag ? `some(${this.value})` : 'none()';
         }
     }
+    // Sneaky optimisation: every instance of Optional.none is identical, so just
+    // reuse the same object
+    Optional.singletonNone = new Optional(false);
 
+    /* eslint-disable @typescript-eslint/unbound-method */
     const nativeSlice = Array.prototype.slice;
     const nativeIndexOf = Array.prototype.indexOf;
     const nativePush = Array.prototype.push;
+    /* eslint-enable */
     const rawIndexOf = (ts, t) => nativeIndexOf.call(ts, t);
     const contains = (xs, x) => rawIndexOf(xs, x) > -1;
     const map = (xs, f) => {
@@ -381,6 +382,7 @@
     //
     // Use the native keys if it is available (IE9+), otherwise fall back to manually filtering
     const keys = Object.keys;
+    // eslint-disable-next-line @typescript-eslint/unbound-method
     const hasOwnProperty = Object.hasOwnProperty;
     const each = (obj, f) => {
         const props = keys(obj);
@@ -589,8 +591,9 @@
     };
     const hasProtocol = (url) => /^\w+:/i.test(url);
     const getHref = (elm) => {
+        var _a, _b;
         // Returns the real href value not the resolved a.href value
-        return elm.getAttribute('data-mce-href') ?? elm.getAttribute('href') ?? '';
+        return (_b = (_a = elm.getAttribute('data-mce-href')) !== null && _a !== void 0 ? _a : elm.getAttribute('href')) !== null && _b !== void 0 ? _b : '';
     };
     const applyRelTargetRules = (rel, isUnsafe) => {
         const rules = ['noopener'];
@@ -801,20 +804,22 @@
         editor.hasPlugin('rtc', true) ? editor.execCommand('unlink') : unlinkDomMutation(editor);
     };
     const unlinkImageFigure = (editor, fig) => {
+        var _a;
         const img = editor.dom.select('img', fig)[0];
         if (img) {
             const a = editor.dom.getParents(img, 'a[href]', fig)[0];
             if (a) {
-                a.parentNode?.insertBefore(img, a);
+                (_a = a.parentNode) === null || _a === void 0 ? void 0 : _a.insertBefore(img, a);
                 editor.dom.remove(a);
             }
         }
     };
     const linkImageFigure = (dom, fig, attrs) => {
+        var _a;
         const img = dom.select('img', fig)[0];
         if (img) {
             const a = dom.create('a', attrs);
-            img.parentNode?.insertBefore(a, img);
+            (_a = img.parentNode) === null || _a === void 0 ? void 0 : _a.insertBefore(a, img);
             a.appendChild(img);
         }
     };
@@ -901,8 +906,8 @@
             text: initialData.text,
             title: initialData.title
         };
-        const getTitleFromUrlChange = (url) => someIf(persistentData.title.length <= 0, Optional.from(url.meta?.title).getOr(''));
-        const getTextFromUrlChange = (url) => someIf(persistentData.text.length <= 0, Optional.from(url.meta?.text).getOr(url.value));
+        const getTitleFromUrlChange = (url) => { var _a; return someIf(persistentData.title.length <= 0, Optional.from((_a = url.meta) === null || _a === void 0 ? void 0 : _a.title).getOr('')); };
+        const getTextFromUrlChange = (url) => { var _a; return someIf(persistentData.text.length <= 0, Optional.from((_a = url.meta) === null || _a === void 0 ? void 0 : _a.text).getOr(url.value)); };
         const onUrlChange = (data) => {
             const text = getTextFromUrlChange(data.url);
             const title = getTitleFromUrlChange(data.url);
@@ -1016,7 +1021,7 @@
         try {
             return Optional.some(JSON.parse(text));
         }
-        catch {
+        catch (_a) {
             return Optional.none();
         }
     };
@@ -1263,7 +1268,7 @@
 
     const register = (editor) => {
         editor.addCommand('mceLink', (_ui, value) => {
-            if (value?.dialog === true || !useQuickLink(editor)) {
+            if ((value === null || value === void 0 ? void 0 : value.dialog) === true || !useQuickLink(editor)) {
                 open(editor);
             }
             else {

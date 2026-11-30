@@ -75,7 +75,7 @@
                     </div>
                     <div class="col-md-2 mt-4">
                         @if($selectedTripId)
-                            <a href="{{ route('print.trip-profitability', $selectedTripId) }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100">
+                            <a href="{{ route('print.trip-profitability', $selectedTripId) }}" target="_blank" class="btn btn-falcon-default btn-sm w-100">
                                 <i class="fas fa-print me-1"></i> Print Voyage P&L
                             </a>
                         @endif
@@ -106,16 +106,16 @@
                 </div>
                 <div>
                     @if($data['is_balanced'])
-                        <span class="badge bg-success-subtle text-success fs--1 px-3 py-2"><i class="fas fa-check-circle me-1"></i> Trial Balance Agrees (Diff: 0.00)</span>
+                        <span class="badge badge-subtle-success fs-10 px-3 py-2"><i class="fas fa-check-circle me-1"></i> Trial Balance Agrees (Diff: 0.00)</span>
                     @else
-                        <span class="badge bg-danger-subtle text-danger fs--1 px-3 py-2"><i class="fas fa-exclamation-triangle me-1"></i> Discrepancy: {{ number_format($data['difference'], 2) }}</span>
+                        <span class="badge badge-subtle-danger fs-10 px-3 py-2"><i class="fas fa-exclamation-triangle me-1"></i> Discrepancy: {{ number_format($data['difference'], 2) }}</span>
                     @endif
                 </div>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light text-uppercase fs--1">
+                        <thead class="bg-200 text-900 text-uppercase fs-10">
                             <tr>
                                 <th>Account Code</th>
                                 <th>Account Title</th>
@@ -139,7 +139,7 @@
                                 </tr>
                             @endforelse
                         </tbody>
-                        <tfoot class="table-light fw-bold fs--1 border-top border-2">
+                        <tfoot class="bg-body-tertiary fw-bold fs-10 border-top border-2">
                             <tr>
                                 <td colspan="3" class="text-end text-uppercase">Totals:</td>
                                 <td class="text-end font-monospace text-primary fs-6">{{ number_format($data['total_debits'], 2) }}</td>
@@ -210,7 +210,7 @@
                 <!-- Gross Margin Summary -->
                 <div class="card bg-light border-0 mb-4">
                     <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
-                        <span class="fw-bold text-uppercase fs--1">Gross Operating Margin ({{ $data['gross_margin_percentage'] }}%)</span>
+                        <span class="fw-bold text-uppercase fs-10">Gross Operating Margin ({{ $data['gross_margin_percentage'] }}%)</span>
                         <span class="fw-bold font-monospace fs-5 {{ $data['gross_margin'] >= 0 ? 'text-primary' : 'text-danger' }}">
                             PKR {{ number_format($data['gross_margin'], 2) }}
                         </span>
@@ -266,9 +266,9 @@
                 </div>
                 <div>
                     @if($data['is_balanced'])
-                        <span class="badge bg-success-subtle text-success fs--1 px-3 py-2"><i class="fas fa-check-circle me-1"></i> Balance Sheet Agrees ($Assets = Liabilities + Equity$)</span>
+                        <span class="badge badge-subtle-success fs-10 px-3 py-2"><i class="fas fa-check-circle me-1"></i> Balance Sheet Agrees ($Assets = Liabilities + Equity$)</span>
                     @else
-                        <span class="badge bg-danger-subtle text-danger fs--1 px-3 py-2"><i class="fas fa-exclamation-triangle me-1"></i> Out of Balance: {{ number_format($data['difference'], 2) }}</span>
+                        <span class="badge badge-subtle-danger fs-10 px-3 py-2"><i class="fas fa-exclamation-triangle me-1"></i> Out of Balance: {{ number_format($data['difference'], 2) }}</span>
                     @endif
                 </div>
             </div>
@@ -374,7 +374,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead class="table-light text-uppercase fs--1">
+                            <thead class="bg-200 text-900 text-uppercase fs-10">
                                 <tr>
                                     <th>Date</th>
                                     <th>Type</th>
@@ -390,7 +390,7 @@
                                     <tr>
                                         <td>{{ \Carbon\Carbon::parse($item['date'])->format('d M Y') }}</td>
                                         <td>
-                                            <span class="badge {{ $item['type'] === 'INVOICE' ? 'bg-primary-subtle text-primary' : 'bg-success-subtle text-success' }}">
+                                            <span class="badge {{ $item['type'] === 'INVOICE' ? 'badge-subtle-primary ' : 'badge-subtle-success ' }}">
                                                 {{ $item['type'] }}
                                             </span>
                                         </td>
@@ -424,7 +424,7 @@
                         <span class="text-muted small">Route: {{ $data['trip']->originBranch?->name }} to {{ $data['trip']->destinationBranch?->name }} | Vehicle: {{ $data['trip']->vehicle?->registration_number }}</span>
                     </div>
                     <div>
-                        <span class="badge {{ $data['is_profitable'] ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} fs--1 px-3 py-2">
+                        <span class="badge {{ $data['is_profitable'] ? 'badge-subtle-success ' : 'badge-subtle-danger ' }} fs-10 px-3 py-2">
                             <i class="fas {{ $data['is_profitable'] ? 'fa-arrow-up' : 'fa-arrow-down' }} me-1"></i>
                             Net Margin: PKR {{ number_format($data['net_voyage_margin'], 2) }} ({{ $data['margin_percentage'] }}%)
                         </span>

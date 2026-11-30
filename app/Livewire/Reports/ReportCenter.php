@@ -84,10 +84,10 @@ class ReportCenter extends Component
 
         // Filter Dropdowns
         $branches = Branch::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('name')->get();
-        $vehicles = Vehicle::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('registration_number')->get();
-        $customers = Customer::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('name')->get();
-        $drivers = Driver::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('name')->get();
-        $owners = VehicleOwner::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('name')->get();
+        $vehicles = Vehicle::withoutGlobalScopes()->where('company_id', $companyId)->whereNotIn('status', [Vehicle::STATUS_INACTIVE, Vehicle::STATUS_RETIRED])->orderBy('registration_number')->get();
+        $customers = Customer::withoutGlobalScopes()->where('company_id', $companyId)->where('status', Customer::STATUS_ACTIVE)->orderBy('name')->get();
+        $drivers = Driver::withoutGlobalScopes()->where('company_id', $companyId)->whereNotIn('status', [Driver::STATUS_SUSPENDED, Driver::STATUS_TERMINATED])->orderBy('name')->get();
+        $owners = VehicleOwner::withoutGlobalScopes()->where('company_id', $companyId)->where('status', 'active')->orderBy('name')->get();
         $warehouses = Warehouse::withoutGlobalScopes()->where('company_id', $companyId)->where('is_active', true)->orderBy('name')->get();
 
         $reportData = [];

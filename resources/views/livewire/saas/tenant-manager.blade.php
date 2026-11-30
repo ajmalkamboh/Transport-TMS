@@ -28,7 +28,7 @@
     <div class="card shadow-sm border">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-sm table-striped fs--1 mb-0">
+                <table class="table table-sm table-striped fs-10 mb-0">
                     <thead class="bg-200 text-900">
                         <tr>
                             <th>Company</th>
@@ -45,20 +45,20 @@
                         <tr>
                             <td>
                                 <div class="fw-bold text-primary">{{ $company->name }}</div>
-                                <div class="fs--2 text-muted">Code: <code>{{ $company->code }}</code> &bull; NTN: {{ $company->tax_number ?? 'N/A' }}</div>
-                                <div class="fs--2 text-muted">{{ $company->email }} &bull; {{ $company->phone }}</div>
+                                <div class="fs-11 text-muted">Code: <code>{{ $company->code }}</code> &bull; NTN: {{ $company->tax_number ?? 'N/A' }}</div>
+                                <div class="fs-11 text-muted">{{ $company->email }} &bull; {{ $company->phone }}</div>
                             </td>
                             <td>
-                                <span class="badge bg-soft-info text-info">{{ $company->plan?->name ?? 'Custom Plan' }}</span>
-                                <div class="fs--2 text-500 mt-1">PKR {{ number_format($company->plan?->monthly_price ?? 0, 0) }}/mo</div>
+                                <span class="badge badge-subtle-info">{{ $company->plan?->name ?? 'Custom Plan' }}</span>
+                                <div class="fs-11 text-500 mt-1">PKR {{ number_format($company->plan?->monthly_price ?? 0, 0) }}/mo</div>
                             </td>
                             <td>
                                 @if($company->owner)
                                     <div class="fw-bold text-dark">{{ $company->owner->name }}</div>
-                                    <div class="fs--2 text-muted">{{ $company->owner->email }}</div>
-                                    <div class="fs--2 text-muted">{{ $company->owner->phone }}</div>
+                                    <div class="fs-11 text-muted">{{ $company->owner->email }}</div>
+                                    <div class="fs-11 text-muted">{{ $company->owner->phone }}</div>
                                 @else
-                                    <span class="badge bg-soft-warning text-warning">No Owner Assigned</span>
+                                    <span class="badge badge-subtle-warning">No Owner Assigned</span>
                                 @endif
                             </td>
                             <td>
@@ -67,13 +67,13 @@
                             </td>
                             <td>
                                 @if($company->status === 'active')
-                                    <span class="badge bg-soft-success text-success">Active</span>
+                                    <span class="badge badge-subtle-success">Active</span>
                                 @elseif($company->status === 'suspended')
-                                    <span class="badge bg-soft-danger text-danger">Suspended</span>
+                                    <span class="badge badge-subtle-danger">Suspended</span>
                                 @elseif($company->status === 'trial')
-                                    <span class="badge bg-soft-info text-info">Free Trial</span>
+                                    <span class="badge badge-subtle-info">Free Trial</span>
                                 @else
-                                    <span class="badge bg-soft-secondary text-secondary">Inactive</span>
+                                    <span class="badge badge-subtle-secondary">Inactive</span>
                                 @endif
                             </td>
                             <td>
@@ -116,7 +116,7 @@
     <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.6);">
         <div class="modal-dialog modal-lg">
             <div class="modal-content shadow-lg border-0">
-                <div class="modal-header bg-light">
+                <div class="modal-header bg-body-tertiary">
                     <h5 class="modal-title fw-bold">
                         <i class="fas {{ $isEditing ? 'fa-edit' : 'fa-plus-circle' }} me-2 text-primary"></i>
                         {{ $isEditing ? 'Edit Transport Company Details' : 'Provision New Transport Company Tenant' }}
@@ -129,32 +129,32 @@
                         <h6 class="fw-bold text-primary mb-3">1. Transport Company Corporate Information</h6>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Company Legal Name <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Company Legal Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm @error('name') is-invalid @enderror" wire:model="name" placeholder="e.g. National Freight Express Ltd">
                                 @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label fs--1">Company Code <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Company Code <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm @error('code') is-invalid @enderror" wire:model="code" placeholder="e.g. NFE">
                                 @error('code') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label fs--1">NTN / STRN</label>
+                                <label class="form-label fs-10">NTN / STRN</label>
                                 <input type="text" class="form-control form-control-sm @error('tax_number') is-invalid @enderror" wire:model="tax_number" placeholder="e.g. 1234567-8">
                                 @error('tax_number') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Official Email <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Official Email <span class="text-danger">*</span></label>
                                 <input type="email" class="form-control form-control-sm @error('email') is-invalid @enderror" wire:model="email" placeholder="operations@company.com">
                                 @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Corporate Phone <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Corporate Phone <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm @error('phone') is-invalid @enderror" wire:model="phone" placeholder="+92-42-35881234">
                                 @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label fs--1">Head Office Address</label>
+                                <label class="form-label fs-10">Head Office Address</label>
                                 <textarea class="form-control form-control-sm @error('address') is-invalid @enderror" wire:model="address" rows="2" placeholder="Full depot / office address"></textarea>
                                 @error('address') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
@@ -164,7 +164,7 @@
                         <h6 class="fw-bold text-primary mb-3 mt-4">2. Subscription Plan Assignment</h6>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Subscription Plan <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Subscription Plan <span class="text-danger">*</span></label>
                                 <select class="form-select form-select-sm @error('plan_id') is-invalid @enderror" wire:model="plan_id">
                                     @foreach($plans as $p)
                                         <option value="{{ $p->id }}">{{ $p->name }} (PKR {{ number_format($p->monthly_price, 0) }}/mo) - {{ $p->max_vehicles }} trucks, {{ $p->max_users }} users</option>
@@ -173,7 +173,7 @@
                                 @error('plan_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label fs--1">Billing Cycle</label>
+                                <label class="form-label fs-10">Billing Cycle</label>
                                 <select class="form-select form-select-sm" wire:model="billing_cycle">
                                     <option value="monthly">Monthly</option>
                                     <option value="quarterly">Quarterly</option>
@@ -183,7 +183,7 @@
                             <div class="col-md-3 d-flex align-items-center mt-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="is_trial" wire:model="is_trial">
-                                    <label class="form-check-label fs--1" for="is_trial">Grant Free Trial</label>
+                                    <label class="form-check-label fs-10" for="is_trial">Grant Free Trial</label>
                                 </div>
                             </div>
                         </div>
@@ -193,29 +193,29 @@
                         <h6 class="fw-bold text-primary mb-3 mt-4">3. Business Owner & Primary Hub Credentials</h6>
                         <div class="row g-2">
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Owner Full Name <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Owner Full Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm @error('owner_name') is-invalid @enderror" wire:model="owner_name" placeholder="Managing Director / Owner Name">
                                 @error('owner_name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Owner Login Email <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Owner Login Email <span class="text-danger">*</span></label>
                                 <input type="email" class="form-control form-control-sm @error('owner_email') is-invalid @enderror" wire:model="owner_email" placeholder="owner@company.com">
                                 @error('owner_email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Initial Password <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Initial Password <span class="text-danger">*</span></label>
                                 <input type="password" class="form-control form-control-sm @error('owner_password') is-invalid @enderror" wire:model="owner_password" placeholder="Min 8 characters">
                                 @error('owner_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fs--1">Head Office City <span class="text-danger">*</span></label>
+                                <label class="form-label fs-10">Head Office City <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm @error('city') is-invalid @enderror" wire:model="city" placeholder="e.g. Lahore, Karachi">
                                 @error('city') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         @endif
                     </div>
-                    <div class="modal-footer bg-light">
+                    <div class="modal-footer bg-body-tertiary">
                         <button type="button" class="btn btn-secondary btn-sm" wire:click="$set('showModal', false)">Cancel</button>
                         <button type="submit" class="btn btn-primary btn-sm px-4">
                             <i class="fas fa-save me-1"></i> {{ $isEditing ? 'Save Changes' : 'Provision Tenant' }}
@@ -232,12 +232,12 @@
     <div class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.6);">
         <div class="modal-dialog modal-lg">
             <div class="modal-content shadow-lg border-0">
-                <div class="modal-header bg-light">
+                <div class="modal-header bg-body-tertiary">
                     <div>
                         <h5 class="modal-title fw-bold text-primary mb-0">
                             <i class="fas fa-building me-2"></i> {{ $viewingCompany->name }}
                         </h5>
-                        <div class="fs--1 text-muted">Tenant Code: <code>{{ $viewingCompany->code }}</code> &bull; Status: <span class="badge bg-soft-success text-success">{{ ucfirst($viewingCompany->status) }}</span></div>
+                        <div class="fs-10 text-muted">Tenant Code: <code>{{ $viewingCompany->code }}</code> &bull; Status: <span class="badge badge-subtle-success">{{ ucfirst($viewingCompany->status) }}</span></div>
                     </div>
                     <button type="button" class="btn-close" wire:click="closeDetailModal"></button>
                 </div>
@@ -247,7 +247,7 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-4">
                             <div class="card bg-100 border p-3 text-center">
-                                <div class="fs--1 text-600">Staff Users Quota</div>
+                                <div class="fs-10 text-600">Staff Users Quota</div>
                                 <h4 class="fw-bolder mb-1 text-primary">{{ $usageStats['users']['current'] }} / {{ $usageStats['users']['limit'] }}</h4>
                                 <div class="progress" style="height: 6px;">
                                     <div class="progress-bar bg-primary" role="progressbar" style="width: {{ $usageStats['users']['percentage'] }}%"></div>
@@ -256,7 +256,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card bg-100 border p-3 text-center">
-                                <div class="fs--1 text-600">Operational Hubs Quota</div>
+                                <div class="fs-10 text-600">Operational Hubs Quota</div>
                                 <h4 class="fw-bolder mb-1 text-success">{{ $usageStats['branches']['current'] }} / {{ $usageStats['branches']['limit'] }}</h4>
                                 <div class="progress" style="height: 6px;">
                                     <div class="progress-bar bg-success" role="progressbar" style="width: {{ $usageStats['branches']['percentage'] }}%"></div>
@@ -265,7 +265,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="card bg-100 border p-3 text-center">
-                                <div class="fs--1 text-600">Fleet Vehicles Quota</div>
+                                <div class="fs-10 text-600">Fleet Vehicles Quota</div>
                                 <h4 class="fw-bolder mb-1 text-info">{{ $usageStats['vehicles']['current'] }} / {{ $usageStats['vehicles']['limit'] }}</h4>
                                 <div class="progress" style="height: 6px;">
                                     <div class="progress-bar bg-info" role="progressbar" style="width: {{ $usageStats['vehicles']['percentage'] }}%"></div>
@@ -277,7 +277,7 @@
                     <!-- Configurable Feature Access & Overrides -->
                     <h6 class="fw-bold text-dark mb-2">Configurable Feature Access (Plan Default vs Tenant Override)</h6>
                     <div class="table-responsive">
-                        <table class="table table-sm table-bordered fs--1 mb-0">
+                        <table class="table table-sm table-bordered fs-10 mb-0">
                             <thead class="bg-200">
                                 <tr>
                                     <th>Feature Name</th>
@@ -296,7 +296,7 @@
                                 <tr>
                                     <td class="fw-bold">{{ $label }}</td>
                                     <td>
-                                        <span class="badge {{ $planDefault ? 'bg-soft-success text-success' : 'bg-soft-secondary text-secondary' }}">
+                                        <span class="badge {{ $planDefault ? 'badge-subtle-success ' : 'badge-subtle-secondary ' }}">
                                             {{ $planDefault ? 'Included' : 'Excluded' }}
                                         </span>
                                     </td>
@@ -319,7 +319,7 @@
                         </table>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer bg-body-tertiary">
                     <button type="button" class="btn btn-secondary btn-sm" wire:click="closeDetailModal">Close</button>
                 </div>
             </div>

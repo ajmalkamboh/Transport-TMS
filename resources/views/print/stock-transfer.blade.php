@@ -6,21 +6,21 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $transfer->company->name }}</h4>
-        <div class="text-muted fs--1">INTER-WAREHOUSE STOCK TRANSFER SLIP</div>
-        <div class="text-muted fs--2">Date: {{ $transfer->transfer_date->format('d M Y') }}</div>
+        <div class="text-muted fs-10">INTER-WAREHOUSE STOCK TRANSFER SLIP</div>
+        <div class="text-muted fs-11">Date: {{ $transfer->transfer_date->format('d M Y') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-primary fs--2 mb-1">
+        <div class="badge bg-primary fs-11 mb-1">
             {{ strtoupper($transfer->status) }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">{{ $transfer->transfer_number }}</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $transfer->transfer_number }}</div>
     </div>
 </div>
 
-<div class="row g-3 mb-3 fs--1">
+<div class="row g-3 mb-3 fs-10">
     <div class="col-6">
         <div class="p-2 border rounded bg-light">
-            <strong class="d-block text-uppercase text-muted fs--2">Origin / Dispatching Warehouse:</strong>
+            <strong class="d-block text-uppercase text-muted fs-11">Origin / Dispatching Warehouse:</strong>
             <div class="fw-bold text-dark">{{ $transfer->fromWarehouse?->name }} ({{ $transfer->fromWarehouse?->code }})</div>
             <div>Branch: {{ $transfer->fromWarehouse?->branch?->name ?? 'Head Office' }}</div>
             <div>Dispatched By: {{ $transfer->dispatcher?->name ?? 'Store Keeper' }}</div>
@@ -28,7 +28,7 @@
     </div>
     <div class="col-6">
         <div class="p-2 border rounded bg-light">
-            <strong class="d-block text-uppercase text-muted fs--2">Destination / Receiving Warehouse:</strong>
+            <strong class="d-block text-uppercase text-muted fs-11">Destination / Receiving Warehouse:</strong>
             <div class="fw-bold text-dark">{{ $transfer->toWarehouse?->name }} ({{ $transfer->toWarehouse?->code }})</div>
             <div>Branch: {{ $transfer->toWarehouse?->branch?->name ?? 'Head Office' }}</div>
             <div>Received By: {{ $transfer->receiver?->name ?? 'Store Keeper' }}</div>
@@ -60,20 +60,20 @@
 </table>
 
 @if($transfer->notes)
-    <div class="p-2 border rounded bg-light mb-4 fs--2 text-muted">
+    <div class="p-2 border rounded bg-light mb-4 fs-11 text-muted">
         <strong>Notes:</strong> {{ $transfer->notes }}
     </div>
 @endif
 
 <div class="row text-center mt-5 pt-4">
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Dispatched By</div>
+        <div class="border-top pt-2 fs-10 text-muted">Dispatched By</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Transit Carrier</div>
+        <div class="border-top pt-2 fs-10 text-muted">Transit Carrier</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-2 fs--1 text-muted">Received By</div>
+        <div class="border-top pt-2 fs-10 text-muted">Received By</div>
     </div>
 </div>
 @endsection

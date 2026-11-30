@@ -6,33 +6,33 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $trip->company->name }}</h4>
-        <div class="text-muted fs--1">VOYAGE & TRIP OPERATIONAL PROFITABILITY STATEMENT</div>
-        <div class="text-muted fs--2">Trip: {{ $trip->trip_number }} | Route: {{ $trip->origin_city }} to {{ $trip->destination_city }}</div>
+        <div class="text-muted fs-10">VOYAGE & TRIP OPERATIONAL PROFITABILITY STATEMENT</div>
+        <div class="text-muted fs-11">Trip: {{ $trip->trip_number }} | Route: {{ $trip->origin_city }} to {{ $trip->destination_city }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-{{ $report['is_profitable'] ? 'success' : 'danger' }} fs--2 mb-1">
+        <div class="badge bg-{{ $report['is_profitable'] ? 'success' : 'danger' }} fs-11 mb-1">
             {{ $report['is_profitable'] ? 'PROFITABLE VOYAGE' : 'VOYAGE LOSS' }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">PKR {{ number_format($report['net_voyage_margin'], 2) }}</div>
-        <div class="fs--2 text-muted">Margin: {{ $report['margin_percentage'] }}%</div>
+        <div class="fs-8 fw-bolder text-primary">PKR {{ number_format($report['net_voyage_margin'], 2) }}</div>
+        <div class="fs-11 text-muted">Margin: {{ $report['margin_percentage'] }}%</div>
     </div>
 </div>
 
 <div class="row g-2 mb-3">
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">VOYAGE LOGISTICS:</h6>
-            <div class="fs--1"><strong>Vehicle:</strong> {{ $trip->vehicle?->registration_number }} ({{ $trip->vehicle?->make }} {{ $trip->vehicle?->model }})</div>
-            <div class="fs--1"><strong>Driver:</strong> {{ $trip->driver?->name }} ({{ $trip->driver?->phone }})</div>
-            <div class="fs--2 text-muted">Total Distance: {{ number_format($trip->total_distance_km ?? 0, 1) }} KM</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">VOYAGE LOGISTICS:</h6>
+            <div class="fs-10"><strong>Vehicle:</strong> {{ $trip->vehicle?->registration_number }} ({{ $trip->vehicle?->make }} {{ $trip->vehicle?->model }})</div>
+            <div class="fs-10"><strong>Driver:</strong> {{ $trip->driver?->name }} ({{ $trip->driver?->phone }})</div>
+            <div class="fs-11 text-muted">Total Distance: {{ number_format($trip->total_distance_km ?? 0, 1) }} KM</div>
         </div>
     </div>
     <div class="col-6">
         <div class="p-2 border rounded bg-light h-100">
-            <h6 class="fw-bold fs--2 text-uppercase text-muted mb-1">COMMERCIAL SUMMARY:</h6>
-            <div class="fs--1"><strong>Total Freight Revenue:</strong> PKR {{ number_format($report['freight_revenue'], 2) }}</div>
-            <div class="fs--1"><strong>Total Direct Costs:</strong> PKR {{ number_format($report['total_direct_costs'], 2) }}</div>
-            <div class="fs--2 text-muted">Profit Ratio: {{ $report['margin_percentage'] }}% of Gross Revenue</div>
+            <h6 class="fw-bold fs-11 text-uppercase text-muted mb-1">COMMERCIAL SUMMARY:</h6>
+            <div class="fs-10"><strong>Total Freight Revenue:</strong> PKR {{ number_format($report['freight_revenue'], 2) }}</div>
+            <div class="fs-10"><strong>Total Direct Costs:</strong> PKR {{ number_format($report['total_direct_costs'], 2) }}</div>
+            <div class="fs-11 text-muted">Profit Ratio: {{ $report['margin_percentage'] }}% of Gross Revenue</div>
         </div>
     </div>
 </div>
@@ -92,10 +92,10 @@
 
 <div class="row text-center mt-5">
     <div class="col-6">
-        <div class="border-top pt-1 fs--2">Fleet Operations Officer</div>
+        <div class="border-top pt-1 fs-11">Fleet Operations Officer</div>
     </div>
     <div class="col-6">
-        <div class="border-top pt-1 fs--2">Financial Controller</div>
+        <div class="border-top pt-1 fs-11">Financial Controller</div>
     </div>
 </div>
 @endsection

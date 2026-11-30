@@ -6,19 +6,19 @@
 <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
     <div>
         <h4 class="fw-bold text-primary mb-0">{{ $voucher->company->name }}</h4>
-        <div class="text-muted fs--1">GENERAL ACCOUNTING VOUCHER (DOUBLE-ENTRY)</div>
-        <div class="text-muted fs--2">{{ $voucher->branch?->name ?: 'Central Operations' }} | Date: {{ $voucher->voucher_date->format('d M Y') }}</div>
+        <div class="text-muted fs-10">GENERAL ACCOUNTING VOUCHER (DOUBLE-ENTRY)</div>
+        <div class="text-muted fs-11">{{ $voucher->branch?->name ?: 'Central Operations' }} | Date: {{ $voucher->voucher_date->format('d M Y') }}</div>
     </div>
     <div class="text-end">
-        <div class="badge bg-{{ $voucher->isPosted() ? 'success' : 'danger' }} fs--2 mb-1">
+        <div class="badge bg-{{ $voucher->isPosted() ? 'success' : 'danger' }} fs-11 mb-1">
             {{ strtoupper($voucher->status) }}
         </div>
-        <div class="fs-1 fw-bolder text-primary">{{ $voucher->voucher_number }}</div>
-        <div class="fs--2 text-muted">Type: {{ strtoupper(str_replace('_', ' ', $voucher->voucher_type)) }}</div>
+        <div class="fs-8 fw-bolder text-primary">{{ $voucher->voucher_number }}</div>
+        <div class="fs-11 text-muted">Type: {{ strtoupper(str_replace('_', ' ', $voucher->voucher_type)) }}</div>
     </div>
 </div>
 
-<div class="p-2 border rounded bg-light mb-3 fs--1">
+<div class="p-2 border rounded bg-light mb-3 fs-10">
     <strong>Narration / Explanation:</strong> {{ $voucher->narration }}
     @if($voucher->reference_number)
         <span class="ms-3 text-muted">| Reference: {{ $voucher->reference_number }}</span>
@@ -42,7 +42,7 @@
                 <td class="text-center">{{ $idx + 1 }}</td>
                 <td class="font-monospace fw-bold">{{ $item->account?->account_code }}</td>
                 <td>{{ $item->account?->account_name }}</td>
-                <td class="fs--2 text-muted">{{ $item->description }}</td>
+                <td class="fs-11 text-muted">{{ $item->description }}</td>
                 <td class="text-end font-monospace">{{ $item->debit > 0 ? number_format($item->debit, 2) : '—' }}</td>
                 <td class="text-end font-monospace">{{ $item->credit > 0 ? number_format($item->credit, 2) : '—' }}</td>
             </tr>
@@ -59,13 +59,13 @@
 
 <div class="row text-center mt-5">
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Prepared By: {{ $voucher->createdByUser?->name ?? 'System' }}</div>
+        <div class="border-top pt-1 fs-11">Prepared By: {{ $voucher->createdByUser?->name ?? 'System' }}</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Verified By</div>
+        <div class="border-top pt-1 fs-11">Verified By</div>
     </div>
     <div class="col-4">
-        <div class="border-top pt-1 fs--2">Authorized Signatory: {{ $voucher->postedByUser?->name }}</div>
+        <div class="border-top pt-1 fs-11">Authorized Signatory: {{ $voucher->postedByUser?->name }}</div>
     </div>
 </div>
 @endsection
