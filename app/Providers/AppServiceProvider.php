@@ -221,6 +221,12 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
 
+        \Livewire\Livewire::addPersistentMiddleware([
+            \App\Http\Middleware\EnsureUserIsActive::class,
+            \App\Http\Middleware\IdentifyTenant::class,
+            \App\Http\Middleware\EnsureSuperAdmin::class,
+        ]);
+
         // Super Admin bypass: platform admins have global authority across platform features
         Gate::before(function ($user, $ability) {
             if ($user && method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin()) {

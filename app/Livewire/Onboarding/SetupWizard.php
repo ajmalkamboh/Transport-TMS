@@ -190,20 +190,25 @@ class SetupWizard extends Component
             'branch_phone' => ['nullable', 'string', 'max:30'],
         ]);
 
-        $headBranch = $company->branches()->where('is_head_office', true)->first();
+        $branchCode = strtoupper($validated['branch_code']);
+
+        $headBranch = $company->branches()->where('is_head_office', true)->first()
+            ?? $company->branches()->where('code', $branchCode)->first();
         if ($headBranch) {
             $headBranch->update([
                 'name' => $validated['branch_name'],
-                'code' => strtoupper($validated['branch_code']),
+                'code' => $branchCode,
                 'city' => $validated['branch_city'],
                 'phone' => $validated['branch_phone'],
+                'is_head_office' => true,
                 'is_default' => true,
+                'is_active' => true,
             ]);
         } else {
             Branch::create([
                 'company_id' => $company->id,
                 'name' => $validated['branch_name'],
-                'code' => strtoupper($validated['branch_code']),
+                'code' => $branchCode,
                 'city' => $validated['branch_city'],
                 'phone' => $validated['branch_phone'],
                 'is_head_office' => true,
